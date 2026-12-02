@@ -1,7 +1,5 @@
 # Polaris Rucking Crew website
 
-Rebuild the public WordPress website before the PRO ISP hosting contract expires. Preserve the existing public content, URLs and community identity; do not change live hosting or DNS until migration acceptance and owner approval.
+Private migration project replacing the WordPress site at https://polarisruckingcrew.com/ (the .no domain redirects there). Preserve the community's identity and public content before the PRO ISP contract ends.
 
-This is a private, unreleased repository. The current public site is https://polarisruckingcrew.com/; the .no domain redirects there. No replacement website has been validated or deployed.
-
-Engineering governance and the migration implementation will be introduced through scoped pull requests.
+Read [AGENTS.md](AGENTS.md), [scope](docs/scope.md), [architecture](docs/architecture.md) and [checkpoint](docs/checkpoint.md). No live deployment, DNS, domain transfer or hosting cancellation is authorized by this repository.
