@@ -1,11 +1,7 @@
 # Decisions
 
-Maintain one record for each consequential accepted, rejected or superseded decision. Use the [decision template](../../templates/decision.md) when a durable rationale will prevent repeated discussion or protect a contract. Routine implementation choices do not need separate records.
+- Governance: adopt the compact engineering-template instructions and five task skills.
+- [ADR 0001 — Static-first migration](0001-static-first.md): accepted for candidate development; hosting and editorial workflow still require acceptance.
+- Release: no deployment target or live cutover authorization.
 
-## Starter decisions
-
-- **Governance:** use compact repository-owned instructions, progressive retrieval and five task skills. Avoid mandatory orchestration and duplicated records. Reconsider if actual tasks demonstrate retrieval or coordination failures that a smaller fix cannot resolve.
-- **Technology:** no stack selected. Product requirements determine implementation, testing and deployment choices.
-- **Release:** no deployment target. Add explicit release policy and applicable branch protections when a real product warrants them.
-
-Record project-specific decisions with stable identifiers and actual status. Do not retroactively mark proposals as accepted or silently overwrite previous rationale.
+Use the [decision template](../../templates/decision.md) for new consequential decisions. Preserve historical rationale and identify actual status.
