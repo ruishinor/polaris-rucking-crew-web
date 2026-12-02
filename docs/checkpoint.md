@@ -1,5 +1,5 @@
 # Current checkpoint
 
-2026-12-02: GitHub reported an empty private repository; initialized main at `76e91375242b6c64a1cd4d2ecc26ce3a9da6b425`. Engineering template retrieved and adapted. No existing application to refactor. Public site reachable; .no redirects to .com in public retrieval. No authenticated WordPress export, backup, DNS or contract access obtained. No deployment.
+2026-12-02: empty repository initialized at `76e91375242b6c64a1cd4d2ecc26ce3a9da6b425`; governance foundation merged in [PR #1](https://github.com/ruishinor/polaris-rucking-crew-web/pull/1) at `f4002422c1c75b1ed5a142ad85461acd1eec7662`. Nineteen Markdown files checked for unresolved relative links; no CI at M0.
 
-See [migration roadmap](10-roadmap/checkpoint.md) for work packages and [inventory](migration-inventory.md) for source observations. Reconcile live branch and checks before changes. Next: implement and verify a small static public-site candidate; inventory full export in parallel when available. Candidate is not cutover-ready.
+M1 candidate adds eleven draft public routes, static templates, responsive CSS, noindex, tests and CI. Candidate content is NOT original-content parity. See PR for candidate revision and actual check results. No browser acceptance or deployment. No WordPress export, backup, DNS or contract access obtained. See [roadmap](10-roadmap/checkpoint.md) and [inventory](migration-inventory.md). Next: acquire source archive, validate build/UX and migrate approved content.

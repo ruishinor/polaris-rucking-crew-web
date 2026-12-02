@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {validate,render,esc} from '../src/site.mjs';
+const {pages,nav,footer}=JSON.parse(await readFile(new URL('../content/pages.json',import.meta.url),'utf8'));
+test('all routes validate and render with page identity',()=>{assert.equal(validate(pages,nav,footer).size,pages.length);for(const p of pages){const html=render(p,nav,footer);assert.ok(html.includes('<h1>'+esc(p.title)+'</h1>'));assert.ok(html.includes('id="main"'));assert.ok(html.includes('noindex,nofollow'));assert.doesNotMatch(html,/<script|<iframe|<form/i);}});
+test('duplicate and traversal routes rejected',()=>{for(const path of ['/','/../','//evil/','/x%2f/','/X/'])assert.throws(()=>validate([...pages,{...pages[0],path}],nav,footer));});
+test('unsafe and missing links rejected',()=>{for(const href of ['javascript:alert(1)','/missing/','//evil.com/','https://www.facebook.com@evil.com/']){const p={...pages[0],sections:[{heading:'Test',paragraph:'Test',links:[['Test',href]]}]};assert.throws(()=>validate([p,...pages.slice(1)],nav,footer));}});
+test('content escaped, not interpreted as markup',()=>{const html=render({...pages[0],title:'<script>alert(1)</script>'},nav,footer);assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));});
+test('first-visit information is independent of third-party embeds',()=>{const events=render(pages.find(p=>p.path==='/events/'),nav,footer);assert.match(events,/Every Saturday/);assert.match(events,/Participation is free/);assert.match(events,/mailto:polarisruckingcrew@gmail.com/);assert.match(events,/aria-current="page"/);});
