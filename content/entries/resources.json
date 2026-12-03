@@ -1,0 +1,12 @@
+{
+  "path": "/resources/",
+  "kind": "page",
+  "title": "Rucking resources",
+  "description": "Practical guides for a first ruck, gear and finding a crew near you.",
+  "blocks": [
+    ["h2", "Getting started"],
+    ["ul", ["li", ["a", {"href": "/saturday-ruck/"}, "What to bring on Saturday"]], ["li", ["a", {"href": "/the-fitness-hack-thats-been-hiding-in-plain-sight-why-rucking-works/"}, "What rucking is and how to start"]], ["li", ["a", {"href": "/how-much-weight-should-you-actually-carry-when-rucking/"}, "Choosing a starting weight"]], ["li", ["a", {"href": "/urban-rucking-the-city-already-is-your-trail/"}, "Walking with weight in the city"]]],
+    ["h2", "Find people to walk with"],
+    ["p", ["a", {"href": "/ruck-clubs/"}, "Find a local ruck club"], " or see ", ["a", {"href": "/video-gallery/"}, "what a Polaris session looks like"], "."]
+  ]
+}

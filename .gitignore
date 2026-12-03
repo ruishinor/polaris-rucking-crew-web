@@ -5,3 +5,10 @@ node_modules/
 *.sql.gz
 *.wxr
 *.zip
+.polaris-build-*/
+__pycache__/
+*.wpress
+*.tar
+*.tar.gz
+/wp-content/
+/wp-config.php

@@ -1,0 +1,133 @@
+{
+  "name": "Polaris Rucking Crew",
+  "canonical": "https://polarisruckingcrew.com",
+  "aliases": [
+    "polarisruckingcrew.no",
+    "www.polarisruckingcrew.no",
+    "www.polarisruckingcrew.com"
+  ],
+  "email": "polarisruckingcrew@gmail.com",
+  "facebook": "https://www.facebook.com/profile.php?id=61572308444689",
+  "instagram": "https://www.instagram.com/polarisruckingcrew/",
+  "logo": "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-192x192.png",
+  "nav": [
+    [
+      "About",
+      "/about/"
+    ],
+    [
+      "Testimonials",
+      "/testimonials/"
+    ],
+    [
+      "Blog",
+      "/blog/"
+    ],
+    [
+      "Volunteering",
+      "/volunteering/"
+    ],
+    [
+      "Funding & Support",
+      "/funding-and-support/"
+    ],
+    [
+      "Ruck Clubs",
+      "/ruck-clubs/"
+    ],
+    [
+      "Privacy Policy",
+      "/privacy-policy/"
+    ],
+    [
+      "Events",
+      "/events/"
+    ]
+  ],
+  "footer": [
+    [
+      "Home",
+      "/"
+    ],
+    [
+      "Testimonials",
+      "/testimonials/"
+    ],
+    [
+      "Volunteering",
+      "/volunteering/"
+    ],
+    [
+      "Funding & Support",
+      "/funding-and-support/"
+    ],
+    [
+      "Ruck Clubs",
+      "/ruck-clubs/"
+    ],
+    [
+      "Blog",
+      "/blog/"
+    ],
+    [
+      "Privacy Policy",
+      "/privacy-policy/"
+    ],
+    [
+      "Resources",
+      "/resources/"
+    ],
+    [
+      "Video Gallery",
+      "/video-gallery/"
+    ],
+    [
+      "Contact",
+      "/contact/"
+    ]
+  ],
+  "weekly": {
+    "frequency": "Every Saturday",
+    "city": "Oslo, Norway",
+    "meeting": "The published meeting point is by track 18 at Oslo Central Station at 12:00.",
+    "confirm": "Confirm the time and meeting point with the crew before you travel. They can change.",
+    "cost": "Participation is free. Come as you are, with or without a weighted pack.",
+    "gear": "Bring water, sturdy shoes and a backpack if you have one. Packs and weights are available to borrow.",
+    "updates": "https://www.facebook.com/profile.php?id=61572308444689&sk=events"
+  },
+  "archiveLabels": {
+    "/category/mental-health-awareness/": "Mental Health Awareness",
+    "/category/urban-rucking/": "Urban Rucking",
+    "/tag/strengthtraining/": "Strength Training",
+    "/author/ruckleader/": "RuckLeader",
+    "/author/ruishinor/": "RuishiNOR"
+  },
+  "redirects": {
+    "/about/testimonials/": "/testimonials/",
+    "/event/cact/": "/cact/",
+    "/events/cact/": "/cact/",
+    "/events/list/": "/events/",
+    "/events/month/": "/events/",
+    "/events/past/": "/events/#past",
+    "/events/the-polaris-way-earn-your-patch/": "/event/the-polaris-way-earn-your-patch/"
+  },
+  "eventNav": [
+    [
+      "Saturday Ruck",
+      "/saturday-ruck/"
+    ],
+    [
+      "The Community Asset Capability Test (CACT)",
+      "/cact/"
+    ],
+    [
+      "The Polaris Way",
+      "/polaris-way/"
+    ]
+  ],
+  "homeTestimonial": {
+    "title": "Polaris er et unikt ikke-kommersielt miljø som jeg ikke tror det finnes sidestykke til i Oslo. (…)",
+    "language": "nb",
+    "quote": "“(…) sørger for at alle tas imot som likeverdige, og skaper et positivt og inkluderende miljø.”"
+  }
+}

@@ -1,5 +1,9 @@
 # Current checkpoint
 
-2026-12-02: empty repository initialized at `76e91375242b6c64a1cd4d2ecc26ce3a9da6b425`; governance foundation merged in [PR #1](https://github.com/ruishinor/polaris-rucking-crew-web/pull/1) at `f4002422c1c75b1ed5a142ad85461acd1eec7662`. Nineteen Markdown files checked for unresolved relative links; no CI at M0.
+The integrated static replacement continues the earlier foundation in [PR #2](https://github.com/ruishinor/polaris-rucking-crew-web/pull/2). The PR records the checked revision and merge disposition. A local build produces 54 content and archive pages from the reviewed public migration. Run `npm run dev` for local review.
 
-M1 candidate adds eleven draft public routes, static templates, responsive CSS, noindex, tests and CI. Candidate content is NOT original-content parity. See PR for candidate revision and actual check results. No browser acceptance or deployment. No WordPress export, backup, DNS or contract access obtained. See [roadmap](10-roadmap/checkpoint.md) and [inventory](migration-inventory.md). Next: acquire source archive, validate build/UX and migrate approved content.
+Local verification includes deterministic rebuilds, content and pathname validation, saved sitemap parity, internal links, image derivatives, legacy redirects, HTTP 404, keyboard navigation, and Chromium journeys on desktop and mobile. See the [visual verification](../design-qa.md) and PR for the exact results. The previous hosted run had no job steps and GitHub annotated an account billing or spending-limit failure. The latest hosted result is available in the PR checks.
+
+The two smaller source artifacts and live public reads establish the available migration coverage. The two larger archives exceed the transfer limit. Full source reconciliation and isolated backup restoration remain open. The owner still needs to confirm the meeting details, photo and testimonial permissions, donation and subscription continuity, old custom-domain email, and provider-specific release requirements. See the [inventory](migration-inventory.md), [roadmap](10-roadmap/checkpoint.md) and [cutover runbook](cutover.md).
+
+This work produced a local, noindex build. No public hosting, domain, DNS, email, or production changes were made.

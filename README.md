@@ -1,9 +1,18 @@
-# Polaris Rucking Crew website
+# Polaris Rucking Crew
 
-Private migration project for https://polarisruckingcrew.com/ and .no. Read [AGENTS.md](AGENTS.md), [scope](docs/scope.md), [architecture](docs/architecture.md) and [checkpoint](docs/checkpoint.md).
+The GitHub source for the Polaris Rucking Crew website. It builds self-contained static HTML, CSS and images with Node.js 22 or later.
 
-## Local candidate
+## Review locally
 
-Node 22 or newer; no package installation required. Run `npm test` and `npm run build` from a fresh checkout. Serve the generated `dist/` directory using a local static server (for example `python -m http.server 8000 --directory dist`) and open http://localhost:8000/. Remove or move the previous generated dist manually before rebuilding; the build refuses an existing output directory.
+```sh
+npm run dev
+```
 
-Content in `content/pages.json` is draft summary material, not the original WordPress archive. All pages are deliberately noindex and marked as development previews. Do not deploy or point DNS at this candidate. No live deployment, domain transfer or hosting cancellation is authorized.
+Open [http://127.0.0.1:3000/](http://127.0.0.1:3000/). The command rebuilds the site and starts a loopback preview with the legacy redirects and a real 404 response. After editing content, restart it to refresh the preview. There is no install step for the site.
+
+```sh
+npm test
+npm run build
+```
+
+The generated site is in `dist/`. A normal build asks crawlers not to index it. See [content maintenance](docs/content-maintenance.md) to edit the site, the [source inventory](docs/migration-inventory.md) to trace the migration, and the [cutover runbook](docs/cutover.md) for release prerequisites. The [checkpoint](docs/checkpoint.md) records qualification status.

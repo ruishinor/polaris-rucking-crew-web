@@ -1,0 +1,10 @@
+{
+  "path": "/contact/",
+  "kind": "page",
+  "title": "Contact Polaris",
+  "description": "Ask about the Saturday Ruck, borrowing a pack, volunteering or supporting the crew.",
+  "blocks": [
+    ["p", "If you’re joining for the first time, you’re welcome to ask us about the route, pace or equipment. Tell us what would help you take part."],
+    ["ul", ["li", ["a", {"href": "/saturday-ruck/"}, "Find the Saturday meeting details"]], ["li", ["a", {"href": "/volunteering/"}, "Find out about volunteering"]], ["li", ["a", {"href": "/funding-and-support/"}, "Support the crew"]]]
+  ]
+}

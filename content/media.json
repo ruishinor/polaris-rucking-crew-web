@@ -1,0 +1,623 @@
+{
+  "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-681x1024.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-681x1024.png",
+    "sha256": "3e4003263ac50704078cc32839efbd21dd459855aea981ae3b4751d788c8c8da",
+    "variants": [
+      {
+        "file": "collage-year-one-digital-post-ready-681x1024-5c8deb5f-480.webp",
+        "width": 480,
+        "height": 722
+      },
+      {
+        "file": "collage-year-one-digital-post-ready-681x1024-5c8deb5f-681.webp",
+        "width": 681,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Crew1-1009x1024.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Crew1-1009x1024.png",
+    "sha256": "3b3787742b6858d7583c270718d6d04173f268e9c6a3b58a705a07f28b2469cd",
+    "variants": [
+      {
+        "file": "crew1-1009x1024-a2347bc1-480.webp",
+        "width": 480,
+        "height": 487
+      },
+      {
+        "file": "crew1-1009x1024-a2347bc1-900.webp",
+        "width": 900,
+        "height": 913
+      },
+      {
+        "file": "crew1-1009x1024-a2347bc1-1009.webp",
+        "width": 1009,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Crew2-1.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Crew2-1.png",
+    "sha256": "510a4a6e34b9674f4cdf305bab5a7cb67c577c764d366795cabd4604ee8d75c6",
+    "variants": [
+      {
+        "file": "crew2-1-e9a95a7d-480.webp",
+        "width": 480,
+        "height": 567
+      },
+      {
+        "file": "crew2-1-e9a95a7d-736.webp",
+        "width": 736,
+        "height": 870
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Crew4-1024x749.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Crew4-1024x749.png",
+    "sha256": "25422b1a077328e3ba8fa9705c953a2a0fe755026a60819fe396841ecf23c85f",
+    "variants": [
+      {
+        "file": "crew4-1024x749-1c8cf4bd-480.webp",
+        "width": 480,
+        "height": 351
+      },
+      {
+        "file": "crew4-1024x749-1c8cf4bd-900.webp",
+        "width": 900,
+        "height": 658
+      },
+      {
+        "file": "crew4-1024x749-1c8cf4bd-1024.webp",
+        "width": 1024,
+        "height": 749
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-891x1024.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-891x1024.png",
+    "sha256": "fa9ddf9170e478c89f558050ce724204cedc687e2f871faa8a562bb607391a7f",
+    "variants": [
+      {
+        "file": "philosophy-of-discomfort-3-891x1024-bb280ad6-480.webp",
+        "width": 480,
+        "height": 552
+      },
+      {
+        "file": "philosophy-of-discomfort-3-891x1024-bb280ad6-891.webp",
+        "width": 891,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-682x1024.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-682x1024.png",
+    "sha256": "df8a7d7bfa0f304c5c5a2ce29b6ed2b9c8e5c548bf33e88005fabf24f2d87d59",
+    "variants": [
+      {
+        "file": "polaris-aktivitet-2025-682x1024-2b342e89-480.webp",
+        "width": 480,
+        "height": 721
+      },
+      {
+        "file": "polaris-aktivitet-2025-682x1024-2b342e89-682.webp",
+        "width": 682,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Polaris-Promo-01-Weekly.jpg": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Polaris-Promo-01-Weekly.jpg",
+    "sha256": "f87446ebe3fd147c3e283fed2e44085e2edfe4a4d22983ad494ce12abf1d94e7",
+    "variants": [
+      {
+        "file": "polaris-promo-01-weekly-173f4a4b-480.webp",
+        "width": 480,
+        "height": 853
+      },
+      {
+        "file": "polaris-promo-01-weekly-173f4a4b-540.webp",
+        "width": 540,
+        "height": 960
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Polaris-Promo-02-Adversity.jpg": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Polaris-Promo-02-Adversity.jpg",
+    "sha256": "07a6c3e938db6785dd824d8314f075179b27dc5b0ca0af3695bc42ed44e47a4e",
+    "variants": [
+      {
+        "file": "polaris-promo-02-adversity-88c38b2b-480.webp",
+        "width": 480,
+        "height": 853
+      },
+      {
+        "file": "polaris-promo-02-adversity-88c38b2b-540.webp",
+        "width": 540,
+        "height": 960
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Polaris-Promo-03-Embrace-Discomfort.jpg": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Polaris-Promo-03-Embrace-Discomfort.jpg",
+    "sha256": "fa47b5cb284cc7f4b285a42dbbf89f80b66413461b142f56b288715476e320bb",
+    "variants": [
+      {
+        "file": "polaris-promo-03-embrace-discomfort-bea0bfb5-480.webp",
+        "width": 480,
+        "height": 853
+      },
+      {
+        "file": "polaris-promo-03-embrace-discomfort-bea0bfb5-540.webp",
+        "width": 540,
+        "height": 960
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Polaris-Promo-04-Adventure-577x1024.jpg": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Polaris-Promo-04-Adventure-577x1024.jpg",
+    "sha256": "d92807708dfdf59a95d607572f791c3e90ec3cf4ee150c1f099f52e9d2e08b2f",
+    "variants": [
+      {
+        "file": "polaris-promo-04-adventure-577x1024-04a946ac-480.webp",
+        "width": 480,
+        "height": 852
+      },
+      {
+        "file": "polaris-promo-04-adventure-577x1024-04a946ac-577.webp",
+        "width": 577,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Portrett-Holf2.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Portrett-Holf2.png",
+    "sha256": "b4e8666568d05419b4948b74d1624b85232ce39f5ac830d0d995f41f095b5d7c",
+    "variants": [
+      {
+        "file": "portrett-holf2-26626713-334.webp",
+        "width": 334,
+        "height": 521
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Screenshot_20250826_201526_Gallery2-300x247.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Screenshot_20250826_201526_Gallery2-300x247.png",
+    "sha256": "f639d19aa6618b0e8604d664f070203b764254fcf8d299ef96056733cca34e69",
+    "variants": [
+      {
+        "file": "screenshot-20250826-201526-gallery2-300x247-646a37e4-300.webp",
+        "width": 300,
+        "height": 247
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Screenshot_20250826_201526_Gallery2.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Screenshot_20250826_201526_Gallery2.png",
+    "sha256": "20d07fe0477320cc84585e5a27141e36b7995468c6bf4e844d7f003e6f543dbf",
+    "variants": [
+      {
+        "file": "screenshot-20250826-201526-gallery2-c096218d-480.webp",
+        "width": 480,
+        "height": 396
+      },
+      {
+        "file": "screenshot-20250826-201526-gallery2-c096218d-870.webp",
+        "width": 870,
+        "height": 717
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Skjermbilde-2026-01-06-032329.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Skjermbilde-2026-01-06-032329.png",
+    "sha256": "8033626846843aba65f0d16e8c859f574ef88ee29eb9ac88718e8b15c5289e7a",
+    "variants": [
+      {
+        "file": "skjermbilde-2026-01-06-032329-8ed3f712-351.webp",
+        "width": 351,
+        "height": 520
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Skjermbilde-2026-01-23-172119-e1769185456506.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Skjermbilde-2026-01-23-172119-e1769185456506.png",
+    "sha256": "8d35f4102f9251723eea9fd646712f5bdd8850ec5e19236a1e444582e1335d21",
+    "variants": [
+      {
+        "file": "skjermbilde-2026-01-23-172119-e1769185456506-fdb3be1c-424.webp",
+        "width": 424,
+        "height": 416
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Team-Dice-Move-6-kavesk-JPG.jpg": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Team-Dice-Move-6-kavesk-JPG.jpg",
+    "sha256": "e428ef4ada21650586af7940a65c1b1e4160f197496530ef57183ffbf3808fa5",
+    "variants": [
+      {
+        "file": "team-dice-move-6-kavesk-jpg-aefad4dd-480.webp",
+        "width": 480,
+        "height": 643
+      },
+      {
+        "file": "team-dice-move-6-kavesk-jpg-aefad4dd-900.webp",
+        "width": 900,
+        "height": 1205
+      },
+      {
+        "file": "team-dice-move-6-kavesk-jpg-aefad4dd-1600.webp",
+        "width": 1600,
+        "height": 2143
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-192x192.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-192x192.png",
+    "sha256": "fea3480fc5481c0e84de4737b39bd4c4e9940b738e9c25d31e87c9438dbd1626",
+    "variants": [
+      {
+        "file": "cropped-logo-with-borders-complete-2025-12-04-starlinearlight-19-5c8bd90e-192.webp",
+        "width": 192,
+        "height": 192
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/image-1.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/image-1.png",
+    "sha256": "376d72b865c501552aa7f392be19572ede7ea2e9a68b65a83235a18d63397c3c",
+    "variants": [
+      {
+        "file": "image-1-49db266f-375.webp",
+        "width": 375,
+        "height": 211
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/image-300x227.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/image-300x227.png",
+    "sha256": "ece8f9b34067daca58c21136818af9b99cb5800451f2a4be117c6c4c6e8cd211",
+    "variants": [
+      {
+        "file": "image-300x227-6d1b6361-300.webp",
+        "width": 300,
+        "height": 227
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/02/image-1.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/02/image-1.png",
+    "sha256": "b7653851d7dbed13ff49d38018d9e0b4b3b4443d8619597d51122f8aef508286",
+    "variants": [
+      {
+        "file": "image-1-61b78fce-480.webp",
+        "width": 480,
+        "height": 387
+      },
+      {
+        "file": "image-1-61b78fce-695.webp",
+        "width": 695,
+        "height": 561
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/02/image.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/02/image.png",
+    "sha256": "50ab43d8a9922e4d793886518de5bf20100d0ddf7e5f8fc07d8e59f3ae65b64a",
+    "variants": [
+      {
+        "file": "image-0cb7f050-480.webp",
+        "width": 480,
+        "height": 336
+      },
+      {
+        "file": "image-0cb7f050-900.webp",
+        "width": 900,
+        "height": 630
+      },
+      {
+        "file": "image-0cb7f050-960.webp",
+        "width": 960,
+        "height": 672
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/03/polaris-rucks-all-raw-3-scaled.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/03/polaris-rucks-all-raw-3-scaled.png",
+    "sha256": "c5d33dda60cb7319beb77fa90cee1bf7f241653a305d0344b5025459f8448a36",
+    "variants": [
+      {
+        "file": "polaris-rucks-all-raw-3-scaled-7d261997-480.webp",
+        "width": 480,
+        "height": 269
+      },
+      {
+        "file": "polaris-rucks-all-raw-3-scaled-7d261997-900.webp",
+        "width": 900,
+        "height": 504
+      },
+      {
+        "file": "polaris-rucks-all-raw-3-scaled-7d261997-1600.webp",
+        "width": 1600,
+        "height": 897
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1024x437.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1024x437.png",
+    "sha256": "9856b287a6ff8bafcecd37a106a28f1b5997d1f7608ae26c658810803cc1dce2",
+    "variants": [
+      {
+        "file": "flight-tag-two-sides-clean-1024x437-8b9f8c41-480.webp",
+        "width": 480,
+        "height": 205
+      },
+      {
+        "file": "flight-tag-two-sides-clean-1024x437-8b9f8c41-900.webp",
+        "width": 900,
+        "height": 384
+      },
+      {
+        "file": "flight-tag-two-sides-clean-1024x437-8b9f8c41-1024.webp",
+        "width": 1024,
+        "height": 437
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/04/Skjermbilde-2026-04-29-160752-1.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/Skjermbilde-2026-04-29-160752-1.png",
+    "sha256": "20cd1dc65a8a37e5d92d9bcc7d511520272ca9c957264d308137891d43b21cb6",
+    "variants": [
+      {
+        "file": "skjermbilde-2026-04-29-160752-1-c69e7e5d-480.webp",
+        "width": 480,
+        "height": 644
+      },
+      {
+        "file": "skjermbilde-2026-04-29-160752-1-c69e7e5d-730.webp",
+        "width": 730,
+        "height": 979
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/04/group-fire-WM.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/group-fire-WM.png",
+    "sha256": "ad7e37a979fe454037c9bd7b707231b9f7b4b39a747337e4ec55af6789948c50",
+    "variants": [
+      {
+        "file": "group-fire-wm-494b22ba-480.webp",
+        "width": 480,
+        "height": 367
+      },
+      {
+        "file": "group-fire-wm-494b22ba-900.webp",
+        "width": 900,
+        "height": 689
+      },
+      {
+        "file": "group-fire-wm-494b22ba-1250.webp",
+        "width": 1250,
+        "height": 957
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/04/image-769x1024.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/image-769x1024.png",
+    "sha256": "ceb42ac4920f30dd266b7862b9ed1141e94840274fe64f08db29deebac492711",
+    "variants": [
+      {
+        "file": "image-769x1024-1f4b3c46-480.webp",
+        "width": 480,
+        "height": 639
+      },
+      {
+        "file": "image-769x1024-1f4b3c46-769.webp",
+        "width": 769,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/04/image.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/image.png",
+    "sha256": "073514a95d0178c0072add9101faa82a17b91a2c174c930fa44271607f31ef91",
+    "variants": [
+      {
+        "file": "image-d8417d5a-480.webp",
+        "width": 480,
+        "height": 639
+      },
+      {
+        "file": "image-d8417d5a-900.webp",
+        "width": 900,
+        "height": 1198
+      },
+      {
+        "file": "image-d8417d5a-1600.webp",
+        "width": 1600,
+        "height": 2130
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/04/poster-aid-1-1.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/poster-aid-1-1.png",
+    "sha256": "dc9b3ef10ce8096933b06f01cee20be4a3c0df0da003e506d6a601fcc43ed1b3",
+    "variants": [
+      {
+        "file": "poster-aid-1-1-e1a6e533-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "file": "poster-aid-1-1-e1a6e533-900.webp",
+        "width": 900,
+        "height": 900
+      },
+      {
+        "file": "poster-aid-1-1-e1a6e533-1024.webp",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/04/poster-team-6-B-3-1-1.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/poster-team-6-B-3-1-1.png",
+    "sha256": "da1182cdb07f5970f0d7113178ff9bd9d78b8a36beac3357247396af0e15aafd",
+    "variants": [
+      {
+        "file": "poster-team-6-b-3-1-1-394d9b09-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "file": "poster-team-6-b-3-1-1-394d9b09-900.webp",
+        "width": 900,
+        "height": 900
+      },
+      {
+        "file": "poster-team-6-b-3-1-1-394d9b09-1024.webp",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength.png",
+    "sha256": "3caaa1d8a74f707d36a0fcbeb6b61a65d37dba3acb1e63e9ae608b189a5e3172",
+    "variants": [
+      {
+        "file": "solo-fire-wm-2-reducedlength-93e67275-480.webp",
+        "width": 480,
+        "height": 367
+      },
+      {
+        "file": "solo-fire-wm-2-reducedlength-93e67275-900.webp",
+        "width": 900,
+        "height": 689
+      },
+      {
+        "file": "solo-fire-wm-2-reducedlength-93e67275-1250.webp",
+        "width": 1250,
+        "height": 957
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/06/20250712_122917-1152x1536.jpg": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/06/20250712_122917-1152x1536.jpg",
+    "sha256": "315916c867549a64303f821dcae6851dba4b7ba7cd0c5d1f2cd8ed66ad6cc28a",
+    "variants": [
+      {
+        "file": "20250712-122917-1152x1536-ac2d68fc-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "file": "20250712-122917-1152x1536-ac2d68fc-900.webp",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "file": "20250712-122917-1152x1536-ac2d68fc-1152.webp",
+        "width": 1152,
+        "height": 1536
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/06/20250712_124505-1152x1536.jpg": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/06/20250712_124505-1152x1536.jpg",
+    "sha256": "e0ee4c94c7d02dbf19a45d157049d53203c785a87c2fea2fc0f4e9dfc6e38104",
+    "variants": [
+      {
+        "file": "20250712-124505-1152x1536-4a50ad90-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "file": "20250712-124505-1152x1536-4a50ad90-900.webp",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "file": "20250712-124505-1152x1536-4a50ad90-1152.webp",
+        "width": 1152,
+        "height": 1536
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/06/5.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/06/5.png",
+    "sha256": "f025f40f49f98dffda5fbce4f3d14cbd25f41e8ebf43ef6ea1d80fd019636182",
+    "variants": [
+      {
+        "file": "5-67406be9-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "file": "5-67406be9-900.webp",
+        "width": 900,
+        "height": 900
+      },
+      {
+        "file": "5-67406be9-1080.webp",
+        "width": 1080,
+        "height": 1080
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/06/Skjermbilde-2026-06-23-200131.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/06/Skjermbilde-2026-06-23-200131.png",
+    "sha256": "145aa3b12c80c0c078eef6200a3c25256d0b3a4cf42d3c4b35c03074acd5c4cb",
+    "variants": [
+      {
+        "file": "skjermbilde-2026-06-23-200131-502be99e-480.webp",
+        "width": 480,
+        "height": 483
+      },
+      {
+        "file": "skjermbilde-2026-06-23-200131-502be99e-523.webp",
+        "width": 523,
+        "height": 526
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/07/polaris-way-lineup-2-1024x1024.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/07/polaris-way-lineup-2-1024x1024.png",
+    "sha256": "e6e1b886454229af98c022243027c9d5cb537335b93a9f66577ef1b32029a2d6",
+    "variants": [
+      {
+        "file": "polaris-way-lineup-2-1024x1024-cd544d6b-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "file": "polaris-way-lineup-2-1024x1024-cd544d6b-900.webp",
+        "width": 900,
+        "height": 900
+      },
+      {
+        "file": "polaris-way-lineup-2-1024x1024-cd544d6b-1024.webp",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/07/polaris-way-lineup-2.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/07/polaris-way-lineup-2.png",
+    "sha256": "b374fd106e9f46a7b6fa4c2dfee7a2a15797b1a646129a5a218e42c0a31de2de",
+    "variants": [
+      {
+        "file": "polaris-way-lineup-2-4d0ada65-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "file": "polaris-way-lineup-2-4d0ada65-900.webp",
+        "width": 900,
+        "height": 900
+      },
+      {
+        "file": "polaris-way-lineup-2-4d0ada65-1600.webp",
+        "width": 1600,
+        "height": 1600
+      }
+    ]
+  }
+}

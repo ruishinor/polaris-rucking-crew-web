@@ -1,10 +1,176 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {validate,render,esc} from '../src/site.mjs';
-const {pages,nav,footer}=JSON.parse(await readFile(new URL('../content/pages.json',import.meta.url),'utf8'));
-test('all routes validate and render with page identity',()=>{assert.equal(validate(pages,nav,footer).size,pages.length);for(const p of pages){const html=render(p,nav,footer);assert.ok(html.includes('<h1>'+esc(p.title)+'</h1>'));assert.ok(html.includes('id="main"'));assert.ok(html.includes('noindex,nofollow'));assert.doesNotMatch(html,/<script|<iframe|<form/i);}});
-test('duplicate and traversal routes rejected',()=>{for(const path of ['/','/../','//evil/','/x%2f/','/X/'])assert.throws(()=>validate([...pages,{...pages[0],path}],nav,footer));});
-test('unsafe and missing links rejected',()=>{for(const href of ['javascript:alert(1)','/missing/','//evil.com/','https://www.facebook.com@evil.com/']){const p={...pages[0],sections:[{heading:'Test',paragraph:'Test',links:[['Test',href]]}]};assert.throws(()=>validate([p,...pages.slice(1)],nav,footer));}});
-test('content escaped, not interpreted as markup',()=>{const html=render({...pages[0],title:'<script>alert(1)</script>'},nav,footer);assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));});
-test('first-visit information is independent of third-party embeds',()=>{const events=render(pages.find(p=>p.path==='/events/'),nav,footer);assert.match(events,/Every Saturday/);assert.match(events,/Participation is free/);assert.match(events,/mailto:polarisruckingcrew@gmail.com/);assert.match(events,/aria-current="page"/);});
+import { once } from 'node:events';
+import { createHash } from 'node:crypto';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { build } from '../scripts/build.mjs';
+import { preview } from '../scripts/serve.mjs';
+import { eventLists, findArticles, osloDay, readContent, validate } from '../src/content.mjs';
+import { esc, render } from '../src/site.mjs';
+
+const data = await readContent();
+const context = { ...data, ...validate(data), today: '2026-12-03' };
+const output = new URL('../dist/', import.meta.url);
+const read = path => readFile(new URL(path, output), 'utf8');
+
+test('published source routes, dates, authors and taxonomy resolve', () => {
+  assert.equal(Object.keys(data.legacy.published).length, 22);
+  assert.equal(context.articles.length, 8);
+  for (const [path, source] of Object.entries(data.legacy.published)) {
+    const page = context.routes.get(path);
+    assert.equal(page.kind, source.kind);
+    if (source.content !== 'replacement') assert.equal(page.published, source.date);
+  }
+  for (const path of data.legacy.listed) assert.ok(context.routes.has(path), path);
+  const author = context.routes.get('/author/ruishinor/');
+  assert.ok(findArticles(context.articles, author).some(page => page.path === '/philosophy-of-discomfort/'));
+});
+
+test('all pages render one h1, a main landmark, canonical metadata and no active legacy markup', () => {
+  for (const page of context.pages) {
+    const html = render(page, context);
+    assert.equal([...html.matchAll(/<h1>/g)].length, 1, page.path);
+    assert.ok(html.includes('<h1>' + esc(page.title) + '</h1>'), page.path);
+    assert.match(html, /<main id="main"/);
+    assert.match(html, /name="robots" content="noindex,nofollow"/);
+    assert.ok(html.includes(`rel="canonical" href="${context.site.canonical + page.path}"`), page.path);
+    assert.doesNotMatch(html, /<(?:script|iframe|form|object|embed)\b/i);
+  }
+});
+
+test('unsafe, reserved and duplicate paths are rejected', () => {
+  for (const path of ['/', '/../', '//example.com/', '/x%2f/', '/Uppercase/', '/media/', '/404/']) {
+    assert.throws(() => validate({ ...data, entries: [...data.entries, { ...data.entries[0], path }] }),
+      /Unsafe, reserved or duplicate path/);
+  }
+});
+
+test('unsafe content, duplicate anchors and missing destinations are rejected', () => {
+  for (const blocks of [
+    [['script', 'invalid']],
+    [['p', { style: 'invalid' }, 'Text']],
+    [['p', { id: 'main' }, 'Invalid duplication']],
+    [['a', { href: 'javascript:invalid' }, 'Link']],
+    [['a', { href: '//example.com/' }, 'Link']],
+    [['a', { href: 'https://www.facebook.com@example.com/' }, 'Link']],
+    [['a', { href: '/missing/' }, 'Link']],
+    [['a', { href: '/about/#absent' }, 'Link']],
+    [['img', { src: '/media/unknown.webp', alt: 'Missing' }]],
+  ]) {
+    const entries = [...data.entries, { path: '/test-content/', kind: 'page', title: 'Test', description: 'Test', blocks }];
+    assert.throws(() => validate({ ...data, entries }));
+  }
+});
+
+test('content, attribute and metatag text is escaped', () => {
+  const text = '<b>A & "B"</b>';
+  const page = { ...context.routes.get('/about/'), title: text, description: text, blocks: [['p', text]] };
+  const html = render(page, context);
+  assert.ok(html.includes(`<h1>${esc(text)}</h1>`));
+  assert.ok(html.includes(`content="${esc(text)}"`));
+  assert.doesNotMatch(html, /<b>A/);
+});
+
+test('first visit details and a published email pathway are available without embeds', () => {
+  const page = render(context.routes.get('/saturday-ruck/'), context);
+  for (const phrase of ['Every Saturday', 'Participation is free', 'available to borrow', 'track 18', '/contact/']) {
+    assert.ok(page.includes(phrase), phrase);
+  }
+  assert.match(page, /aria-current="page"/);
+  assert.match(render(context.routes.get('/contact/'), context), /href="mailto:polarisruckingcrew@gmail.com"/);
+  const html = render(context.routes.get('/events/'), context);
+  assert.match(html, /No upcoming|There are no upcoming/i);
+  assert.match(html, /id="past"[\s\S]*2026/);
+});
+
+test('event dates use Oslo days and include a multi-day event through its last day', () => {
+  assert.equal(osloDay(new Date('2026-06-27T22:30:00Z')), '2026-06-28');
+  const legacy = context.routes.get('/event/the-polaris-way-earn-your-patch/');
+  const multi = { ...legacy, path: '/event/multi/', startDate: '2026-08-10', endDate: '2026-08-12' };
+  assert.deepEqual(eventLists([legacy, multi], '2026-08-12'), { upcoming: [multi], past: [legacy] });
+  assert.deepEqual(eventLists([legacy, multi], '2026-08-13'), { upcoming: [], past: [multi, legacy] });
+  assert.throws(() => eventLists([], '2026-02-31'), /Expected the current date/);
+});
+
+async function allFiles(directory, prefix = '') {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = await Promise.all(entries.map(entry => entry.isDirectory()
+    ? allFiles(new URL(entry.name + '/', directory), prefix + entry.name + '/')
+    : [prefix + entry.name]));
+  return files.flat().sort();
+}
+
+async function fileHashes() {
+  return Promise.all((await allFiles(output)).map(async path => [path, createHash('sha256')
+    .update(await readFile(new URL(path, output))).digest('hex')]));
+}
+
+test('repeat builds are byte-for-byte stable and drop stale output', async () => {
+  await build({ today: context.today, indexable: true });
+  assert.match(await read('index.html'), /name="robots" content="index,follow"/);
+  assert.match(await read('robots.txt'), /Sitemap:/);
+  await build({ today: context.today });
+  const first = await fileHashes();
+  await writeFile(new URL('stale-test-output.html', output), 'old page');
+  await build({ today: context.today });
+  assert.deepEqual(await fileHashes(), first);
+  assert.match(await read('robots.txt'), /Disallow: \//);
+});
+
+test('built internal links, fragments and responsive media resolve', async () => {
+  const files = new Set(await allFiles(output));
+  const xml = await read('sitemap.xml');
+  const pages = new Map();
+  for (const route of context.routes.keys()) {
+    const html = await read(route.slice(1) + 'index.html');
+    assert.ok(xml.includes(`<loc>${context.site.canonical + route}</loc>`), route);
+    pages.set(route, html);
+  }
+  for (const [path, html] of pages) {
+    for (const [, attribute] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      if (!attribute.startsWith('/') && !attribute.startsWith('#')) continue;
+      const [destination, id] = attribute.split('#');
+      const to = destination || path;
+      assert.ok(pages.has(to) || files.has(to.slice(1)), `${path} → ${attribute}`);
+      if (id) assert.ok(pages.get(to)?.includes(`id="${id}"`), `${path} → ${attribute}`);
+    }
+    for (const [, candidates] of html.matchAll(/srcset="([^"]+)"/g)) {
+      for (const image of candidates.split(', ')) assert.ok(files.has(image.split(' ')[0].slice(1)), image);
+    }
+  }
+  const feed = await read('feed.xml');
+  assert.equal([...feed.matchAll(/<item>/g)].length, context.articles.length);
+  assert.match(await read('wp-sitemap.xml'), /<sitemapindex /);
+});
+
+test('preview handles legacy redirects, media, headers and real 404 responses', async t => {
+  const server = await preview();
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const local = `http://127.0.0.1:${server.address().port}`;
+  const readRoute = path => fetch(local + path, { redirect: 'manual' });
+  for (const [path, target] of [
+    ['/about', '/about/'],
+    ['/about/testimonials/', '/testimonials/'],
+    ['/?page_id=662', '/blog/'],
+    ['/event/cact/', '/cact/'],
+    ['/feed/', '/feed.xml'],
+  ]) {
+    const response = await readRoute(path);
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('location'), target);
+  }
+  const original = await readRoute(data.site.logo);
+  assert.equal(original.status, 308);
+  const image = await readRoute(original.headers.get('location'));
+  assert.equal(image.headers.get('content-type'), 'image/webp');
+  await image.arrayBuffer();
+  const missing = await readRoute('/this-route-does-not-exist/');
+  assert.equal(missing.status, 404);
+  assert.match(missing.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+  assert.equal(missing.headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert.match(await missing.text(), /Page not found/);
+  assert.equal((await readRoute('/.git/config')).status, 404);
+  assert.equal((await fetch(local, { method: 'POST' })).status, 405);
+});
