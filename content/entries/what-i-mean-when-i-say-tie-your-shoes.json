@@ -5,6 +5,7 @@
   "published": "2026-04-12",
   "description": "Every session, I say some version of the same thing.",
   "author": "RuckLeader",
+  "summary": "Cultures don’t change through announcements. They change through repeated, visible proof that something is actually okay.",
   "categories": [
     "rucking",
     "team-development",
@@ -18,6 +19,7 @@
     "walking"
   ],
   "image": "/wp-content/uploads/2026/04/group-fire-WM.png",
+  "imageAlt": "autumn night, a bonfire is stacked in the middle of a group of four people, in front of a wooden shelter, where a man dressed in outdoors clothing stands on the edge of the shelter floor, his gaze is directed down towards the flames",
   "blocks": [
     ["h2", "What it takes to actually ask. On small problems and the cost of waiting,"],
     ["hr"],

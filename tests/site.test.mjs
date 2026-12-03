@@ -29,8 +29,9 @@ test('published source routes, dates, authors and taxonomy resolve', () => {
 test('all pages render one h1, a main landmark, canonical metadata and no active legacy markup', () => {
   for (const page of context.pages) {
     const html = render(page, context);
-    assert.equal([...html.matchAll(/<h1>/g)].length, 1, page.path);
-    assert.ok(html.includes('<h1>' + esc(page.title) + '</h1>'), page.path);
+    const headings = [...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)];
+    assert.equal(headings.length, 1, page.path);
+    assert.ok(headings[0][1].replace(/<[^>]+>/g, '').includes(esc(page.title)), page.path);
     assert.match(html, /<main id="main"/);
     assert.match(html, /name="robots" content="noindex,nofollow"/);
     assert.ok(html.includes(`rel="canonical" href="${context.site.canonical + page.path}"`), page.path);

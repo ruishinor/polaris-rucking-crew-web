@@ -18,9 +18,11 @@ function link(label, href, className = '') {
   return `<a href="${esc(href)}"${className ? ` class="${className}"` : ''}>${esc(label)}</a>`;
 }
 
-function navigation(items, path, label) {
-  return `<nav aria-label="${esc(label)}">${items.map(([text, href]) =>
-    `<a href="${esc(href)}"${path === href ? ' aria-current="page"' : ''}>${esc(text)}</a>`).join('')}</nav>`;
+function navigation(items, path, label, eventMenu = '') {
+  return `<nav aria-label="${esc(label)}">${items.map(([text, href]) => {
+    const anchor = `<a href="${esc(href)}"${path === href ? ' aria-current="page"' : ''}>${esc(text)}</a>`;
+    return href === '/events/' && eventMenu ? `<div class="event-nav-item">${anchor}${eventMenu}</div>` : anchor;
+  }).join('')}</nav>`;
 }
 
 function image(key, context, { alt = '', eager = false, sizes = '(max-width: 760px) 92vw, 760px' } = {}) {
@@ -39,12 +41,18 @@ function rich(node, context, founderTitle) {
   if (typeof node === 'string') return esc(node);
   const { tag, attrs, children } = splitNode(node);
   if (tag === 'img') return image(attrs.src, context, { alt: attrs.alt });
+  const listRole = tag === 'ul' && ['programme-photos', 'support-checklist', 'testimonial-collection'].includes(attrs.layout)
+    ? ' role="list"' : '';
   const attributes = Object.entries(attrs).map(([name, value]) =>
     ` ${name === 'layout' ? 'class' : name}="${esc(value)}"`).join('');
   if (tag === 'br' || tag === 'hr') return `<${tag}${attributes}>`;
   const title = attrs.layout === 'founder-copy' && founderTitle ? `<h1>${esc(founderTitle)}</h1>` : '';
+  if (attrs.layout === 'testimonial-collection') {
+    return `<ul${attributes}${listRole}>${children.filter(Array.isArray).map(item => quoteCard(item, context)).join('')}</ul>`;
+  }
   const contents = children.map(child => rich(child, context, founderTitle)).join('');
-  const markup = `<${tag}${attributes}>${title}${contents}</${tag}>`;
+  if (attrs.layout === 'programme-title') return `<h1${attributes}>${contents}</h1>`;
+  const markup = `<${tag}${attributes}${listRole}>${title}${contents}</${tag}>`;
   // Tables may scroll inside the reading column at large text sizes.
   if (tag === 'table') return `<div class="table-scroll" role="region" aria-label="Table" tabindex="0">${markup}</div>`;
   return markup;
@@ -72,17 +80,15 @@ function byline(page) {
 
 function header(context, path) {
   const { site } = context;
-  const mainLinks = navigation(site.nav, path, 'Main navigation');
   const eventLinks = navigation(site.eventNav, path, 'Event pages');
+  const eventMenu = `<details class="event-menu"><summary aria-label="More event pages"><span class="chevron" aria-hidden="true"></span></summary>
+      <div class="event-menu-links">${eventLinks}</div></details>`;
   return `<header class="site-header"><div class="wrap header-layout">
     <a class="brand" href="/">${esc(site.name)}</a>
-    <div class="desktop-nav">${mainLinks}
-      <details class="event-menu"><summary aria-label="More event pages"><span class="chevron" aria-hidden="true"></span></summary>
-      ${eventLinks}</details>
-    </div>
+    <div class="desktop-nav">${navigation(site.nav, path, 'Main navigation', eventMenu)}</div>
     <details class="mobile-nav">
       <summary aria-label="Main menu"><span class="menu-lines" aria-hidden="true"></span></summary>
-      <div class="mobile-menu-items">${mainLinks}${eventLinks}</div>
+      <div class="mobile-menu-items">${navigation(site.nav, path, 'Main navigation')}${eventLinks}</div>
     </details>
   </div></header>`;
 }
@@ -99,11 +105,11 @@ function footer(context, path) {
   const { site } = context;
   const email = 'mailto:' + site.email;
   return `<footer class="site-footer"><div class="wrap footer-layout">
-    <section><h2>About</h2><p>${esc(site.identity.about)}</p><p>${link('Read more about Polaris', '/about/')}</p></section>
+    <section><h2>About</h2><p>${esc(site.identity.about)} ${link('Read more about Polaris', '/about/')}.</p></section>
     <section><h2>Navigation</h2>${navigation(site.footer, path, 'More from Polaris')}</section>
     <section><h2>Contact Info</h2>
       <p>Operations: ${esc(site.weekly.city)}<br>HQ/Post: ${esc(site.identity.post)}</p>
-      <p>E-mail: ${link(site.email, email)}</p><p>Org.nr: ${esc(site.identity.registration)}</p>
+      <p>E-mail:<br>${link(site.email, email)}</p><p>Org.nr: ${esc(site.identity.registration)}</p>
     </section>
     <nav class="footer-social" aria-label="Email and social media">
       ${socialLink('email', 'Email Polaris', email)}
@@ -169,14 +175,66 @@ function weekly(context) {
   </section>`;
 }
 
-function cards(pages, context) {
+function cards(pages, context, heading = 'h3') {
   return `<ul class="cards" role="list">${pages.map(page => `<li class="card">
   ${page.image ? `<div class="card-photo">${image(page.image, context, { sizes: '(max-width: 560px) 92vw, (max-width: 890px) 45vw, 380px' })}</div>` : ''}
   <div class="card-copy">
-  ${page.kind === 'article' ? `<p class="card-date">${dated(page.published)}</p>` : ''}
+  ${page.kind === 'article' ? categoryLinks(page, context) : ''}
   ${page.kind === 'event' ? `<p class="card-date">${eventDate(page)} · ${esc(page.venue)}</p>` : ''}
-  <h3>${link(page.title, page.path)}</h3><p>${esc(page.description)}</p>
+  <${heading}>${link(page.title, page.path)}</${heading}>
+  ${page.kind === 'article' ? `<p class="card-date"><time datetime="${page.published}">${page.published}</time></p>` : ''}
+  <p>${esc(page.summary ?? page.description)}</p>
   </div></li>`).join('')}</ul>`;
+}
+
+function categoryLinks(page, context) {
+  const categories = page.categories.map(term => context.routes.get(`/category/${term}/`))
+    .sort((a, b) => a.title.localeCompare(b.title, 'en'));
+  return `<p class="category-links">${categories.map(category => link(category.title, category.path)).join(' <span aria-hidden="true">|</span> ')}</p>`;
+}
+
+function quoteCard(item, context) {
+  const { attrs, children } = splitNode(item);
+  const excerpt = context.site.homeTestimonials.find(quote => quote.id === attrs.id);
+  if (!excerpt) return rich(item, context);
+  const heading = children.find(part => Array.isArray(part) && part[0] === 'h2');
+  const quote = children.find(part => Array.isArray(part) && part[0] === 'blockquote');
+  const quoteText = splitNode(quote).children.filter(part => typeof part === 'string').join('');
+  const longQuote = quoteText.length > 340;
+  const id = esc(attrs.id);
+  const text = longQuote
+    ? `<blockquote class="quote-excerpt" lang="${esc(excerpt.language)}">${esc(excerpt.quote)}</blockquote>
+      <details class="quote-detail"><summary>${esc(`Read ${excerpt.author}’s full testimonial`)}</summary>
+      <div id="${id}" tabindex="-1">${rich(quote, context)}</div></details>`
+    : rich(quote, context);
+  return `<li${longQuote ? '' : ` id="${id}"`} class="quote-card">
+    <p class="quote-author">${esc(excerpt.author)}</p>${rich(heading, context)}${text}</li>`;
+}
+
+function testimonialPage(page, context) {
+  const intro = splitNode(page.blocks.find(block => splitNode(block).attrs.layout === 'testimonial-intro')).children;
+  const invitation = splitNode(page.blocks.find(block => splitNode(block).attrs.layout === 'testimonial-invitation')).children;
+  const quotes = page.blocks.find(block => splitNode(block).attrs.layout === 'testimonial-collection');
+  const [title, tagline, purpose, ...background] = intro;
+  const transition = background.pop();
+  const [invitationTitle, invitationCopy] = invitation;
+  const subtitle = splitNode(title).children.map(part => rich(part, context)).join('');
+  const inviteHeading = splitNode(invitationTitle).children.filter(part => part[0] !== 'br')
+    .map(part => rich(part, context)).join('');
+  return `<article class="wrap boxed prose testimonial-page">
+    <header class="testimonial-intro">
+      <h1>${subtitle}<span class="sr-only"> – ${esc(page.title)}</span></h1>
+      ${rich(tagline, context)}${rich(purpose, context)}
+      <details class="testimonial-context"><summary>Why we ruck together</summary>
+        ${background.map(block => rich(block, context)).join('')}
+      </details>
+    </header>
+    ${transition ? `<div class="testimonial-transition">${rich(transition, context)}</div>` : ''}
+    ${rich(quotes, context)}
+    <section class="testimonial-invitation"><h2>${inviteHeading}</h2>
+      ${rich(invitationCopy, context)}
+      ${link('Join the Saturday Ruck →', '/saturday-ruck/', 'button')}</section>
+  </article>`;
 }
 
 function testimonials(site) {
@@ -247,6 +305,7 @@ function home(page, context) {
 function events(context) {
   const { upcoming, past } = eventLists(context.pages, context.today);
   return `<div class="wrap listing event-listing">
+    <h1 class="sr-only">Events</h1>
     <section id="upcoming"><h2>Upcoming special events</h2>${upcoming.length
       ? cards(upcoming, context) : '<p class="event-status">There are no upcoming special events on the calendar.</p>'}</section>
     <section id="past"><h2>Latest past events</h2>${past.length ? cards(past, context) : '<p>There are no past events on the calendar yet.</p>'}
@@ -259,9 +318,15 @@ function events(context) {
 
 function archive(page, context) {
   const articles = findArticles(context.articles, page);
-  return `<div class="wrap listing"><section><h2>Articles</h2>${articles.length ? cards(articles, context)
-    : '<p>There are no published articles here.</p>'}
-  <p><a href="/topics/">Browse article topics</a> · <a href="/blog/">All articles</a></p></section></div>`;
+  return archiveListing(page, articles, context);
+}
+
+function archiveListing(page, articles, context) {
+  const directoryLink = page.path === '/blog/' ? link('Article RSS feed', '/feed.xml') : link('All articles', '/blog/');
+  return `<div class="wrap listing archive-listing"><h1 class="sr-only">${esc(page.title)}</h1>
+    ${articles.length ? cards(articles, context, 'h2') : '<p>There are no published articles here.</p>'}
+    <p class="archive-tools">${link('Browse topics', '/topics/')} · ${directoryLink}</p>
+  </div>`;
 }
 
 function topics(context) {
@@ -283,30 +348,68 @@ function articleLinks(page, context) {
 
 function intro(page) {
   return `<div class="wrap page-intro"><div class="reading-width">
-    ${page.kind === 'article' ? '<p class="eyebrow"><a href="/blog/">Articles</a></p>' : ''}
-    ${page.kind === 'event' ? '<p class="eyebrow"><a href="/events/">Events</a></p>' : ''}
     <h1>${esc(page.title)}</h1>
     ${page.path === '/about/' ? '' : `<p class="lede">${esc(page.description)}</p>`}
-    ${page.kind === 'article' ? byline(page) : ''}
   </div></div>`;
 }
 
+function article(page, context) {
+  const body = page.blocks.map(block => rich(block, context)).join('\n');
+  const photo = page.image ? `<div class="article-hero">${image(page.image, context, {
+    alt: page.imageAlt ?? '', eager: true, sizes: '100vw',
+  })}</div>` : '';
+  const index = context.articles.indexOf(page);
+  const previous = context.articles[index + 1];
+  const next = context.articles[index - 1];
+  const related = context.articles.filter(other => other !== page
+    && other.categories.some(term => page.categories.includes(term))).slice(0, 3);
+  return `<div class="article-page">
+    <header class="article-heading"><div class="wrap">${categoryLinks(page, context)}<h1>${esc(page.title)}</h1></div></header>
+    ${photo}
+    <article class="wrap boxed prose article-body">${body}${byline(page)}${articleLinks(page, context)}</article>
+    <div class="wrap article-nav"><nav aria-label="Adjacent articles">
+      ${previous ? `<p><span>Previous article</span><br>${link(previous.title, previous.path)}</p>` : ''}
+      ${next ? `<p><span>Next article</span><br>${link(next.title, next.path)}</p>` : ''}
+    </nav></div>
+    ${related.length ? `<section class="wrap article-related"><h2>Similar Posts</h2>${cards(related, context)}</section>` : ''}
+  </div>`;
+}
+
+const boxedPages = {
+  '/volunteering/': 'volunteering-page',
+  '/funding-and-support/': 'funding-page',
+  '/ruck-clubs/': 'club-page',
+  '/video-gallery/': 'video-page',
+  '/privacy-policy/': 'privacy-page',
+  '/cact/': 'programme cact-page',
+  '/polaris-way/': 'programme polaris-way-page',
+};
+
 function prose(page, context) {
+  const isCact = page.path === '/cact/';
+  const isPolarisWay = page.path === '/polaris-way/';
+  const isHistoricProgramme = isPolarisWay || isCact;
   const body = page.blocks.map(block => rich(block, context)).join('\n');
   const { site, today } = context;
   const isPast = page.kind === 'event' && (page.endDate ?? page.startDate) < today;
   const eventInfo = page.kind === 'event'
-    ? `<p class="callout"><strong>${isPast ? 'Past event' : 'Event date'}</strong> · ${eventDate(page)} · ${esc(page.venue)}</p>` : '';
-  const isHistoricProgramme = page.path === '/polaris-way/' || page.path === '/cact/';
+    ? `<p class="event-status"><strong>${isPast ? 'Past event' : 'Event date'}</strong> · ${eventDate(page)} · ${esc(page.venue)}</p>` : '';
   const archiveNote = isHistoricProgramme ? `<p class="callout">This is the 2026 programme. ${link('See current activities', '/events/')}.</p>` : '';
   const contact = page.path === '/contact/' ? `<p>${link(site.email, 'mailto:' + site.email, 'button')}</p><p>You can also reach us on ${link('Instagram', site.instagram)} or ${link('Facebook', site.facebook)}.</p>` : '';
-  const support = page.path === '/funding-and-support/' ? `<p class="callout">${link('Contact Polaris', '/contact/')} for current ways to contribute equipment, storage space or financial support.</p>` : '';
+  const support = page.path === '/funding-and-support/' ? `<p class="support-contact">${link('Contact Polaris', '/contact/')} for current ways to contribute equipment, storage space or financial support.</p>` : '';
   const weekInfo = page.path === '/saturday-ruck/' ? `${weekly(context)}<p>For activity changes, ${link('ask the crew', '/contact/')} or check ${link('Polaris on Facebook', site.weekly.updates)}.</p>` : '';
-  const leadPhoto = page.image && !JSON.stringify(page.blocks).includes(JSON.stringify(page.image))
-    ? `<figure class="feature-photo">${image(page.image, context, { alt: page.imageAlt ?? '' })}</figure>` : '';
-  const photos = page.path === '/video-gallery/' ? ' video-gallery' : '';
-  return `<div class="wrap"><div class="prose${photos}">${eventInfo}${archiveNote}${contact}${support}${weekInfo}${leadPhoto}${body}
-  ${page.kind === 'article' ? articleLinks(page, context) : ''}</div></div>`;
+  if (page.kind === 'event') {
+    return `<article class="wrap boxed prose single-event">${eventInfo}
+      <p class="event-back">${link('← All events', '/events/')}</p>
+      <h1>${esc(page.title)}</h1>${body}</article>`;
+  }
+  if (boxedPages[page.path]) {
+    const title = isPolarisWay ? `<h1 class="programme-title">${esc(page.title)}</h1>`
+      : isCact ? '' : `<h1 class="${page.path === '/privacy-policy/' ? '' : 'sr-only'}">${esc(page.title)}</h1>`;
+    const content = page.path === '/video-gallery/' ? `<div class="video-gallery">${body}</div>` : body;
+    return `<article class="wrap boxed prose ${boxedPages[page.path]}">${title}${content}${support}${archiveNote}</article>`;
+  }
+  return intro(page) + `<div class="wrap"><div class="prose">${contact}${weekInfo}${body}</div></div>`;
 }
 
 export function render(page, context) {
@@ -315,14 +418,15 @@ export function render(page, context) {
     const content = page.blocks.map(block => rich(block, context, page.title)).join('\n');
     return layout(page, `<div class="wrap about-body">${content}</div>`, context);
   }
+  if (page.path === '/testimonials/') return layout(page, testimonialPage(page, context), context);
+  if (page.kind === 'article') return layout(page, article(page, context), context);
   const sections = {
     '/events/': () => events(context),
-    '/blog/': () => `<div class="wrap listing"><section><div class="section-heading"><h2>All articles</h2><a href="/topics/">Browse topics</a></div>
-      ${cards(context.articles, context)}<p><a href="/feed.xml">Article RSS feed</a></p></section></div>`,
-    '/topics/': () => topics(context),
+    '/blog/': () => archiveListing(page, context.articles, context),
+    '/topics/': () => intro(page) + topics(context),
   };
   const content = sections[page.path]?.() ?? (page.kind === 'archive' ? archive(page, context) : prose(page, context));
-  return layout(page, intro(page) + content, context);
+  return layout(page, content, context);
 }
 
 export function redirect(target, canonical) {

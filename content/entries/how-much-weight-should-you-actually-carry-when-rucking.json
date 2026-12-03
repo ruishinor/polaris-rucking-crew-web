@@ -5,6 +5,7 @@
   "published": "2026-03-19",
   "description": "If you weigh 80 kg (180 lbs) and someone tells you to start rucking with 2 kg (5 lbs), they're being too cautious.",
   "author": "RuckLeader",
+  "summary": "A straightforward guide to finding your starting rucking weight, progressing safely, and avoiding unnecessary gear purchases.",
   "categories": [
     "fitness",
     "gear",
@@ -23,6 +24,7 @@
     "walking"
   ],
   "image": "/wp-content/uploads/2026/03/polaris-rucks-all-raw-3-scaled.png",
+  "imageAlt": "A photograph of a collection of various rucksacks and a travel bag stacked on the concrete floor in front of a bright red building door and an entrance with glass panels. The collection consists of rucksacks of various types and sizes – from tactical branded rucksacks to ordinary, everyday rucksacks – in different colours. At the front lies a black sandbag specially designed for rucking. A modified rucksack has bright yellow reflective straps and a water bottle pocket on the side. Several feature a MOLLE system. Half of these have a morale patch with the iconic design representing the Polaris Rucking Crew attached to the front.",
   "blocks": [
     ["h2", "The formula for choosing your starting weight, progressing safely, and avoiding unnecessary gear."],
     ["p", "If you weigh 80 kg (180 lbs) and someone tells you to start rucking with 2 kg (5 lbs), they're being too cautious."],

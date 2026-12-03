@@ -113,6 +113,19 @@ def verify(url, executable, axe, captures):
             carousel.get_by_role("link", name="Read the full testimonial").click()
             expect(page).to_have_url(re.compile(r"/testimonials/#testimonial-aina$"))
             expect(page.locator("#testimonial-aina")).to_be_visible()
+            collection = page.locator(".testimonial-collection")
+            expect(collection.locator(".quote-card")).to_have_count(4)
+            assert collection.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == (
+                2 if width >= 768 else 1
+            )
+            disclosure = collection.get_by_text("Read Dag’s full testimonial", exact=True)
+            disclosure.focus()
+            page.keyboard.press("Enter")
+            expect(page.locator("#testimonial-dag")).to_be_visible()
+            page.keyboard.press("Enter")
+            expect(page.locator("#testimonial-dag")).to_be_hidden()
+            page.get_by_role("link", name="Join the Saturday Ruck").click()
+            expect(page).to_have_url(re.compile(r"/saturday-ruck/$"))
 
             page.goto(url.rstrip("/") + "/about/", wait_until="networkidle")
             expect(page.get_by_role("heading", level=1)).to_have_text("The Founder")
@@ -131,7 +144,8 @@ def verify(url, executable, axe, captures):
                 assert concept["y"] == mission["y"] and concept["x"] < mission["x"]
 
             for path in ("/", "/saturday-ruck/", "/events/", "/blog/", "/testimonials/",
-                         "/video-gallery/", "/contact/", "/about/", "/cact/", "/polaris-way/"):
+                         "/video-gallery/", "/contact/", "/about/", "/cact/", "/polaris-way/",
+                         "/volunteering/", "/funding-and-support/", "/ruck-clubs/", "/privacy-policy/"):
                 page.goto(url.rstrip("/") + path)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, path)
                 assert page.locator("img:not([alt])").count() == 0, path
@@ -156,6 +170,8 @@ def verify(url, executable, axe, captures):
         fallback.goto(url)
         expect(fallback.locator("[data-slide]:visible")).to_have_count(4)
         expect(fallback.get_by_role("button", name="Next testimonial")).to_be_hidden()
+        fallback.goto(url.rstrip("/") + "/testimonials/#testimonial-dag")
+        expect(fallback.locator("#testimonial-dag")).to_be_visible()
         browser.close()
 
 

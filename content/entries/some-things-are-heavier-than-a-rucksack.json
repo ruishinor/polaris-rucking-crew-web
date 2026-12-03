@@ -5,6 +5,7 @@
   "published": "2026-04-15",
   "description": "Every session, I say some version of the same thing.",
   "author": "RuckLeader",
+  "summary": "Depression doesn’t announce itself cleanly. It often arrives as a general dulling — a flatness where things that used to mean something start to feel like they’re behind glass. The gap between how you’re feeling and how you’re supposed to be feeling becomes its own kind of weight. So you don’t mention it. You tie your shoes on the go.",
   "categories": [
     "fitness",
     "mental-health-awareness",
@@ -17,6 +18,7 @@
     "mental-health"
   ],
   "image": "/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength.png",
+  "imageAlt": "winter night, snow on the ground, lit bonfire pit in front of a wooden shelter, a man dressed in outdoors clothing sits alone on the edge of the shelter floor, gazing into the fire",
   "blocks": [
     ["h2", "On depression, isolation, and what it means to ask for a minute."],
     ["p", "Every session, I say some version of the same thing."],

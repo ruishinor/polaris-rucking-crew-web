@@ -11,6 +11,13 @@ const layouts = {
   'concept-mission': 'div', 'community-events': 'div', 'column': 'div', 'home-founder': 'div',
   'founder-quote': 'div', 'founder-columns': 'div', 'founder-copy': 'div', 'founder-media': 'div',
   'founder-photos': 'ul', 'concept-list': 'ul', 'home-poster': 'figure',
+  'testimonial-intro': 'div', 'testimonial-invitation': 'div', 'testimonial-collection': 'ul',
+  'club-photos': 'div', 'support-photos': 'figure', 'support-checklist': 'ul', 'programme-photos': 'ul',
+  'programme-title': 'p',
+};
+const headingLayouts = {
+  'centered-heading': new Set(['h2', 'h3']),
+  'programme-question': new Set(['h2', 'h3']),
 };
 const tags = new Set('p h2 h3 h4 ul ol li blockquote cite strong em br hr a figure figcaption table thead tbody tr th td div img'.split(' '));
 
@@ -81,7 +88,8 @@ function validateBlocks(page, media, anchors, links) {
     for (const [name, value] of Object.entries(attrs)) {
       if (name === 'id') {
         addAnchor(value, anchors, page.path);
-      } else if (name === 'layout' && typeof value === 'string' && layouts[value] === tag) {
+      } else if (name === 'layout' && typeof value === 'string'
+        && (layouts[value] === tag || (Object.hasOwn(headingLayouts, value) && headingLayouts[value].has(tag)))) {
         continue;
       } else if (name === 'lang' && ['en', 'nb', 'nn'].includes(value)) {
         continue;
@@ -167,6 +175,7 @@ export function validate({ entries, site, legacy, media, files }) {
       throw Error(`Invalid entry: ${page.path}`);
     }
     if (page.kind === 'article' && (!date(page.published) || !nonempty(page.author)
+      || (page.summary !== undefined && !nonempty(page.summary))
       || !slugPattern.test(page.author.toLowerCase())
       || ![page.categories, page.tags].every(terms => Array.isArray(terms)
         && new Set(terms).size === terms.length && terms.every(term => typeof term === 'string' && slugPattern.test(term))))) {

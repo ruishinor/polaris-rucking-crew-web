@@ -5,6 +5,7 @@
   "published": "2026-07-01",
   "description": "The annual Polaris Way patch event has come and gone, and we find that it is worth clearing up some possible misunderstandings that could arise from our…",
   "author": "RuckLeader",
+  "summary": "The Polaris Way is not a normal Saturday ruck. It is extra. It is a testing ground where the team is pushed close to the edge of what it can do together. But the numbers are not the point. Weight, time, distance, and minutes left do not tell you which team was better. In Polaris, the only valid currency is effort. The patch is earned by showing up, carrying your part, staying with the team, and finishing the intended experience together.",
   "categories": [
     "events",
     "fitness",
@@ -28,6 +29,7 @@
     "training"
   ],
   "image": "/wp-content/uploads/2026/07/polaris-way-lineup-2.png",
+  "imageAlt": "Photo of several rucks lined up outdoors on grass and dirt, with a text box reading: “‘The Polaris Way’ — Earned in Effort, Not Measured in Numbers.” The image promotes a Polaris Rucking Crew reflection post about effort, teamwork, and earning the patch.",
   "blocks": [
     ["h2", ["strong", "‘The Polaris Way’"], ["br"], "Earned in Effort, Not Measured in Numbers"],
     ["h2", "This Was Not a Normal Saturday Ruck"],

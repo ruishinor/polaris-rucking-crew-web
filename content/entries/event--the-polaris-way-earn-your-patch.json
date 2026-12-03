@@ -8,6 +8,7 @@
   "endDate": "2026-06-28",
   "venue": "Oda Kroghs Bro, Oslo",
   "image": "/wp-content/uploads/2026/06/Skjermbilde-2026-06-23-200131.png",
+  "imageAlt": "Event Image - Collage",
   "blocks": [
     ["p", ["strong", "Event details"]],
     ["p", ["strong", "Date"], ": 28.06.2026"],

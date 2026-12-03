@@ -48,6 +48,13 @@ SOURCE_LAYOUTS = {
         "kadence-column605_268d15-47": "founder-media",
         "kb-gallery-ul": "founder-photos",
     },
+    "/testimonials/": {
+        "kadence-column1732_5e114a-63": "testimonial-intro",
+        "kadence-column1732_6e7917-00": "testimonial-invitation",
+        "kt-testimonial-grid-wrap": "testimonial-collection",
+    },
+    "/cact/": {"kb-gallery-ul": "programme-photos"},
+    "/polaris-way/": {"kb-gallery-ul": "programme-photos"},
 }
 TESTIMONIAL_ANCHORS = {
     "Dag": "testimonial-dag",
@@ -88,6 +95,7 @@ ENTRY_OVERRIDES = {
            "imageAlt": "Polaris crew members working together outdoors"},
     "/about/": {"title": "The Founder",
                 "description": "Our founder Alexander Holf on the crew, sharing effort and making rucking accessible."},
+    "/testimonials/": {"description": "Polaris participants share how the Saturday Ruck helps them find connection and community in Oslo."},
     "/video-gallery/": {"description": "Watch four original clips from the crew about Saturday rucks, adversity and adventure."},
     "/funding-and-support/": {"description": "Help keep Polaris rucks free by contributing equipment, storage space or financial support."},
     "/event/the-polaris-way-earn-your-patch/": {"description": "The 28 June 2026 team ruck in Oslo, with the original event details, route distance and packing list."},
@@ -128,7 +136,7 @@ def parse_html(raw):
 
 
 def capture(path):
-    pages, routes, sitemap_files, observed_media = {}, {}, {}, set()
+    pages, routes, sitemap_files, observed_media, article_summaries = {}, {}, {}, set(), {}
     with ZipFile(path) as archive:
         entries = archive.infolist()
         if len(entries) > 500 or sum(info.file_size for info in entries) > 40 * 1024 * 1024:
@@ -165,13 +173,19 @@ def capture(path):
                     content = doc.xpath("//*[contains(concat(' ',normalize-space(@class),' '),' entry-content ')]")
                     if content:
                         pages[target.path] = content[0]
+                if "blog" in doc.xpath("string(//body/@class)").split():
+                    for card in doc.xpath("//main//article"):
+                        url = urlsplit(card.xpath('string(.//h2[contains(@class,"entry-title")]/a/@href)'))
+                        paragraphs = card.xpath('.//*[contains(@class,"entry-summary")]/p')
+                        if url.hostname in HOSTS and ROUTE.fullmatch(url.path) and paragraphs:
+                            article_summaries[url.path] = " ".join(plain(p.text_content()) for p in paragraphs)
             if name.startswith("sitemaps/"):
                 locs = [urlsplit(n.text) for n in load_xml(raw).findall(".//{*}loc")]
                 sitemap_files[PurePosixPath(name).name] = [loc.path for loc in locs if loc.hostname in HOSTS]
                 for loc in locs:
                     if loc.hostname in HOSTS and ROUTE.fullmatch(loc.path):
                         routes[loc.path] = name
-    return pages, routes, sitemap_files, observed_media
+    return pages, routes, sitemap_files, observed_media, article_summaries
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -349,9 +363,17 @@ def convert_body(root, path, id_paths, media):
                 previous_heading = 2
             else:
                 previous_heading = 3
-            if path == "/testimonials/" and any(c in copy.lower() for c in ("å", "ø", "æ", "flott tilbud", "anbefales")):
-                return [["h3", {"lang": "nb"}, *kids]]
-            return [[f"h{previous_heading}", *kids]]
+            if path == "/testimonials/" and "kt-testimonial-title" in cls:
+                return [["h2", {"lang": "nb"}, *kids]]
+            heading_layout = None
+            if path in {"/cact/", "/polaris-way/"} and "has-background" in cls:
+                heading_layout = "programme-question"
+            elif path in {"/funding-and-support/", "/cact/", "/polaris-way/"} and "has-text-align-center" in cls:
+                heading_layout = "centered-heading"
+            tag = f"h{previous_heading}"
+            if path == "/volunteering/":
+                tag = "h2"
+            return [[tag, *([{"layout": heading_layout}] if heading_layout else []), *kids]]
         attrs = {}
         if anchor in ANCHORS and anchor not in seen_anchors:
             seen_anchors.add(anchor)
@@ -359,6 +381,11 @@ def convert_body(root, path, id_paths, media):
         layout = ROW_LAYOUTS.get((path, anchor))
         if layout is None and node.tag in {"div", "ul"}:
             layout = next((source_layouts[token] for token in cls.split() if token in source_layouts), None)
+        if path == "/funding-and-support/":
+            if node.tag == "figure" and "wp-block-gallery" in cls:
+                layout = "support-photos"
+            if node.tag == "ul" and "kt-svg-icon-list" in cls:
+                layout = "support-checklist"
         if layout:
             attrs["layout"] = layout
         if path == "/testimonials/" and node.tag == "li":
@@ -436,6 +463,8 @@ def reconcile_copy(blocks, path):
             block[2][0] = "h2"
         if path == "/" and block[0] == "figure":
             block = ["figure", {"layout": "home-poster"}, *block[1:]]
+        if path == "/cact/" and line == "The Community Asset Capability Test (CACT)":
+            block = ["p", {"layout": "programme-title"}, line]
         if path == "/ruck-clubs/":
             if line.startswith("Below, we have embedded"):
                 continue
@@ -462,11 +491,14 @@ def reconcile_copy(blocks, path):
             if line.startswith("If you have any questions, please reach out"):
                 block = ["p", ["a", {"href": "/contact/"}, "Contact Polaris"], " if you can help with storage."]
             if line == "Support methods" or line == "Become a monthly supporter":
-                block = ["h2", line]
+                block = ["h2", {"layout": "centered-heading"}, line]
             if isinstance(block[1] if len(block) > 1 else None, dict) and block[1].get("id") == "sponsorship":
                 if len(block) > 2 and block[2][0] == "h3":
                     block[2][0] = "h2"
         revised.append(block)
+    if path == "/ruck-clubs/":
+        first = next(i for i, block in enumerate(revised) if block[0] == "figure")
+        revised[first:first + 2] = [["div", {"layout": "club-photos"}, *revised[first:first + 2]]]
     return revised
 
 
@@ -493,11 +525,11 @@ def main(args):
     (args.output / "media").mkdir()
     args.originals.mkdir(parents=True, exist_ok=True, mode=0o700)
     wxr = load_xml(args.wxr.read_bytes()).find("channel")
-    captured, routes, sitemap_files, observed_media = capture(args.capture)
+    captured, routes, sitemap_files, observed_media, article_summaries = capture(args.capture)
     published = [i for i in wxr.findall("item") if i.findtext("{*}status") == "publish"
                  and i.findtext("{*}post_type") in PUBLIC_TYPES]
     ids = {i.findtext("{*}post_id"): wp_path(i.findtext("link")) for i in published}
-    attachments = {i.findtext("{*}post_id"): i.findtext("{*}attachment_url", "")
+    attachments = {i.findtext("{*}post_id"): i
                    for i in wxr.findall("item") if i.findtext("{*}post_type") == "attachment"}
     media, replaced = set(), {"/events/", "/blog/", "/resources/", "/privacy-policy/"}
     entries, index = set(), {}
@@ -522,6 +554,8 @@ def main(args):
                  "description": first_prose(blocks) or f"{title} from Polaris Rucking Crew."}
         if kind == "article":
             entry["author"] = item.findtext("{*}creator")
+            if article_summaries.get(path):
+                entry["summary"] = article_summaries[path]
             for taxonomy in ("category", "post_tag"):
                 entry["categories" if taxonomy == "category" else "tags"] = list(dict.fromkeys(
                     a.get("nicename") for a in item.findall("category") if a.get("domain") == taxonomy))
@@ -529,9 +563,14 @@ def main(args):
             entry["startDate"] = meta(item)["_EventStartDate"].split(" ")[0]
             entry["endDate"] = meta(item)["_EventEndDate"].split(" ")[0]
             entry["venue"] = "Oda Kroghs Bro, Oslo"
-        feature = asset_path(attachments.get(meta(item).get("_thumbnail_id"), ""))
-        if feature:
-            entry["image"] = feature
+        attachment = attachments.get(meta(item).get("_thumbnail_id"))
+        if attachment is not None:
+            feature = asset_path(attachment.findtext("{*}attachment_url", ""))
+            if feature:
+                entry["image"] = feature
+                alt = plain(meta(attachment).get("_wp_attachment_image_alt", ""))
+                if alt:
+                    entry["imageAlt"] = alt
         entry.update(ENTRY_OVERRIDES.get(path, {}))
         if image := entry.get("image"):
             media.add(image)
@@ -546,8 +585,8 @@ def main(args):
     media.add(logo)
     media.add("/wp-content/uploads/2026/01/Team-Dice-Move-6-kavesk-JPG.jpg")
     families = {media_family(source) for source in media}
-    observed_media.update(source for url in attachments.values()
-                          if (source := asset_path(url)) and media_family(source) in families)
+    observed_media.update(source for item in attachments.values()
+                          if (source := asset_path(item.findtext("{*}attachment_url", ""))) and media_family(source) in families)
     aliases = {}
     by_family = {}
     for source in sorted(media):
