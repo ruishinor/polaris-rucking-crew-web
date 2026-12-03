@@ -1,0 +1,337 @@
+{
+  "sources": {
+    "wxr": "385918f2275d36bddac5b7c77e39d0688d77278fc3cab9a09e29e6053202fa39",
+    "capture": "9e64d1e9c763c60ed1da6e2710f8c3286a754180e88ed01f58bc43b9694a8bc7"
+  },
+  "published": {
+    "/privacy-policy/": {
+      "id": "3",
+      "kind": "page",
+      "date": "2026-01-05",
+      "content": "replacement"
+    },
+    "/": {
+      "id": "8",
+      "kind": "page",
+      "date": "2021-03-20",
+      "content": "capture"
+    },
+    "/about/": {
+      "id": "605",
+      "kind": "page",
+      "date": "2025-01-20",
+      "content": "capture"
+    },
+    "/blog/": {
+      "id": "662",
+      "kind": "page",
+      "date": "2026-01-23",
+      "content": "replacement"
+    },
+    "/resources/": {
+      "id": "694",
+      "kind": "page",
+      "date": "2021-03-23",
+      "content": "replacement"
+    },
+    "/funding-and-support/": {
+      "id": "1499",
+      "kind": "page",
+      "date": "2026-01-15",
+      "content": "capture"
+    },
+    "/volunteering/": {
+      "id": "1624",
+      "kind": "page",
+      "date": "2026-01-16",
+      "content": "capture"
+    },
+    "/ruck-clubs/": {
+      "id": "1674",
+      "kind": "page",
+      "date": "2026-01-18",
+      "content": "capture"
+    },
+    "/testimonials/": {
+      "id": "1732",
+      "kind": "page",
+      "date": "2026-01-23",
+      "content": "capture"
+    },
+    "/video-gallery/": {
+      "id": "1859",
+      "kind": "page",
+      "date": "2026-01-27",
+      "content": "capture"
+    },
+    "/events/": {
+      "id": "2073",
+      "kind": "page",
+      "date": "2026-04-29",
+      "content": "replacement"
+    },
+    "/polaris-way/": {
+      "id": "2152",
+      "kind": "page",
+      "date": "2026-06-01",
+      "content": "capture"
+    },
+    "/cact/": {
+      "id": "2171",
+      "kind": "page",
+      "date": "2026-06-04",
+      "content": "capture"
+    },
+    "/philosophy-of-discomfort/": {
+      "id": "1796",
+      "kind": "article",
+      "date": "2026-01-23",
+      "content": "wxr"
+    },
+    "/the-fitness-hack-thats-been-hiding-in-plain-sight-why-rucking-works/": {
+      "id": "1874",
+      "kind": "article",
+      "date": "2026-02-13",
+      "content": "wxr"
+    },
+    "/the-ill-look-stupid-myth-spoiler-alert-no-one-is-watching-you-ruck/": {
+      "id": "1894",
+      "kind": "article",
+      "date": "2026-02-27",
+      "content": "wxr"
+    },
+    "/how-much-weight-should-you-actually-carry-when-rucking/": {
+      "id": "1912",
+      "kind": "article",
+      "date": "2026-03-19",
+      "content": "wxr"
+    },
+    "/urban-rucking-the-city-already-is-your-trail/": {
+      "id": "1928",
+      "kind": "article",
+      "date": "2026-04-05",
+      "content": "wxr"
+    },
+    "/what-i-mean-when-i-say-tie-your-shoes/": {
+      "id": "1937",
+      "kind": "article",
+      "date": "2026-04-12",
+      "content": "wxr"
+    },
+    "/some-things-are-heavier-than-a-rucksack/": {
+      "id": "1939",
+      "kind": "article",
+      "date": "2026-04-15",
+      "content": "wxr"
+    },
+    "/event/the-polaris-way-earn-your-patch/": {
+      "id": "2221",
+      "kind": "event",
+      "date": "2026-06-23",
+      "content": "wxr"
+    },
+    "/earned-in-effort-not-measured-in-numbers/": {
+      "id": "2231",
+      "kind": "article",
+      "date": "2026-07-01",
+      "content": "wxr"
+    }
+  },
+  "sitemaps": {
+    "wp-sitemap-posts-page-1.xml": [
+      "/privacy-policy/",
+      "/",
+      "/about/",
+      "/blog/",
+      "/resources/",
+      "/funding-and-support/",
+      "/volunteering/",
+      "/ruck-clubs/",
+      "/testimonials/",
+      "/video-gallery/",
+      "/events/",
+      "/polaris-way/",
+      "/cact/"
+    ],
+    "wp-sitemap-posts-post-1.xml": [
+      "/philosophy-of-discomfort/",
+      "/the-fitness-hack-thats-been-hiding-in-plain-sight-why-rucking-works/",
+      "/the-ill-look-stupid-myth-spoiler-alert-no-one-is-watching-you-ruck/",
+      "/how-much-weight-should-you-actually-carry-when-rucking/",
+      "/urban-rucking-the-city-already-is-your-trail/",
+      "/what-i-mean-when-i-say-tie-your-shoes/",
+      "/some-things-are-heavier-than-a-rucksack/",
+      "/earned-in-effort-not-measured-in-numbers/"
+    ],
+    "wp-sitemap-taxonomies-category-1.xml": [
+      "/category/uncategorized/",
+      "/category/events/",
+      "/category/philosophy/",
+      "/category/rucking/",
+      "/category/longevity/",
+      "/category/fitness/",
+      "/category/gear/",
+      "/category/urban-rucking/",
+      "/category/team-development/",
+      "/category/mental-health-awareness/"
+    ],
+    "wp-sitemap-taxonomies-post_tag-1.xml": [
+      "/tag/philosophy/",
+      "/tag/discomfort/",
+      "/tag/events/",
+      "/tag/rucking/",
+      "/tag/fitness/",
+      "/tag/health/",
+      "/tag/exercise/",
+      "/tag/walking/",
+      "/tag/longevity/",
+      "/tag/training/",
+      "/tag/strengthtraining/",
+      "/tag/adventure/",
+      "/tag/lifestyle/",
+      "/tag/community/",
+      "/tag/concrete/",
+      "/tag/city/",
+      "/tag/mental-health/"
+    ],
+    "wp-sitemap-users-1.xml": [
+      "/author/ruckleader/",
+      "/author/ruishinor/"
+    ],
+    "wp-sitemap.xml": [
+      "/wp-sitemap-posts-post-1.xml",
+      "/wp-sitemap-posts-page-1.xml",
+      "/wp-sitemap-taxonomies-category-1.xml",
+      "/wp-sitemap-taxonomies-post_tag-1.xml",
+      "/wp-sitemap-users-1.xml"
+    ]
+  },
+  "mediaAliases": {
+    "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-1021x1536.png": "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-681x1024.png",
+    "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-1361x2048.png": "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-681x1024.png",
+    "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-199x300.png": "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-681x1024.png",
+    "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-768x1155.png": "/wp-content/uploads/2026/01/Collage-Year-One-Digital-Post-Ready-681x1024.png",
+    "/wp-content/uploads/2026/01/Crew1-1513x1536.png": "/wp-content/uploads/2026/01/Crew1-1009x1024.png",
+    "/wp-content/uploads/2026/01/Crew1-296x300.png": "/wp-content/uploads/2026/01/Crew1-1009x1024.png",
+    "/wp-content/uploads/2026/01/Crew1-768x780.png": "/wp-content/uploads/2026/01/Crew1-1009x1024.png",
+    "/wp-content/uploads/2026/01/Crew1.png": "/wp-content/uploads/2026/01/Crew1-1009x1024.png",
+    "/wp-content/uploads/2026/01/Crew2-1-254x300.png": "/wp-content/uploads/2026/01/Crew2-1.png",
+    "/wp-content/uploads/2026/01/Crew4-300x219.png": "/wp-content/uploads/2026/01/Crew4-1024x749.png",
+    "/wp-content/uploads/2026/01/Crew4-768x562.png": "/wp-content/uploads/2026/01/Crew4-1024x749.png",
+    "/wp-content/uploads/2026/01/Crew4.png": "/wp-content/uploads/2026/01/Crew4-1024x749.png",
+    "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-1336x1536.png": "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-891x1024.png",
+    "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-261x300.png": "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-891x1024.png",
+    "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-768x883.png": "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-891x1024.png",
+    "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3.png": "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-891x1024.png",
+    "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-1024x1536.png": "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-682x1024.png",
+    "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-200x300.png": "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-682x1024.png",
+    "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-768x1152.png": "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-682x1024.png",
+    "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025.png": "/wp-content/uploads/2026/01/Polaris-Aktivitet-2025-682x1024.png",
+    "/wp-content/uploads/2026/01/Polaris-Promo-01-Weekly-169x300.jpg": "/wp-content/uploads/2026/01/Polaris-Promo-01-Weekly.jpg",
+    "/wp-content/uploads/2026/01/Polaris-Promo-02-Adversity-169x300.jpg": "/wp-content/uploads/2026/01/Polaris-Promo-02-Adversity.jpg",
+    "/wp-content/uploads/2026/01/Polaris-Promo-03-Embrace-Discomfort-169x300.jpg": "/wp-content/uploads/2026/01/Polaris-Promo-03-Embrace-Discomfort.jpg",
+    "/wp-content/uploads/2026/01/Polaris-Promo-04-Adventure-169x300.jpg": "/wp-content/uploads/2026/01/Polaris-Promo-04-Adventure-577x1024.jpg",
+    "/wp-content/uploads/2026/01/Polaris-Promo-04-Adventure.jpg": "/wp-content/uploads/2026/01/Polaris-Promo-04-Adventure-577x1024.jpg",
+    "/wp-content/uploads/2026/01/Portrett-Holf2-192x300.png": "/wp-content/uploads/2026/01/Portrett-Holf2.png",
+    "/wp-content/uploads/2026/01/Screenshot_20250826_201526_Gallery2-768x633.png": "/wp-content/uploads/2026/01/Screenshot_20250826_201526_Gallery2.png",
+    "/wp-content/uploads/2026/01/Skjermbilde-2026-01-06-032329-203x300.png": "/wp-content/uploads/2026/01/Skjermbilde-2026-01-06-032329.png",
+    "/wp-content/uploads/2026/01/Skjermbilde-2026-01-23-172119-e1769185456506-300x294.png": "/wp-content/uploads/2026/01/Skjermbilde-2026-01-23-172119-e1769185456506.png",
+    "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-180x180.png": "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-192x192.png",
+    "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-32x32.png": "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-192x192.png",
+    "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight.png": "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-192x192.png",
+    "/wp-content/uploads/2026/01/image-1-300x169.png": "/wp-content/uploads/2026/01/image-1.png",
+    "/wp-content/uploads/2026/01/image.png": "/wp-content/uploads/2026/01/image-300x227.png",
+    "/wp-content/uploads/2026/02/image-1-300x242.png": "/wp-content/uploads/2026/02/image-1.png",
+    "/wp-content/uploads/2026/02/image-300x210.png": "/wp-content/uploads/2026/02/image.png",
+    "/wp-content/uploads/2026/02/image-768x538.png": "/wp-content/uploads/2026/02/image.png",
+    "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1536x655.png": "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1024x437.png",
+    "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-2048x874.png": "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1024x437.png",
+    "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-300x128.png": "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1024x437.png",
+    "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-768x328.png": "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1024x437.png",
+    "/wp-content/uploads/2026/04/Skjermbilde-2026-04-29-160752-1-224x300.png": "/wp-content/uploads/2026/04/Skjermbilde-2026-04-29-160752-1.png",
+    "/wp-content/uploads/2026/04/group-fire-WM-1024x784.png": "/wp-content/uploads/2026/04/group-fire-WM.png",
+    "/wp-content/uploads/2026/04/group-fire-WM-300x230.png": "/wp-content/uploads/2026/04/group-fire-WM.png",
+    "/wp-content/uploads/2026/04/group-fire-WM-768x588.png": "/wp-content/uploads/2026/04/group-fire-WM.png",
+    "/wp-content/uploads/2026/04/image-1154x1536.png": "/wp-content/uploads/2026/04/image.png",
+    "/wp-content/uploads/2026/04/image-1539x2048.png": "/wp-content/uploads/2026/04/image.png",
+    "/wp-content/uploads/2026/04/image-225x300.png": "/wp-content/uploads/2026/04/image.png",
+    "/wp-content/uploads/2026/04/image-768x1022.png": "/wp-content/uploads/2026/04/image.png",
+    "/wp-content/uploads/2026/04/poster-aid-1-1-150x150.png": "/wp-content/uploads/2026/04/poster-aid-1-1.png",
+    "/wp-content/uploads/2026/04/poster-aid-1-1-300x300.png": "/wp-content/uploads/2026/04/poster-aid-1-1.png",
+    "/wp-content/uploads/2026/04/poster-aid-1-1-768x768.png": "/wp-content/uploads/2026/04/poster-aid-1-1.png",
+    "/wp-content/uploads/2026/04/poster-team-6-B-3-1-1-150x150.png": "/wp-content/uploads/2026/04/poster-team-6-B-3-1-1.png",
+    "/wp-content/uploads/2026/04/poster-team-6-B-3-1-1-300x300.png": "/wp-content/uploads/2026/04/poster-team-6-B-3-1-1.png",
+    "/wp-content/uploads/2026/04/poster-team-6-B-3-1-1-768x768.png": "/wp-content/uploads/2026/04/poster-team-6-B-3-1-1.png",
+    "/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength-1024x784.png": "/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength.png",
+    "/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength-300x230.png": "/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength.png",
+    "/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength-768x588.png": "/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength.png",
+    "/wp-content/uploads/2026/06/20250712_122917-1536x2048.jpg": "/wp-content/uploads/2026/06/20250712_122917-1152x1536.jpg",
+    "/wp-content/uploads/2026/06/20250712_122917-225x300.jpg": "/wp-content/uploads/2026/06/20250712_122917-1152x1536.jpg",
+    "/wp-content/uploads/2026/06/20250712_122917-768x1024.jpg": "/wp-content/uploads/2026/06/20250712_122917-1152x1536.jpg",
+    "/wp-content/uploads/2026/06/20250712_124505-1536x2048.jpg": "/wp-content/uploads/2026/06/20250712_124505-1152x1536.jpg",
+    "/wp-content/uploads/2026/06/20250712_124505-225x300.jpg": "/wp-content/uploads/2026/06/20250712_124505-1152x1536.jpg",
+    "/wp-content/uploads/2026/06/20250712_124505-768x1024.jpg": "/wp-content/uploads/2026/06/20250712_124505-1152x1536.jpg",
+    "/wp-content/uploads/2026/06/5-1024x1024.png": "/wp-content/uploads/2026/06/5.png",
+    "/wp-content/uploads/2026/06/5-150x150.png": "/wp-content/uploads/2026/06/5.png",
+    "/wp-content/uploads/2026/06/5-300x300.png": "/wp-content/uploads/2026/06/5.png",
+    "/wp-content/uploads/2026/06/5-768x768.png": "/wp-content/uploads/2026/06/5.png",
+    "/wp-content/uploads/2026/06/Skjermbilde-2026-06-23-200131-150x150.png": "/wp-content/uploads/2026/06/Skjermbilde-2026-06-23-200131.png",
+    "/wp-content/uploads/2026/06/Skjermbilde-2026-06-23-200131-298x300.png": "/wp-content/uploads/2026/06/Skjermbilde-2026-06-23-200131.png",
+    "/wp-content/uploads/2026/07/polaris-way-lineup-2-150x150.png": "/wp-content/uploads/2026/07/polaris-way-lineup-2.png",
+    "/wp-content/uploads/2026/07/polaris-way-lineup-2-1536x1536.png": "/wp-content/uploads/2026/07/polaris-way-lineup-2.png",
+    "/wp-content/uploads/2026/07/polaris-way-lineup-2-300x300.png": "/wp-content/uploads/2026/07/polaris-way-lineup-2.png",
+    "/wp-content/uploads/2026/07/polaris-way-lineup-2-768x768.png": "/wp-content/uploads/2026/07/polaris-way-lineup-2.png"
+  },
+  "listed": [
+    "/",
+    "/about/",
+    "/author/ruckleader/",
+    "/author/ruishinor/",
+    "/blog/",
+    "/cact/",
+    "/category/events/",
+    "/category/fitness/",
+    "/category/gear/",
+    "/category/longevity/",
+    "/category/mental-health-awareness/",
+    "/category/philosophy/",
+    "/category/rucking/",
+    "/category/team-development/",
+    "/category/uncategorized/",
+    "/category/urban-rucking/",
+    "/earned-in-effort-not-measured-in-numbers/",
+    "/events/",
+    "/funding-and-support/",
+    "/how-much-weight-should-you-actually-carry-when-rucking/",
+    "/philosophy-of-discomfort/",
+    "/polaris-way/",
+    "/privacy-policy/",
+    "/resources/",
+    "/ruck-clubs/",
+    "/some-things-are-heavier-than-a-rucksack/",
+    "/tag/adventure/",
+    "/tag/city/",
+    "/tag/community/",
+    "/tag/concrete/",
+    "/tag/discomfort/",
+    "/tag/events/",
+    "/tag/exercise/",
+    "/tag/fitness/",
+    "/tag/health/",
+    "/tag/lifestyle/",
+    "/tag/longevity/",
+    "/tag/mental-health/",
+    "/tag/philosophy/",
+    "/tag/rucking/",
+    "/tag/strengthtraining/",
+    "/tag/training/",
+    "/tag/walking/",
+    "/testimonials/",
+    "/the-fitness-hack-thats-been-hiding-in-plain-sight-why-rucking-works/",
+    "/the-ill-look-stupid-myth-spoiler-alert-no-one-is-watching-you-ruck/",
+    "/urban-rucking-the-city-already-is-your-trail/",
+    "/video-gallery/",
+    "/volunteering/",
+    "/what-i-mean-when-i-say-tie-your-shoes/"
+  ]
+}

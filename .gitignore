@@ -1,0 +1,14 @@
+dist/
+node_modules/
+.env*
+*.sql
+*.sql.gz
+*.wxr
+*.zip
+.polaris-build-*/
+__pycache__/
+*.wpress
+*.tar
+*.tar.gz
+/wp-content/
+/wp-config.php

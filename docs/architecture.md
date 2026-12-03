@@ -1,5 +1,14 @@
 # Architecture
 
-Decision: static-first, portable generated HTML/CSS, with content versioned independently of templates. Prefer a standard-library build and tests initially; no runtime framework or database required for public informational pages. Output must be usable on ordinary static hosting. A future editor, newsletter or registration service is a separate decision based on actual needs, data protection and cost.
+The static-first decision is recorded in [ADR 0001](decisions/0001-static-first.md). The Node.js standard library validates content and generates complete documents. A static file server can serve the result. Organizers edit individual entry files and shared settings in Git. There is no client JavaScript, database or server dependency in the generated site. The original Open Sans and Oswald fonts are served locally, with their [OFL notices](../src/fonts).
 
-Preserve original paths, source dates, media metadata, attribution and language. The build must reject duplicate or unsafe paths, missing references and unescaped content. Store no WordPress database dump, credentials, private comments or subscriber records in Git. No third-party embeds by default. A release needs verified host headers, redirects, error behavior, accessibility and content parity; repository CI is not production acceptance.
+- [Content validation](../src/content.mjs) checks entry metadata, route and anchor uniqueness, allowed rich content, taxonomy membership, media and link destinations. [Rendering](../src/site.mjs) escapes text and attributes.
+- [The build](../scripts/build.mjs) stages and replaces `dist/` and generates clean routes, a sitemap, an RSS feed, 404 markup and compatibility rules. It groups events using the Oslo date at build time. The default output is noindex.
+- [The local server](../scripts/serve.mjs) serves an index of build output files, sets browser security headers, supports legacy redirects and serves the error document with HTTP 404.
+- [Recovery tooling](../scripts/migration/recover.py) reads the WXR and checksummed public capture without extracting or executing legacy code. Its Python dependencies are isolated from the site and its normal build.
+
+## Security and privacy
+
+The trust boundary starts at the WXR, captured HTML, public media, and Git content changes. These are inputs to the recovery or build tools. The recovery tool rejects unexpected ZIP members and XML DTDs, turns legacy markup into a limited content representation, and only decodes known photo formats with size limits. The build rejects unknown tags and attributes, unsafe links and paths, then serializes safe text. Generated pages include a restrictive CSP and load images and CSS from the same origin. Forms, tracking, comments, account data and executable WordPress material are excluded. GitHub Actions use pinned actions and read-only repository contents.
+
+Photos are re-encoded without embedded EXIF, ICC or XMP metadata. Their pixels can still identify people or places. The source context, rights of original photos, testimonial permissions and any historic personal information need ongoing editorial review. Public contact sends the visitor to their mail client. Hosting logs and inbox handling still require a real policy and retention rules. Use the [cutover runbook](cutover.md) for header and privacy qualification.

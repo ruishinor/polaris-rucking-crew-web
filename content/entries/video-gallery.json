@@ -1,0 +1,13 @@
+{
+  "path": "/video-gallery/",
+  "kind": "page",
+  "title": "Video Gallery",
+  "published": "2026-01-27",
+  "description": "Watch four original clips from the crew about Saturday rucks, adversity and adventure.",
+  "blocks": [
+    ["figure", ["a", {"href": "https://www.youtube.com/shorts/Z8Fmizib3n8"}, ["img", {"src": "/wp-content/uploads/2026/01/Polaris-Promo-01-Weekly.jpg", "alt": ""}], "The weekly Saturday Ruck (YouTube)"]],
+    ["figure", ["a", {"href": "https://www.youtube.com/shorts/5Sd6XL478Xk"}, ["img", {"src": "/wp-content/uploads/2026/01/Polaris-Promo-02-Adversity.jpg", "alt": ""}], "Adversity Builds Capacity (YouTube)"]],
+    ["figure", ["a", {"href": "https://www.youtube.com/shorts/tHQqF2cr2iE"}, ["img", {"src": "/wp-content/uploads/2026/01/Polaris-Promo-03-Embrace-Discomfort.jpg", "alt": ""}], "Embrace Discomfort (YouTube)"]],
+    ["figure", ["a", {"href": "https://www.youtube.com/shorts/Ihx0PRqhekc"}, ["img", {"src": "/wp-content/uploads/2026/01/Polaris-Promo-04-Adventure-577x1024.jpg", "alt": ""}], "Adventure with Polaris (YouTube)"]]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "path": "/ruck-clubs/",
+  "kind": "page",
+  "title": "Ruck Clubs",
+  "published": "2026-01-18",
+  "description": "Ruck clubs are smaller local groups that meet to walk with loaded backpacks. The format is simple: distance, weight, time. No machines, usually no…",
+  "blocks": [
+    ["p", "Ruck clubs are smaller local groups that meet to walk with loaded backpacks. The format is simple: distance, weight, time. No machines, usually no memberships, and no scoring beyond showing up, putting in effort, and carrying your share."],
+    ["p", "Across Europe there is a growing network of independent ruck groups. They are not franchises, though many are loosely affiliated with companies to simplify access to gear discounts, branding and even pre-made patches. There is no central authority. Each group runs locally, sets its own standards, and adapts to terrain, culture, and people. What connects them is the method: regular group movement under load."],
+    ["p", "Some clubs lean toward fitness. Some toward mental resilience. Some toward community. Most end up doing all three, whether that is intentional or not."],
+    ["p", "Polaris Rucking Crew operates inside this ecosystem. We run independently, but stay in regular contact with other groups, share practices, and occasionally take part in cross-group events. An example of an annual gathering is the ‘", ["em", ["a", {"href": "https://munichruckingcrew.de/events/alpsruck-2025/?"}, "Alps Ruck"]], "‘ in the German alps, hosted by the ", ["a", {"href": "https://munichruckingcrew.de/"}, "Munich Rucking Crew"], ", which we have strong ties to. Pictured below: Representative images for the ", ["em", "Alps Ruck"], "."],
+    ["figure", ["img", {"src": "/wp-content/uploads/2026/01/image-300x227.png", "alt": "A loaded backpack overlooking a valley in the Alps"}]],
+    ["figure", ["img", {"src": "/wp-content/uploads/2026/01/image-1.png", "alt": "Mountain hut in the Alps"}]],
+    ["h2", "Why This Network of Ruck Clubs Matter"],
+    ["p", "Ruck clubs work because they stay local and practical. The network exists to make it easier to find each other, not to centralize control."],
+    ["p", "When visitors or travelers train with Polaris and want to continue back home, we can often point them toward a local club. That makes it easier to keep both the habit and the community instead of starting from zero again. The same goes for people that move to other places."],
+    ["p", "Some of us need a purpose or an intention when travelling, this is also great for that. Local ruck clubs, organizers and representatives are more often than not eager to introduce you* to their city and be your point-of-contact on the ground."],
+    ["p", ["em", "*A fellow weirdo that seeks out discomfort, challenge and new experiences."]],
+    ["h2", "Finding Ruck Clubs Near You"],
+    ["p", "There is an open, community-maintained map of ruck clubs across Europe and beyond. It shows active groups, locations, basic contact information, activities and events. As of January 2026, the distribution of clubs registered on ", ["em", "My Ruck Club"], " is as follows:", ["br"], ["strong", "Europe: 61 across 15 countries"]],
+    ["ul", " ", ["li", "Germany: 26"], " ", ["li", "Sweden: 10"], " ", ["li", "England: 6"], " ", ["li", "Scotland: 5"], " ", ["li", "France: 3"], " ", ["li", "Belgium: 2"], " ", ["li", "Countries with 1 club each: Austria, Brunei, China, Costa Rica, Cyprus, Czechia, Finland, Italy, Japan, Luxembourg, Netherlands, Norway, Switzerland, United Arab Emirates, Vietnam."], " ", ["li", ["strong", "USA: 135"], " (largest concentration)"], " ", ["li", ["strong", "Rest of world: 13"], " spread across Asia, Middle East, and Central America."], " "],
+    ["p", ["a", {"href": "https://www.myruck.club/#/"}, "Open the community ruck club map"]]
+  ]
+}
