@@ -7,6 +7,11 @@ const anchorPattern = /^[a-z][a-z0-9-]*$/;
 const mediaPattern = /^\/wp-content\/uploads\/20\d{2}\/\d{2}\/[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp)$/i;
 const addedMediaPattern = /^asset:[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const filePattern = /^[a-z0-9-]+\.webp$/;
+const layouts = {
+  'concept-mission': 'div', 'community-events': 'div', 'column': 'div', 'home-founder': 'div',
+  'founder-quote': 'div', 'founder-columns': 'div', 'founder-copy': 'div', 'founder-media': 'div',
+  'founder-photos': 'ul', 'concept-list': 'ul', 'home-poster': 'figure',
+};
 const tags = new Set('p h2 h3 h4 ul ol li blockquote cite strong em br hr a figure figcaption table thead tbody tr th td div img'.split(' '));
 
 export const route = path => typeof path === 'string' && routePattern.test(path);
@@ -76,6 +81,8 @@ function validateBlocks(page, media, anchors, links) {
     for (const [name, value] of Object.entries(attrs)) {
       if (name === 'id') {
         addAnchor(value, anchors, page.path);
+      } else if (name === 'layout' && typeof value === 'string' && layouts[value] === tag) {
+        continue;
       } else if (name === 'lang' && ['en', 'nb', 'nn'].includes(value)) {
         continue;
       } else if (tag === 'a' && name === 'href' && nonempty(value)) {
@@ -184,7 +191,7 @@ export function validate({ entries, site, legacy, media, files }) {
       throw Error(`Unsafe, reserved or duplicate path: ${page.path}`);
     }
     routes.set(page.path, page);
-    const ids = new Set(['main', ...(shellAnchors[page.path] ?? [])]);
+    const ids = new Set(['top', 'main', ...(shellAnchors[page.path] ?? [])]);
     anchors.set(page.path, ids);
     validateBlocks(page, media, ids, links);
   }
@@ -214,10 +221,20 @@ export function validate({ entries, site, legacy, media, files }) {
     if (!target && safeExternal(href)) continue;
     throw Error(`Unsafe or missing link on ${from}: ${href}`);
   }
-  if (!nonempty(routes.get('/').heroSubtitle) || !nonempty(routes.get('/').heroClosing)
-    || !nonempty(site.homeTestimonial.title)
-    || !nonempty(site.homeTestimonial.quote) || !['en', 'nb', 'nn'].includes(site.homeTestimonial.language)) {
+  if (!nonempty(routes.get('/').heroSubtitle) || !nonempty(routes.get('/').heroClosing)) {
     throw Error('Invalid home page content');
+  }
+  if (!['about', 'post', 'registration', 'credit'].every(key => nonempty(site.identity?.[key]))) {
+    throw Error('Invalid footer identity');
+  }
+  const testimonialIds = new Set();
+  if (!Array.isArray(site.homeTestimonials) || !site.homeTestimonials.length) throw Error('Missing home testimonials');
+  for (const { id, title, quote, author, language } of site.homeTestimonials) {
+    if (!anchors.get('/testimonials/')?.has(id) || testimonialIds.has(id)
+      || ![title, quote, author].every(nonempty) || !['en', 'nb', 'nn'].includes(language)) {
+      throw Error(`Invalid home testimonial: ${id}`);
+    }
+    testimonialIds.add(id);
   }
   if (![site.facebook, site.instagram, site.weekly.updates].every(safeExternal)
     || !['frequency', 'city', 'meeting', 'confirm', 'cost', 'gear'].every(key => nonempty(site.weekly[key]))

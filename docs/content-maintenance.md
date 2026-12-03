@@ -7,6 +7,8 @@ Use a GitHub branch and pull request for edits. For a short change, open the app
 | Correct a page or photo caption | Find its file under [content/entries](../content/entries). |
 | Change the Saturday meeting time, place, gear or cost | Edit `weekly` in [site.json](../content/site.json). The home and Saturday pages use the same fields. Add an optional `notice` string for a one-off change. Remove it when the change expires. |
 | Change the crew's email or social links | Edit [site.json](../content/site.json). The contact links and footer update together. |
+| Update the footer's organization details | Edit `identity` in [site.json](../content/site.json). |
+| Change the homepage testimonial selection | Edit `homeTestimonials` in [site.json](../content/site.json). Each entry links to the corresponding `id` in [testimonials.json](../content/entries/testimonials.json). Confirm permission for any new quote before publishing it. |
 | Change navigation | Edit the label and path pairs in `nav`, `eventNav` or `footer` in [site.json](../content/site.json). |
 | Publish an article | Copy an existing article file. Give it a unique path, title, description, `published` date, author, category slugs, tag slugs and body. The index, archives and feed update on build. |
 | Add or update a special event | Copy an event file. Set `kind` to `event`, set `startDate` and optional `endDate` in local Oslo dates, and fill in `venue` and the event details. Put the meeting time and any registration link in the body. |

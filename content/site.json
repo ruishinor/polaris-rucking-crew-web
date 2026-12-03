@@ -89,7 +89,7 @@
   "weekly": {
     "frequency": "Every Saturday",
     "city": "Oslo, Norway",
-    "meeting": "The published meeting point is by track 18 at Oslo Central Station at 12:00.",
+    "meeting": "Meet by track 18 at Oslo Central Station at 12:00.",
     "confirm": "Confirm the time and meeting point with the crew before you travel. They can change.",
     "cost": "Participation is free. Come as you are, with or without a weighted pack.",
     "gear": "Bring water, sturdy shoes and a backpack if you have one. Packs and weights are available to borrow.",
@@ -125,9 +125,40 @@
       "/polaris-way/"
     ]
   ],
-  "homeTestimonial": {
-    "title": "Polaris er et unikt ikke-kommersielt miljø som jeg ikke tror det finnes sidestykke til i Oslo. (…)",
-    "language": "nb",
-    "quote": "“(…) sørger for at alle tas imot som likeverdige, og skaper et positivt og inkluderende miljø.”"
-  }
+  "identity": {
+    "about": "Polaris Rucking Crew is a non-profit initiative in Oslo using shared adversity to build mental and physical resilience.",
+    "post": "Lillestrøm, Norway",
+    "registration": "935 841 445",
+    "credit": "Holf Services"
+  },
+  "homeTestimonials": [
+    {
+      "id": "testimonial-dag",
+      "author": "Dag",
+      "language": "nb",
+      "title": "Polaris er et unikt ikke-kommersielt miljø som jeg ikke tror det finnes sidestykke til i Oslo. (…)",
+      "quote": "“(…) sørger for at alle tas imot som likeverdige, og skaper et positivt og inkluderende miljø. Deltagerne varierer stort i aldersspenn og fysisk utgangspunkt, men vi møtes allikevel i gleden over å gjøre noe litt fysisk utfordrende sammen.”"
+    },
+    {
+      "id": "testimonial-gudni",
+      "author": "Guðni",
+      "language": "nb",
+      "title": "Anbefales! 😎💪",
+      "quote": "“Veldig god trening og folk (…)”"
+    },
+    {
+      "id": "testimonial-aina",
+      "author": "Aina",
+      "language": "nb",
+      "title": "Denne gjengen og opplevelsen har gjort noe spesielt med hjernen min, la meg forklare (…)",
+      "quote": "“(…) samtalene, oppmuntringer og samholdet fra lørdagens treff med Polaris Rucking gjengen klinger i ørene og surrer i bakgrunnen, jeg går med et smil om munnen og gleder meg til lørdag og neste treff. Bli med du også!”"
+    },
+    {
+      "id": "testimonial-asta",
+      "author": "Ásta",
+      "language": "nb",
+      "title": "Flott tilbud!",
+      "quote": "“Flott tilbud. Anbefales å bli med en eller flere ganger. Veldig fornøyd med organisator og øvrige deltakere så langt.”"
+    }
+  ]
 }

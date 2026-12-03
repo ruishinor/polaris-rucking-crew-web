@@ -29,9 +29,35 @@ CAPTURE_PAGES = ("/", "/about/", "/testimonials/", "/funding-and-support/",
 DROP = {"script", "style", "iframe", "form", "input", "button", "svg", "object", "embed", "noscript"}
 TAGS = set("p h2 h3 h4 ul ol li blockquote cite strong em br hr a figure figcaption table thead tbody tr th td".split())
 ANCHORS = {"about-founder", "mission", "sponsorship", "specialevents", "newsletter"}
+ROW_LAYOUTS = {
+    ("/", "mission"): "concept-mission",
+    ("/", "specialevents"): "community-events",
+    ("/", "about-founder"): "home-founder",
+    ("/about/", "about-founder"): "founder-columns",
+}
+SOURCE_LAYOUTS = {
+    "/": {
+        "kadence-column8_068934-fe": "column",
+        "kadence-column8_2874b5-1a": "column",
+        "kadence-column8_98b909-3f": "column",
+        "kadence-column8_790ee2-db": "column",
+        "wp-block-media-text": "founder-quote",
+    },
+    "/about/": {
+        "kadence-column605_c9c875-05": "founder-copy",
+        "kadence-column605_268d15-47": "founder-media",
+        "kb-gallery-ul": "founder-photos",
+    },
+}
+TESTIMONIAL_ANCHORS = {
+    "Dag": "testimonial-dag",
+    "Guðni": "testimonial-gudni",
+    "Aina": "testimonial-aina",
+    "Ásta": "testimonial-asta",
+}
 PHOTO_ALTS = {
     "Team-Dice-Move-6-kavesk-JPG.jpg": "Polaris crew members working together outdoors",
-    "Collage-Year-One-Digital-Post-Ready-681x1024.png": "Polaris’s first-year summary of Saturdays rucked, hours on the move and kilometres tracked",
+    "Collage-Year-One-Digital-Post-Ready-681x1024.png": "Polaris in 2025: 50 Saturdays rucked, 152 hours on the move and 444 km tracked, equivalent to 96% of the way from Oslo to Bergen.",
     "Screenshot_20250826_201526_Gallery2-300x247.png": "Polaris participants carrying a shared load together",
     "Screenshot_20250826_201526_Gallery2.png": "Polaris participants carrying a shared load together",
     "Portrett-Holf2.png": "Portrait of Alexander Holf",
@@ -252,6 +278,7 @@ def convert_body(root, path, id_paths, media):
     seen_anchors = set()
     previous_heading = 2
     has_h2 = bool(root.xpath(".//h2"))
+    source_layouts = SOURCE_LAYOUTS.get(path, {})
 
     def text_chunks(text):
         return [re.sub(r"\s+", " ", text)] if text and text.strip() else ([" "] if text else [])
@@ -314,7 +341,7 @@ def convert_body(root, path, id_paths, media):
         if not kids or not any(isinstance(k, list) or k.strip() for k in kids):
             return []
         if node.tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
-            if copy == "The Polaris Way" and path == "/polaris-way/":
+            if (path, copy) in {("/polaris-way/", "The Polaris Way"), ("/about/", "The Founder")}:
                 return []
             if copy.casefold() == "special events" and path == "/":
                 return [["h2", *kids]]
@@ -329,7 +356,17 @@ def convert_body(root, path, id_paths, media):
         if anchor in ANCHORS and anchor not in seen_anchors:
             seen_anchors.add(anchor)
             attrs["id"] = anchor
-        if path == "/testimonials/" and node.tag in {"blockquote", "h2", "h3", "h4", "h5"} and any(c in copy.lower() for c in ("å", "ø", "æ", "flott tilbud", "anbefales")):
+        layout = ROW_LAYOUTS.get((path, anchor))
+        if layout is None and node.tag in {"div", "ul"}:
+            layout = next((source_layouts[token] for token in cls.split() if token in source_layouts), None)
+        if layout:
+            attrs["layout"] = layout
+        if path == "/testimonials/" and node.tag == "li":
+            author = next((plain(block_text(child)) for child in kids
+                           if isinstance(child, list) and child[0] == "strong"), "")
+            if author in TESTIMONIAL_ANCHORS:
+                attrs["id"] = TESTIMONIAL_ANCHORS[author]
+        if path == "/testimonials/" and node.tag == "blockquote" and any(c in copy.lower() for c in ("å", "ø", "æ", "flott tilbud", "anbefales")):
             attrs["lang"] = "nb"
         if node.tag in {"th", "td"} and node.get("colspan", "").isdigit() and 1 < int(node.get("colspan")) <= 12:
             attrs["colspan"] = int(node.get("colspan"))
@@ -372,14 +409,33 @@ def block_text(node):
     return ""
 
 
+def group_concept(row):
+    column = row[2]
+    concept = next(block for block in column[2:] if block[0] == "ul")
+    groups = []
+    for item in (child for child in concept[1:] if isinstance(child, list)):
+        parts = [part for part in item[1:] if not isinstance(part, str) or part.strip()]
+        if len(parts) == 1 and isinstance(parts[0], list) and parts[0][0] == "strong":
+            groups.append(["li", ["p", parts[0]]])
+        elif groups:
+            groups[-1].append(["p", *item[1:]])
+    if groups:
+        concept[1:] = [{"layout": "concept-list"}, *groups]
+
+
 def reconcile_copy(blocks, path):
     """Adjust copy that depended on removed integrations or obsolete calls to action."""
     revised = []
     skip = False
     for block in blocks:
         line = plain(block_text(block))
-        if path == "/about/" and block[0] == "div" and block[1].get("id") == "about-founder":
-            block = [*block[:2], *(child for child in block[2:] if block_text(child).strip() != "The Founder")]
+        attrs = block[1] if len(block) > 1 and isinstance(block[1], dict) else {}
+        if path == "/" and attrs.get("layout") == "concept-mission":
+            group_concept(block)
+        if path == "/" and attrs.get("id") == "sponsorship":
+            block[2][0] = "h2"
+        if path == "/" and block[0] == "figure":
+            block = ["figure", {"layout": "home-poster"}, *block[1:]]
         if path == "/ruck-clubs/":
             if line.startswith("Below, we have embedded"):
                 continue

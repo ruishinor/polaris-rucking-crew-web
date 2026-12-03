@@ -1,6 +1,6 @@
 # Architecture
 
-The static-first decision is recorded in [ADR 0001](decisions/0001-static-first.md). The Node.js standard library validates content and generates complete documents. A static file server can serve the result. Organizers edit individual entry files and shared settings in Git. There is no client JavaScript, database or server dependency in the generated site. The original Open Sans and Oswald fonts are served locally, with their [OFL notices](../src/fonts).
+The static-first decision is recorded in [ADR 0001](decisions/0001-static-first.md). The Node.js standard library validates content and generates complete documents. A static file server can serve the result. Organizers edit individual entry files and shared settings in Git. The generated site has no database or application server dependency. A local script adds the homepage carousel controls. All four quotes remain readable when the script is unavailable. The original Open Sans and Oswald fonts are served locally, with their [OFL notices](../src/fonts).
 
 - [Content validation](../src/content.mjs) checks entry metadata, route and anchor uniqueness, allowed rich content, taxonomy membership, media and link destinations. [Rendering](../src/site.mjs) escapes text and attributes.
 - [The build](../scripts/build.mjs) stages and replaces `dist/` and generates clean routes, a sitemap, an RSS feed, 404 markup and compatibility rules. It groups events using the Oslo date at build time. The default output is noindex.

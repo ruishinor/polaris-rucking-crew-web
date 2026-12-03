@@ -59,6 +59,14 @@ async function writeTree(tree, context) {
   await mkdir(new URL('assets/', tree));
   await mkdir(new URL('media/', tree));
   await copyFile(new URL('src/site.css', root), new URL('assets/site.css', tree));
+  await copyFile(new URL('src/testimonials.js', root), new URL('assets/testimonials.js', tree));
+  await mkdir(new URL('assets/icons/', tree));
+  for (const name of ['gear', 'social-facebook', 'calendar', 'team', 'effort', 'email', 'facebook', 'instagram']) {
+    await copyFile(new URL(`src/icons/${name}.png`, root), new URL(`assets/icons/${name}.png`, tree));
+  }
+  for (const name of ['README.md', 'OPEN-ICONIC-LICENSE.txt', 'FEATHER-LICENSE.txt']) {
+    await copyFile(new URL('src/icons/' + name, root), new URL('assets/icons/' + (name === 'README.md' ? 'ATTRIBUTION.txt' : name), tree));
+  }
   await mkdir(new URL('assets/fonts/', tree));
   for (const name of ['open-sans.woff2', 'oswald.woff2', 'OFL-Open-Sans.txt', 'OFL-Oswald.txt']) {
     await copyFile(new URL('src/fonts/' + name, root), new URL('assets/fonts/' + name, tree));

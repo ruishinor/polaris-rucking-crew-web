@@ -34,7 +34,9 @@ test('all pages render one h1, a main landmark, canonical metadata and no active
     assert.match(html, /<main id="main"/);
     assert.match(html, /name="robots" content="noindex,nofollow"/);
     assert.ok(html.includes(`rel="canonical" href="${context.site.canonical + page.path}"`), page.path);
-    assert.doesNotMatch(html, /<(?:script|iframe|form|object|embed)\b/i);
+    assert.doesNotMatch(html, /<(?:iframe|form|object|embed)\b/i);
+    assert.deepEqual(html.match(/<script\b[^>]*>/gi) ?? [], page.path === '/'
+      ? ['<script src="/assets/testimonials.js" defer>'] : [], page.path);
   }
 });
 
@@ -49,6 +51,7 @@ test('unsafe content, duplicate anchors and missing destinations are rejected', 
   for (const blocks of [
     [['script', 'invalid']],
     [['p', { style: 'invalid' }, 'Text']],
+    [['div', { layout: 'untrusted-layout' }, 'Text']],
     [['p', { id: 'main' }, 'Invalid duplication']],
     [['a', { href: 'javascript:invalid' }, 'Link']],
     [['a', { href: '//example.com/' }, 'Link']],
@@ -81,6 +84,24 @@ test('first visit details and a published email pathway are available without em
   const html = render(context.routes.get('/events/'), context);
   assert.match(html, /No upcoming|There are no upcoming/i);
   assert.match(html, /id="past"[\s\S]*2026/);
+});
+
+test('home restores attributed testimonials, joining steps and paired sections', () => {
+  const home = render(context.routes.get('/'), context);
+  const collection = render(context.routes.get('/testimonials/'), context);
+  assert.match(home, /class="concept-mission"|id="mission" class="concept-mission"/);
+  assert.match(home, /id="specialevents" class="community-events"/);
+  assert.match(home, /class="join-steps"/);
+  assert.match(home, /href="\/saturday-ruck\/#meeting"/);
+  assert.match(home, /alt="Polaris in 2025: 50 Saturdays rucked, 152 hours/);
+  for (const { id, author } of context.site.homeTestimonials) {
+    assert.ok(home.includes(`/testimonials/#${id}`));
+    assert.ok(home.includes(esc(author)));
+    assert.ok(collection.includes(`id="${id}"`));
+  }
+  const about = render(context.routes.get('/about/'), context);
+  assert.match(about, /class="founder-copy"><h1>The Founder<\/h1>/);
+  assert.match(about, /class="founder-photos"/);
 });
 
 test('event dates use Oslo days and include a multi-day event through its last day', () => {
@@ -160,6 +181,15 @@ test('preview handles legacy redirects, media, headers and real 404 responses', 
     const response = await readRoute(path);
     assert.equal(response.status, 308);
     assert.equal(response.headers.get('location'), target);
+  }
+  for (const [path, type] of [
+    ['/assets/testimonials.js', 'text/javascript; charset=utf-8'],
+    ['/assets/icons/calendar.png', 'image/png'],
+  ]) {
+    const response = await readRoute(path);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), type);
+    await response.arrayBuffer();
   }
   const original = await readRoute(data.site.logo);
   assert.equal(original.status, 308);

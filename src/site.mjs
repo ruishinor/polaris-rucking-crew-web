@@ -1,6 +1,6 @@
 import { eventLists, findArticles, splitNode } from './content.mjs';
 
-export const policy = "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
+export const policy = "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
 export const securityHeaders = {
   'Content-Security-Policy': policy + "; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
@@ -35,14 +35,16 @@ function imageUrl(key, context) {
   return '/media/' + (variants.find(item => item.width >= 900) ?? variants.at(-1)).file;
 }
 
-function rich(node, context) {
+function rich(node, context, founderTitle) {
   if (typeof node === 'string') return esc(node);
   const { tag, attrs, children } = splitNode(node);
   if (tag === 'img') return image(attrs.src, context, { alt: attrs.alt });
-  const attributes = Object.entries(attrs).map(([name, value]) => ` ${name}="${esc(value)}"`).join('');
+  const attributes = Object.entries(attrs).map(([name, value]) =>
+    ` ${name === 'layout' ? 'class' : name}="${esc(value)}"`).join('');
   if (tag === 'br' || tag === 'hr') return `<${tag}${attributes}>`;
-  const contents = children.map(child => rich(child, context)).join('');
-  const markup = `<${tag}${attributes}>${contents}</${tag}>`;
+  const title = attrs.layout === 'founder-copy' && founderTitle ? `<h1>${esc(founderTitle)}</h1>` : '';
+  const contents = children.map(child => rich(child, context, founderTitle)).join('');
+  const markup = `<${tag}${attributes}>${title}${contents}</${tag}>`;
   // Tables may scroll inside the reading column at large text sizes.
   if (tag === 'table') return `<div class="table-scroll" role="region" aria-label="Table" tabindex="0">${markup}</div>`;
   return markup;
@@ -85,15 +87,34 @@ function header(context, path) {
   </div></header>`;
 }
 
+function icon(name) {
+  return `<span class="icon icon-${name}" aria-hidden="true"></span>`;
+}
+
+function socialLink(name, label, href) {
+  return `<a href="${esc(href)}" aria-label="${esc(label)}">${icon(name)}</a>`;
+}
+
 function footer(context, path) {
   const { site } = context;
+  const email = 'mailto:' + site.email;
   return `<footer class="site-footer"><div class="wrap footer-layout">
-  <div><p class="footer-name">${esc(site.name)}</p>
-  <p>${esc(site.weekly.city)}</p>
-  <p>${link(site.email, 'mailto:' + site.email)}</p>
-  <p class="social-links">${link('Instagram', site.instagram)} ${link('Facebook', site.facebook)}</p></div>
-  ${navigation(site.footer, path, 'More from Polaris')}
-  </div></footer>`;
+    <section><h2>About</h2><p>${esc(site.identity.about)}</p><p>${link('Read more about Polaris', '/about/')}</p></section>
+    <section><h2>Navigation</h2>${navigation(site.footer, path, 'More from Polaris')}</section>
+    <section><h2>Contact Info</h2>
+      <p>Operations: ${esc(site.weekly.city)}<br>HQ/Post: ${esc(site.identity.post)}</p>
+      <p>E-mail: ${link(site.email, email)}</p><p>Org.nr: ${esc(site.identity.registration)}</p>
+    </section>
+    <nav class="footer-social" aria-label="Email and social media">
+      ${socialLink('email', 'Email Polaris', email)}
+      ${socialLink('facebook', 'Polaris on Facebook', site.facebook)}
+      ${socialLink('instagram', 'Polaris on Instagram', site.instagram)}
+    </nav>
+  </div>
+  <div class="footer-credit"><div class="wrap">
+    <p>© ${esc(context.today.slice(0, 4))} ${esc(site.name)}. All rights reserved.<br>Developed by ${esc(site.identity.credit)}.</p>
+    <a class="back-to-top" href="#top" aria-label="Back to top"><span class="chevron" aria-hidden="true"></span></a>
+  </div></div></footer>`;
 }
 
 function layout(page, body, context) {
@@ -123,8 +144,9 @@ ${page.kind === 'article' ? `<meta property="article:published_time" content="${
 <link rel="alternate" type="application/rss+xml" title="Polaris articles" href="/feed.xml">
 <link rel="icon" type="image/webp" href="${imageUrl(site.logo, context)}">
 <link rel="stylesheet" href="/assets/site.css">
+${page.path === '/' ? '<script src="/assets/testimonials.js" defer></script>' : ''}
 </head>
-<body class="${page.path === '/' ? 'homepage' : page.path === '/about/' ? 'interior about-page' : 'interior'}">
+<body id="top" class="${page.path === '/' ? 'homepage' : page.path === '/about/' ? 'interior about-page' : 'interior'}">
 <a class="skip" href="#main">Skip to content</a>
 ${header(context, page.path)}
 <main id="main" tabindex="-1">${body}</main>
@@ -134,11 +156,11 @@ ${footer(context, page.path)}
 `;
 }
 
-function weekly(context, compact = false) {
+function weekly(context) {
   const { site } = context;
   const info = site.weekly;
   const notice = info.notice ? `<p class="callout activity-notice">${esc(info.notice)}</p>` : '';
-  return `${notice}<section ${compact ? '' : 'id="meeting" '}class="weekly" aria-label="Saturday Ruck details">
+  return `${notice}<section id="meeting" class="weekly" aria-label="Saturday Ruck details">
     <div class="weekly-cell"><h2>When and where</h2><p><strong>${esc(info.frequency)} · ${esc(info.city)}</strong></p>
     <p>${esc(info.meeting)}</p><p>${esc(info.confirm)}</p></div>
     <div class="weekly-cell"><h2>What to bring</h2><p>${esc(info.gear)}</p></div>
@@ -157,35 +179,69 @@ function cards(pages, context) {
   </div></li>`).join('')}</ul>`;
 }
 
+function testimonials(site) {
+  const count = site.homeTestimonials.length;
+  return `<section class="home-testimonial wrap" aria-labelledby="home-quote" data-carousel>
+  <h2 id="home-quote">Testimonials</h2>
+  <div class="testimonial-stage">
+    <button type="button" class="testimonial-arrow previous" data-step="-1" aria-label="Previous testimonial" hidden><span class="chevron" aria-hidden="true"></span></button>
+    <div class="testimonial-slides">
+    ${site.homeTestimonials.map(({ title, quote, language, author, id }, index) => `<div class="testimonial" data-slide
+      role="group" aria-label="Testimonial ${index + 1} of ${count}">
+      <h3 lang="${esc(language)}">${esc(title)}</h3>
+      <blockquote lang="${esc(language)}">${esc(quote)}</blockquote>
+      <p>${link('Read the full testimonial', '/testimonials/#' + id)}</p>
+      <p class="testimonial-author">– ${esc(author)}</p>
+    </div>`).join('')}
+    </div>
+    <button type="button" class="testimonial-arrow next" data-step="1" aria-label="Next testimonial" hidden><span class="chevron" aria-hidden="true"></span></button>
+  </div>
+  <div class="testimonial-positions" role="group" aria-label="Choose a testimonial" hidden>
+    ${site.homeTestimonials.map(({ author }, index) => `<button type="button" data-position="${index}" aria-label="Testimonial by ${esc(author)}"></button>`).join('')}
+  </div>
+  <p class="sr-only" aria-live="polite" data-status></p>
+  </section>`;
+}
+
+function joinSteps(site) {
+  const info = site.weekly;
+  return `<section class="wrap home-join" aria-labelledby="home-join-title">
+    <h2 id="home-join-title" class="sr-only">How to join the Saturday Ruck</h2>
+    ${info.notice ? `<p class="callout activity-notice">${esc(info.notice)}</p>` : ''}
+    <ol class="join-steps" role="list">
+      <li>${icon('gear')}<h3>Step 1:<br>Bring the Basics</h3><p>${esc(info.gear)}</p></li>
+      <li>${icon('social-facebook')}<h3>Step 2:<br>Follow on Social Media</h3>
+        <p>Check Facebook for event changes or ${link('ask the crew', '/contact/')}.</p>
+        ${link('Polaris on Facebook', info.updates, 'button')}
+      </li>
+      <li>${icon('calendar')}<h3>Step 3:<br>Show Up Saturday</h3>
+        <p>Sign-up is optional. Just show up.</p>
+        <p>${esc(info.meeting)} ${esc(info.cost)}</p>
+        ${link('Saturday meeting details', '/saturday-ruck/#meeting', 'button')}
+      </li>
+    </ol>
+  </section>`;
+}
+
 function home(page, context) {
-  const { site, articles } = context;
-  const testimonial = site.homeTestimonial;
+  const { site } = context;
   return `<section class="home-hero">
-    <div class="hero-photo">${image(page.image, context, { alt: page.imageAlt, eager: true, sizes: '100vw' })}</div>
+    <div class="hero-photo">${image(page.image, context, { alt: page.imageAlt, eager: true,
+      sizes: '(max-width: 767px) 820px, 1792px' })}</div>
     <div class="hero-copy">
       <h1>${esc(page.title)}</h1>
       <div class="hero-message"><p><strong>${esc(page.heroSubtitle)}</strong></p><p>${esc(page.description)}<br>${esc(page.heroClosing)}</p></div>
       <div class="actions"><a class="button" href="/saturday-ruck/">Join the Saturday Ruck<span aria-hidden="true">&nbsp; →</span></a></div>
     </div>
   </section>
-  <section class="home-testimonial wrap" aria-labelledby="home-quote">
-    <h2 id="home-quote">Testimonials</h2>
-    <h3 lang="${esc(testimonial.language)}">${esc(testimonial.title)}</h3>
-    <blockquote lang="${esc(testimonial.language)}">${esc(testimonial.quote)}</blockquote>
-    ${link('Read the testimonials', '/testimonials/')}
-  </section>
-  <div class="wrap">
-  ${weekly(context, true)}
-  <div class="prose home-history">${page.blocks.map(block => rich(block, context)).join('\n')}</div>
-  <div class="home-links">
-    <section><h2>Special events</h2><p>Explore the Polaris Way and the Community Asset Capability Test, and see what’s coming up.</p>
-      ${link('See events', '/events/')}</section>
-    <section id="newsletter"><h2>Updates &amp; event notices</h2><p>For a change to the Saturday meeting point, time or route, check the notices or ask us before you go.</p>
-      ${link('Contact the crew', '/contact/')}</section>
-  </div>
-  <section class="home-reading" aria-labelledby="latest"><div class="section-heading"><h2 id="latest">Latest articles</h2>${link('All articles', '/blog/')}</div>
-  ${cards(articles.slice(0, 3), context)}</section>
-  </div>`;
+  ${testimonials(site)}
+  ${joinSteps(site)}
+  <div class="home-history">${page.blocks.map(block => rich(block, context)).join('\n')}</div>
+  <section id="newsletter" class="home-updates">
+    <div class="wrap"><h2>Updates &amp; Event Notices</h2>
+    <p>Check the latest notices for changes to Saturday rucks and news about special events.</p>
+    <div class="actions">${link('See event notices', '/events/', 'button')}${link('Contact the crew', '/contact/')}</div></div>
+  </section>`;
 }
 
 function events(context) {
@@ -255,6 +311,10 @@ function prose(page, context) {
 
 export function render(page, context) {
   if (page.path === '/') return layout(page, home(page, context), context);
+  if (page.path === '/about/' && page.blocks.some(block => splitNode(block).attrs.layout === 'founder-columns')) {
+    const content = page.blocks.map(block => rich(block, context, page.title)).join('\n');
+    return layout(page, `<div class="wrap about-body">${content}</div>`, context);
+  }
   const sections = {
     '/events/': () => events(context),
     '/blog/': () => `<div class="wrap listing"><section><div class="section-heading"><h2>All articles</h2><a href="/topics/">Browse topics</a></div>

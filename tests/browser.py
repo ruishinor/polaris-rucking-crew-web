@@ -11,7 +11,7 @@ def verify(url, executable, axe, captures):
     origin = urlparse(url).netloc
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=executable)
-        for width, height in ((1440, 1000), (390, 844), (320, 740)):
+        for width, height in ((1440, 1000), (820, 820), (390, 844), (320, 740)):
             context = browser.new_context(viewport={"width": width, "height": height},
                                           is_mobile=width < 600, has_touch=width < 600,
                                           reduced_motion="reduce")
@@ -31,17 +31,17 @@ def verify(url, executable, axe, captures):
             response = page.goto(url, wait_until="networkidle")
             assert response.status == 200
             expect(page.get_by_role("heading", level=1)).to_have_text("Adversity Builds Capacity")
-            if width == 1440:
+            if width in (1440, 820, 390):
                 assert page.locator(".home-hero h1").evaluate("""heading => {
                     const range = document.createRange();
                     range.selectNodeContents(heading);
                     return range.getClientRects().length;
-                }""") == 1, "Desktop hero title wraps"
+                }""") == (1 if width == 1440 else 2), (width, "Hero title line count")
             hero = page.locator(".hero-photo img")
             expect(hero).to_be_visible()
             assert hero.evaluate("(image) => image.complete && image.naturalWidth > 0")
 
-            if captures and width in (390, 1440):
+            if captures and width in (390, 820, 1440):
                 page.screenshot(path=str(captures / f"home-{width}.png"))
                 for path, label in (("/about/", "about"), ("/events/", "events")):
                     page.goto(url.rstrip("/") + path, wait_until="networkidle")
@@ -54,8 +54,9 @@ def verify(url, executable, axe, captures):
             assert skip.evaluate("(el) => getComputedStyle(el).outlineStyle") == "solid"
             page.keyboard.press("Enter")
             expect(page.get_by_role("main")).to_be_focused()
+
             def main_menu():
-                if width < 600:
+                if width <= 1050:
                     disclosure = page.locator(".mobile-nav > summary")
                     disclosure.click()
                     expect(page.locator(".mobile-nav")).to_have_attribute("open", "")
@@ -72,7 +73,7 @@ def verify(url, executable, axe, captures):
 
             main_menu().get_by_role("link", name="Events", exact=True).click()
             expect(main_menu().get_by_role("link", name="Events", exact=True)).to_have_attribute("aria-current", "page")
-            if width < 600:
+            if width <= 1050:
                 page.locator(".mobile-nav > summary").click()
             expect(page.locator("#upcoming")).to_contain_text("There are no upcoming special events")
             page.locator("#past").get_by_role("link", name=re.compile("Earn Your Patch")).click()
@@ -95,8 +96,42 @@ def verify(url, executable, axe, captures):
             more.get_by_role("link", name="Volunteering").click()
             expect(page.get_by_role("heading", level=1)).to_have_text("Volunteering")
 
+            page.goto(url, wait_until="networkidle")
+            carousel = page.locator("[data-carousel]")
+            expect(carousel.locator("[data-slide]:visible")).to_have_count(1)
+            expect(carousel.locator("[data-slide]:visible .testimonial-author")).to_have_text("– Dag")
+            next_button = carousel.get_by_role("button", name="Next testimonial")
+            next_button.focus()
+            page.keyboard.press("Enter")
+            expect(next_button).to_be_focused()
+            expect(carousel.locator("[data-slide]:visible .testimonial-author")).to_have_text("– Guðni")
+            page.keyboard.press("ArrowLeft")
+            expect(carousel.get_by_role("button", name="Testimonial by Dag")).to_have_attribute("aria-current", "true")
+            carousel.get_by_role("button", name="Previous testimonial").click()
+            expect(carousel.locator("[data-slide]:visible .testimonial-author")).to_have_text("– Ásta")
+            carousel.get_by_role("button", name="Testimonial by Aina").click()
+            carousel.get_by_role("link", name="Read the full testimonial").click()
+            expect(page).to_have_url(re.compile(r"/testimonials/#testimonial-aina$"))
+            expect(page.locator("#testimonial-aina")).to_be_visible()
+
+            page.goto(url.rstrip("/") + "/about/", wait_until="networkidle")
+            expect(page.get_by_role("heading", level=1)).to_have_text("The Founder")
+            gallery = page.locator(".founder-photos img")
+            expect(gallery).to_have_count(4)
+            if width == 1440:
+                first = gallery.first.bounding_box()
+                second = gallery.nth(1).bounding_box()
+                assert first["y"] == second["y"] and first["y"] < 150
+                assert first["x"] < second["x"]
+                for photo in gallery.all():
+                    assert photo.evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
+                page.goto(url, wait_until="networkidle")
+                concept = page.get_by_role("heading", name="The Concept").bounding_box()
+                mission = page.get_by_role("heading", name="The Polaris Mission").bounding_box()
+                assert concept["y"] == mission["y"] and concept["x"] < mission["x"]
+
             for path in ("/", "/saturday-ruck/", "/events/", "/blog/", "/testimonials/",
-                         "/video-gallery/", "/contact/", "/cact/", "/polaris-way/"):
+                         "/video-gallery/", "/contact/", "/about/", "/cact/", "/polaris-way/"):
                 page.goto(url.rstrip("/") + path)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, path)
                 assert page.locator("img:not([alt])").count() == 0, path
@@ -114,9 +149,13 @@ def verify(url, executable, axe, captures):
             expect(page.get_by_role("heading", level=1)).to_have_text("Page not found")
             assert not outbound and not errors, (outbound, errors)
             # Navigating away cancels pending document resources. Any other network failure is unexpected.
-            assert all(urlparse(request).path.startswith("/media/") for request in failures), failures
-            print(f"Chromium {width}×{height}: newcomer, events, articles, directory, volunteering and 404 passed")
+            assert all(urlparse(request).path.startswith(("/media/", "/assets/")) for request in failures), failures
+            print(f"Chromium {width}×{height}: newcomer, events, articles, directory, volunteering and 404 and carousel passed")
             context.close()
+        fallback = browser.new_page(java_script_enabled=False)
+        fallback.goto(url)
+        expect(fallback.locator("[data-slide]:visible")).to_have_count(4)
+        expect(fallback.get_by_role("button", name="Next testimonial")).to_be_hidden()
         browser.close()
 
 
