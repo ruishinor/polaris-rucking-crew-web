@@ -4,6 +4,8 @@ The integrated static replacement was merged in [PR #2](https://github.com/ruish
 
 Local verification includes deterministic rebuilds, content and pathname validation, saved sitemap parity, internal links, image derivatives, legacy redirects, HTTP 404, keyboard navigation, and Chromium journeys on desktop and mobile. See the [visual verification](../design-qa.md) and PR for the exact results. GitHub Actions passed for the foundation on `main`. Checks for the layout revision ran locally.
 
+The current revision fixes the Events dropdown, restores the on-demand Ruck Clubs map and verified funding links, and adds event previews with email interest links. The original public event URLs are preserved.
+
 The two smaller source artifacts and live public reads establish the available migration coverage. The two larger archives exceed the transfer limit. Full source reconciliation and isolated backup restoration remain open. The owner still needs to confirm the meeting details, photo and testimonial permissions, donation and subscription continuity, old custom-domain email, and provider-specific release requirements. See the [inventory](migration-inventory.md), [roadmap](10-roadmap/checkpoint.md) and [cutover runbook](cutover.md).
 
 This work produced a local, noindex build. No public hosting, domain, DNS, email, or production changes were made.

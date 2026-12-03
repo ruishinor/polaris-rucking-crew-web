@@ -2,7 +2,7 @@
 import argparse
 import re
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -76,7 +76,41 @@ def verify(url, executable, axe, captures):
             if width <= 1050:
                 page.locator(".mobile-nav > summary").click()
             expect(page.locator("#upcoming")).to_contain_text("There are no upcoming special events")
-            page.locator("#past").get_by_role("link", name=re.compile("Earn Your Patch")).click()
+            if width > 1050:
+                event_link = page.get_by_role("navigation", name="Main navigation").get_by_role("link", name="Events", exact=True)
+                toggle = page.get_by_label("More event pages")
+                event_link.hover()
+                submenu = page.get_by_role("navigation", name="Event pages")
+                longest = submenu.get_by_role("link", name=re.compile("Community Asset Capability Test"))
+                longest.hover()
+                expect(longest).to_be_visible()
+                assert longest.evaluate("""el => {
+                    const text = document.createRange();
+                    text.selectNodeContents(el);
+                    const label = text.getBoundingClientRect();
+                    const panel = el.closest('.event-menu-links').getBoundingClientRect();
+                    return label.left >= panel.left && label.right <= panel.right && panel.right <= innerWidth;
+                }""")
+                page.keyboard.press("Escape")
+                expect(submenu).to_be_hidden()
+                toggle.focus()
+                page.keyboard.press("Enter")
+                page.keyboard.press("Tab")
+                expect(submenu.get_by_role("link", name="Saturday Ruck")).to_be_focused()
+                page.keyboard.press("Escape")
+                expect(toggle).to_be_focused()
+                expect(submenu).to_be_hidden()
+            overview = page.locator(".event-overview")
+            expect(overview.locator(".card")).to_have_count(3)
+            for href, title in (("/saturday-ruck/", "The Saturday Ruck"), ("/cact/", "The Community Asset Capability Test (CACT)"),
+                                ("/polaris-way/", "The Polaris Way")):
+                card = overview.locator(".card").filter(has=page.locator(f'h3 a[href="{href}"]'))
+                expect(card.locator("h3 a")).to_have_text(title)
+                email = card.locator('p + a[href^="mailto:"]')
+                expect(email).to_be_visible()
+                assert title in unquote(email.get_attribute("href"))
+                assert ("future edition" in unquote(email.get_attribute("href"))) == (href != "/saturday-ruck/")
+            page.locator("#past h3").get_by_role("link", name=re.compile("Earn Your Patch")).click()
             expect(page.get_by_text("Past event", exact=True)).to_be_visible()
             expect(page.get_by_role("heading", name="Packing list")).to_be_visible()
 
@@ -172,6 +206,28 @@ def verify(url, executable, axe, captures):
         expect(fallback.get_by_role("button", name="Next testimonial")).to_be_hidden()
         fallback.goto(url.rstrip("/") + "/testimonials/#testimonial-dag")
         expect(fallback.locator("#testimonial-dag")).to_be_visible()
+        fallback.goto(url.rstrip("/") + "/ruck-clubs/")
+        expect(fallback.get_by_role("link", name="Open the community ruck club map")).to_be_visible()
+        expect(fallback.get_by_role("button", name="Load the map")).to_be_hidden()
+
+        directory = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True)
+        map_requests = []
+
+        def serve_map(route):
+            map_requests.append(route.request.url)
+            route.fulfill(status=200, content_type="text/html", body="<p>Map test response</p>")
+
+        directory.route("https://www.myruck.club/**", serve_map)
+        directory.goto(url.rstrip("/") + "/ruck-clubs/", wait_until="networkidle")
+        expect(directory.locator("iframe")).to_have_count(0)
+        assert map_requests == []
+        directory.get_by_role("button", name="Load the map").click()
+        frame = directory.get_by_title("My Ruck Club interactive map")
+        expect(frame).to_have_attribute("sandbox", "allow-scripts allow-same-origin")
+        expect(frame.content_frame.get_by_text("Map test response")).to_be_visible()
+        assert map_requests == ["https://www.myruck.club/"]
+        directory.get_by_role("button", name="Hide the map").click()
+        expect(frame).to_have_count(0)
         browser.close()
 
 

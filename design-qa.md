@@ -19,4 +19,14 @@ The local Saturday, contact and topics pages extend the navigation without a Wor
 
 The local build generated 54 pages and all 11 Node tests passed. Chromium journeys passed at 1440, 820, 390 and 320 CSS px. These exercised carousel controls, testimonial disclosures and deep links with and without JavaScript, the About gallery, event archives and the Saturday journey. All 54 routes loaded without horizontal overflow or overlapping navigation at 320, 390, 820, 1051 and 1440 CSS px. The axe scans reported zero WCAG-tagged violations in the 14 checked routes at desktop and 390 px. The browser and viewport checks establish the listed results for Chromium.
 
-final result: passed
+## Events menu and external content
+
+The menu regression reproduced with the CACT title spilling from the open panel. The original dropdown wrapped this title. The revised menu wraps it again and opens on hover. The pointer can move into the panel without closing it. Enter opens the disclosure, and Escape dismisses it and returns keyboard focus to its control when focus was inside. The mobile menu uses its existing tap control.
+
+| Page | WordPress source | Revised behavior and limits |
+| --- | --- | --- |
+| Funding & Support | FINN patch listing, Norsk Tipping recipient, Spleis profile, PayPal and Liberapay links. | FINN, the original Norsk Tipping recipient number, Spleis and Liberapay have direct links. Spleis shows the Polaris organization profile. The PayPal page did not identify the recipient in the public response. Bank instructions, QR codes and historical prices still need confirmation. Transactions were outside the audit. |
+| Ruck Clubs | Embedded My Ruck Club map and direct link. | The map renders after the visitor activates Load the map. The direct link works without JavaScript. The external provider returned some malformed coordinates during testing, so individual markers may be missing. |
+| Events | A WordPress calendar with keyword search and list, month and day views. No third-party frame appeared in the index. | The overview links to separate Saturday Ruck, CACT and Polaris Way pages. Each preview has a mail link with an event-specific subject. Past listings say that the email is about a future edition. Facebook notices and the archived Checkin listing are linked. WordPress keyword search and month and day views are absent. |
+
+Chromium confirmed that the map requests no external resources before activation and still offers a direct link without scripts. The live map rendered and its zoom control changed the displayed scale. Browser checks also verified the event detail links and decoded email subjects without sending messages.

@@ -59,6 +59,7 @@ async function writeTree(tree, context) {
   await mkdir(new URL('assets/', tree));
   await mkdir(new URL('media/', tree));
   await copyFile(new URL('src/site.css', root), new URL('assets/site.css', tree));
+  await copyFile(new URL('src/site.js', root), new URL('assets/site.js', tree));
   await copyFile(new URL('src/testimonials.js', root), new URL('assets/testimonials.js', tree));
   await mkdir(new URL('assets/icons/', tree));
   for (const name of ['gear', 'social-facebook', 'calendar', 'team', 'effort', 'email', 'facebook', 'instagram']) {

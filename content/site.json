@@ -106,6 +106,8 @@
     "/about/testimonials/": "/testimonials/",
     "/event/cact/": "/cact/",
     "/events/cact/": "/cact/",
+    "/events/saturday-ruck/": "/saturday-ruck/",
+    "/events/polaris-way/": "/polaris-way/",
     "/events/list/": "/events/",
     "/events/month/": "/events/",
     "/events/past/": "/events/#past",

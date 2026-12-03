@@ -10,7 +10,7 @@
     ["h2", "Contacting us"],
     ["p", "If you email us, we receive your address and whatever you choose to share. We use that information to respond and arrange activities when relevant. Please share only the details needed for your question."],
     ["h2", "Links and published material"],
-    ["p", "Links to other websites, such as the club map, Facebook and YouTube, open those services. Their privacy policies apply when you visit them."],
+    ["p", "Links to other websites, such as funding providers, Facebook and YouTube, open those services. If you choose to load the interactive club map, your browser connects to My Ruck Club and its map services. Their privacy policies apply when you load the map or visit them."],
     ["p", "To ask about personal information, a published photo or a testimonial, ", ["a", {"href": "/contact/"}, "contact Polaris Rucking Crew"], "."]
   ]
 }

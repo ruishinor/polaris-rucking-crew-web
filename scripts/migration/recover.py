@@ -483,11 +483,13 @@ def reconcile_copy(blocks, path):
                 block = ["h3", "Crew patch"]
             if line.startswith("The full amount goes"):
                 block = ["p", "Patches are usually handed out in person during sessions or events. ",
-                         ["a", {"href": "/contact/"}, "Ask the crew"], " for current availability and ways to contribute."]
+                         ["a", {"href": "https://www.finn.no/recommerce/forsale/item/407088244"}, "View the Polaris crew patch on FINN"],
+                         " or ", ["a", {"href": "/contact/"}, "ask the crew"], " about current availability."]
             if line.startswith("There are also other opportunities"):
                 block = ["p", "As of December 2025, Polaris was registered as a grassroots recipient. ",
                          ["a", {"href": "https://www.norsk-tipping.no/grasrotandelen"}, "Read about Grasrotandelen"],
-                         " and check the current recipient in Norsk Tipping before assigning your share."]
+                         " or ", ["a", {"href": "https://www.norsk-tipping.no/grasrotandelen/mottaker/935841445"},
+                                  "find Polaris by organization number at Norsk Tipping"], "."]
             if line.startswith("If you have any questions, please reach out"):
                 block = ["p", ["a", {"href": "/contact/"}, "Contact Polaris"], " if you can help with storage."]
             if line == "Support methods" or line == "Become a monthly supporter":
@@ -496,6 +498,10 @@ def reconcile_copy(blocks, path):
                 if len(block) > 2 and block[2][0] == "h3":
                     block[2][0] = "h2"
         revised.append(block)
+        if path == "/funding-and-support/" and line.startswith("Monthly supporters make"):
+            revised.append(["ul",
+                            ["li", ["a", {"href": "https://www.spleis.no/org/26332"}, "Polaris on Spleis"]],
+                            ["li", ["a", {"href": "https://liberapay.com/PolarisRuckingCrew/donate"}, "Polaris on Liberapay"]]])
     if path == "/ruck-clubs/":
         first = next(i for i, block in enumerate(revised) if block[0] == "figure")
         revised[first:first + 2] = [["div", {"layout": "club-photos"}, *revised[first:first + 2]]]

@@ -36,8 +36,9 @@ test('all pages render one h1, a main landmark, canonical metadata and no active
     assert.match(html, /name="robots" content="noindex,nofollow"/);
     assert.ok(html.includes(`rel="canonical" href="${context.site.canonical + page.path}"`), page.path);
     assert.doesNotMatch(html, /<(?:iframe|form|object|embed)\b/i);
-    assert.deepEqual(html.match(/<script\b[^>]*>/gi) ?? [], page.path === '/'
-      ? ['<script src="/assets/testimonials.js" defer>'] : [], page.path);
+    const scripts = ['<script src="/assets/site.js" defer>'];
+    if (page.path === '/') scripts.push('<script src="/assets/testimonials.js" defer>');
+    assert.deepEqual(html.match(/<script\b[^>]*>/gi) ?? [], scripts, page.path);
   }
 });
 
@@ -177,6 +178,8 @@ test('preview handles legacy redirects, media, headers and real 404 responses', 
     ['/about/testimonials/', '/testimonials/'],
     ['/?page_id=662', '/blog/'],
     ['/event/cact/', '/cact/'],
+    ['/events/saturday-ruck/', '/saturday-ruck/'],
+    ['/events/polaris-way/', '/polaris-way/'],
     ['/feed/', '/feed.xml'],
   ]) {
     const response = await readRoute(path);
@@ -184,6 +187,7 @@ test('preview handles legacy redirects, media, headers and real 404 responses', 
     assert.equal(response.headers.get('location'), target);
   }
   for (const [path, type] of [
+    ['/assets/site.js', 'text/javascript; charset=utf-8'],
     ['/assets/testimonials.js', 'text/javascript; charset=utf-8'],
     ['/assets/icons/calendar.png', 'image/png'],
   ]) {
@@ -200,6 +204,9 @@ test('preview handles legacy redirects, media, headers and real 404 responses', 
   const missing = await readRoute('/this-route-does-not-exist/');
   assert.equal(missing.status, 404);
   assert.match(missing.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+  assert.doesNotMatch((await readRoute('/events/')).headers.get('content-security-policy'), /frame-src/);
+  assert.match((await readRoute('/ruck-clubs/')).headers.get('content-security-policy'),
+    /frame-src https:\/\/www\.myruck\.club; frame-ancestors 'none'/);
   assert.equal(missing.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.match(await missing.text(), /Page not found/);
   assert.equal((await readRoute('/.git/config')).status, 404);

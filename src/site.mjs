@@ -1,6 +1,12 @@
 import { eventLists, findArticles, splitNode } from './content.mjs';
 
 export const policy = "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
+const clubMapOrigin = 'https://www.myruck.club';
+
+export function pagePolicy(path) {
+  return path === '/ruck-clubs/' ? policy + '; frame-src ' + clubMapOrigin : policy;
+}
+
 export const securityHeaders = {
   'Content-Security-Policy': policy + "; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
@@ -134,7 +140,7 @@ function layout(page, body, context) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${esc(policy)}">
+<meta http-equiv="Content-Security-Policy" content="${esc(pagePolicy(page.path))}">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="${noindex ? 'noindex,nofollow' : 'index,follow'}">
 <title>${esc(title)}</title>
@@ -150,6 +156,7 @@ ${page.kind === 'article' ? `<meta property="article:published_time" content="${
 <link rel="alternate" type="application/rss+xml" title="Polaris articles" href="/feed.xml">
 <link rel="icon" type="image/webp" href="${imageUrl(site.logo, context)}">
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 ${page.path === '/' ? '<script src="/assets/testimonials.js" defer></script>' : ''}
 </head>
 <body id="top" class="${page.path === '/' ? 'homepage' : page.path === '/about/' ? 'interior about-page' : 'interior'}">
@@ -175,7 +182,7 @@ function weekly(context) {
   </section>`;
 }
 
-function cards(pages, context, heading = 'h3') {
+function cards(pages, context, heading = 'h3', afterPreview = () => '') {
   return `<ul class="cards" role="list">${pages.map(page => `<li class="card">
   ${page.image ? `<div class="card-photo">${image(page.image, context, { sizes: '(max-width: 560px) 92vw, (max-width: 890px) 45vw, 380px' })}</div>` : ''}
   <div class="card-copy">
@@ -184,6 +191,7 @@ function cards(pages, context, heading = 'h3') {
   <${heading}>${link(page.title, page.path)}</${heading}>
   ${page.kind === 'article' ? `<p class="card-date"><time datetime="${page.published}">${page.published}</time></p>` : ''}
   <p>${esc(page.summary ?? page.description)}</p>
+  ${afterPreview(page)}
   </div></li>`).join('')}</ul>`;
 }
 
@@ -302,17 +310,26 @@ function home(page, context) {
   </section>`;
 }
 
+function eventInterest(page, context) {
+  const pastEvent = page.kind === 'event' && (page.endDate ?? page.startDate) < context.today;
+  const archivedProgramme = page.path === '/cact/' || page.path === '/polaris-way/';
+  const subject = pastEvent || archivedProgramme ? 'Interest in a future edition of ' : 'Interest in ';
+  const label = pastEvent || archivedProgramme ? 'Email about a future edition' : 'Email your interest';
+  const href = 'mailto:' + context.site.email + '?subject=' + encodeURIComponent(subject + page.title);
+  return `<a class="button" href="${esc(href)}">${label}<span class="sr-only"> · ${esc(page.title)}</span></a>`;
+}
+
 function events(context) {
   const { upcoming, past } = eventLists(context.pages, context.today);
+  const activities = context.site.eventNav.map(([, path]) => context.routes.get(path));
+  const eventCards = entries => cards(entries, context, 'h3', page => eventInterest(page, context));
   return `<div class="wrap listing event-listing">
-    <h1 class="sr-only">Events</h1>
+    <h1>Events</h1>
+    <section class="event-overview"><h2 class="sr-only">Weekly ruck and special programmes</h2>${eventCards(activities)}</section>
     <section id="upcoming"><h2>Upcoming special events</h2>${upcoming.length
-      ? cards(upcoming, context) : '<p class="event-status">There are no upcoming special events on the calendar.</p>'}</section>
-    <section id="past"><h2>Latest past events</h2>${past.length ? cards(past, context) : '<p>There are no past events on the calendar yet.</p>'}
-    <p>The <a href="/cact/">Community Asset Capability Test</a> page preserves the published programme for May 2026.</p></section>
-    <section class="callout"><h2>The Saturday Ruck</h2><p>${esc(context.site.weekly.frequency)} in Oslo. ${esc(context.site.weekly.cost)}</p>
-    ${link('Saturday meeting details', '/saturday-ruck/', 'button')}</section>
-    <section><h2>About the special events</h2><p><a href="/polaris-way/">The Polaris Way</a> is the crew’s annual team ruck.</p></section>
+      ? eventCards(upcoming) : '<p class="event-status">There are no upcoming special events on the calendar.</p>'}
+    <p>${link('Check Polaris event notices on Facebook', context.site.weekly.updates)}</p></section>
+    <section id="past"><h2>Latest past events</h2>${past.length ? eventCards(past, context) : '<p>There are no past events on the calendar yet.</p>'}</section>
   </div>`;
 }
 
@@ -385,29 +402,44 @@ const boxedPages = {
   '/polaris-way/': 'programme polaris-way-page',
 };
 
+function clubMap() {
+  return `<section class="club-map" aria-labelledby="club-map-title">
+    <h2 id="club-map-title">Interactive ruck club map</h2>
+    <p>Load the map to connect to My Ruck Club. You can also open the map directly using the link above.</p>
+    <button type="button" class="button" data-club-map="${clubMapOrigin}/#/" aria-expanded="false" aria-controls="club-map-panel" hidden>Load the map</button>
+    <div id="club-map-panel"></div>
+  </section>`;
+}
+
 function prose(page, context) {
   const isCact = page.path === '/cact/';
   const isPolarisWay = page.path === '/polaris-way/';
   const isHistoricProgramme = isPolarisWay || isCact;
-  const body = page.blocks.map(block => rich(block, context)).join('\n');
+  const blocks = page.blocks.map(block => rich(block, context));
   const { site, today } = context;
   const isPast = page.kind === 'event' && (page.endDate ?? page.startDate) < today;
   const eventInfo = page.kind === 'event'
     ? `<p class="event-status"><strong>${isPast ? 'Past event' : 'Event date'}</strong> · ${eventDate(page)} · ${esc(page.venue)}</p>` : '';
-  const archiveNote = isHistoricProgramme ? `<p class="callout">This is the 2026 programme. ${link('See current activities', '/events/')}.</p>` : '';
+  const archiveNote = isHistoricProgramme ? `<div class="callout"><p>This is the 2026 programme. ${link('See current activities', '/events/')}.</p>
+    ${eventInterest(page, context)}</div>` : '';
+  if (isHistoricProgramme) blocks.splice(2, 0, archiveNote);
+  const body = blocks.join('\n');
   const contact = page.path === '/contact/' ? `<p>${link(site.email, 'mailto:' + site.email, 'button')}</p><p>You can also reach us on ${link('Instagram', site.instagram)} or ${link('Facebook', site.facebook)}.</p>` : '';
   const support = page.path === '/funding-and-support/' ? `<p class="support-contact">${link('Contact Polaris', '/contact/')} for current ways to contribute equipment, storage space or financial support.</p>` : '';
-  const weekInfo = page.path === '/saturday-ruck/' ? `${weekly(context)}<p>For activity changes, ${link('ask the crew', '/contact/')} or check ${link('Polaris on Facebook', site.weekly.updates)}.</p>` : '';
+  const weekInfo = page.path === '/saturday-ruck/' ? `<p>${eventInterest(page, context)}</p>${weekly(context)}<p>For activity changes, ${link('ask the crew', '/contact/')} or check ${link('Polaris on Facebook', site.weekly.updates)}.</p>` : '';
   if (page.kind === 'event') {
+    const archivedListing = isPast && page.path === '/event/the-polaris-way-earn-your-patch/'
+      ? `<p>${link('View the original June 2026 event listing on Checkin',
+        'https://event.checkin.no/226431/-the-polaris-way-earn-your-patch')}</p>` : '';
     return `<article class="wrap boxed prose single-event">${eventInfo}
       <p class="event-back">${link('← All events', '/events/')}</p>
-      <h1>${esc(page.title)}</h1>${body}</article>`;
+      <h1>${esc(page.title)}</h1><p>${esc(page.description)}</p><p>${eventInterest(page, context)}</p>${archivedListing}${body}</article>`;
   }
   if (boxedPages[page.path]) {
     const title = isPolarisWay ? `<h1 class="programme-title">${esc(page.title)}</h1>`
       : isCact ? '' : `<h1 class="${page.path === '/privacy-policy/' ? '' : 'sr-only'}">${esc(page.title)}</h1>`;
     const content = page.path === '/video-gallery/' ? `<div class="video-gallery">${body}</div>` : body;
-    return `<article class="wrap boxed prose ${boxedPages[page.path]}">${title}${content}${support}${archiveNote}</article>`;
+    return `<article class="wrap boxed prose ${boxedPages[page.path]}">${title}${content}${page.path === '/ruck-clubs/' ? clubMap() : ''}${support}</article>`;
   }
   return intro(page) + `<div class="wrap"><div class="prose">${contact}${weekInfo}${body}</div></div>`;
 }

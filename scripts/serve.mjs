@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { securityHeaders } from '../src/site.mjs';
+import { pagePolicy, securityHeaders } from '../src/site.mjs';
 
 const types = {
   '.js': 'text/javascript; charset=utf-8', '.png': 'image/png',
@@ -51,6 +51,9 @@ export async function preview(directory = fileURLToPath(new URL('../dist/', impo
     }
     const key = path.endsWith('/') ? path + 'index.html' : path;
     const file = paths.get(key);
+    if (key === '/ruck-clubs/index.html') {
+      headers['Content-Security-Policy'] = pagePolicy('/ruck-clubs/') + "; frame-ancestors 'none'";
+    }
     const served = file ?? paths.get('/404.html');
     const extension = served.slice(served.lastIndexOf('.'));
     try {
