@@ -14,7 +14,11 @@ The page audit passed `npm run build`, all 11 `npm test` checks, and `tests/brow
 
 Standard interior pages now use one template for header and content alignment. The 55-page build and all 11 Node tests passed. Chromium checked shared geometry at four widths, with axe checks at desktop and phone widths. A separate measurement sweep confirmed the ten pictured routes align at eight widths from 320 to 1440 CSS pixels.
 
-The navigation follows the owner's dark reference with white condensed type, a Home link and a rust-colored current-page marker. The mobile menu closes with Escape and returns focus to the toggle. Text-only headers now fit their content, and mobile photo headers place readable copy beneath a shallow image crop. At 390 CSS pixels, the Events header measures 144 pixels tall, down from 248.
+The navigation follows the owner's dark reference with white condensed type and a Home link. The current-page marker and the accent on solid headers share the same red. The mobile menu closes with Escape and returns focus to the toggle. Text-only headers fit their content, and mobile photo headers place readable copy beneath a shallow image crop. At 390 CSS pixels, the Events header measures 144 pixels tall, down from 248.
+
+Home uses the 798 × 546 photo from the owner's `home-header.zip`, served in two WebP sizes. Special Events follows The Community in the first column, and Sponsors & Funding sits alongside on wider screens. The new Home is about 730 CSS pixels shorter at a viewport width of 1440. Article cards lead with their titles and bylines, and the review capped the line length of long desktop paragraphs.
+
+The final review built all 55 pages and passed all 11 Node tests. The Chromium sweep checked every page at 320, 390, 820 and 1440 CSS pixels for horizontal overflow and image loading. It found no issues. Automated axe checks on all pages at 390 and 1440 reported no violations in the selected WCAG A and AA rules.
 
 The two smaller source artifacts and live public reads establish the available migration coverage. The two larger archives exceed the transfer limit. Full source reconciliation and isolated backup restoration remain open. The owner still needs to confirm the meeting details, photo and testimonial permissions, donation and subscription continuity, old custom-domain email, and provider-specific release requirements. See the [inventory](migration-inventory.md), [roadmap](10-roadmap/checkpoint.md) and [cutover runbook](cutover.md).
 

@@ -39,7 +39,17 @@ def verify(url, executable, axe, captures):
                 }""") == (1 if width == 1440 else 2), (width, "Hero title line count")
             hero = page.locator(".hero-photo img")
             expect(hero).to_be_visible()
+            expect(hero).to_have_attribute("src", "/media/home-training-header-798.webp")
             assert hero.evaluate("(image) => image.complete && image.naturalWidth > 0")
+            cluster = page.locator(".community-events")
+            community = cluster.get_by_role("heading", name="The Community").bounding_box()
+            events_section = cluster.locator("#specialevents").bounding_box()
+            sponsorship = cluster.locator("#sponsorship").bounding_box()
+            assert events_section["x"] == community["x"] and events_section["y"] > community["y"]
+            if width <= 767:
+                assert sponsorship["y"] >= events_section["y"] + events_section["height"]
+            else:
+                assert abs(sponsorship["y"] - community["y"]) < 1 and sponsorship["x"] > community["x"]
 
             if captures and width in (390, 820, 1440):
                 page.screenshot(path=str(captures / f"home-{width}.png"))

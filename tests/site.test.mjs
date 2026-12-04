@@ -92,7 +92,7 @@ test('home restores attributed testimonials, joining steps and paired sections',
   const home = render(context.routes.get('/'), context);
   const collection = render(context.routes.get('/testimonials/'), context);
   assert.match(home, /class="concept-mission"|id="mission" class="concept-mission"/);
-  assert.match(home, /id="specialevents" class="community-events"/);
+  assert.match(home, /class="community-events"[\s\S]*The Community[\s\S]*id="specialevents"[\s\S]*Special Events[\s\S]*id="sponsorship"/);
   assert.match(home, /class="join-steps"/);
   assert.match(home, /href="\/saturday-ruck\/#meeting"/);
   assert.match(home, /alt="Polaris in 2025: 50 Saturdays rucked, 152 hours/);

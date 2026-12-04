@@ -204,11 +204,11 @@ function cards(pages, context, heading = 'h3', afterPreview = () => '') {
   return `<ul class="cards" role="list">${pages.map(page => `<li class="card">
   ${page.image ? `<div class="card-photo">${image(page.image, context, { alt: page.kind === 'article' ? '' : page.imageAlt ?? '', sizes: '(max-width: 560px) 92vw, (max-width: 890px) 45vw, 380px' })}</div>` : ''}
   <div class="card-copy">
-  ${page.kind === 'article' ? categoryLinks(page, context) : ''}
   ${page.kind === 'event' ? `<p class="card-date">${eventDate(page)} · ${esc(page.venue)}</p>` : ''}
   <${heading}><a href="${esc(page.path)}">${displayTitle(page)}</a></${heading}>
   ${page.kind === 'article' ? byline(page) : ''}
   <p>${esc(page.summary ?? page.description)}</p>
+  ${page.kind === 'article' ? categoryLinks(page, context) : ''}
   ${afterPreview(page)}
   </div></li>`).join('')}</ul>`;
 }
@@ -309,7 +309,7 @@ function home(page, context) {
   const { site } = context;
   return `<section class="home-hero">
     <div class="hero-photo">${image(page.image, context, { alt: page.imageAlt, eager: true,
-      sizes: '(max-width: 767px) max(100vw, 28rem), 1792px' })}</div>
+      sizes: '(max-width: 767px) max(100vw, 42rem), 100vw' })}</div>
     <div class="hero-copy">
       <h1>${esc(page.title)}</h1>
       <div class="hero-message"><p><strong>${esc(page.heroSubtitle)}</strong></p><p>${esc(page.description)}<br>${esc(page.heroClosing)}</p></div>

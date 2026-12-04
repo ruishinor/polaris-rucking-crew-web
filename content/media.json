@@ -715,5 +715,19 @@
         "height": 751
       }
     ]
+  },
+  "asset:home-training-header": {
+    "variants": [
+      {
+        "file": "home-training-header-480.webp",
+        "width": 480,
+        "height": 328
+      },
+      {
+        "file": "home-training-header-798.webp",
+        "width": 798,
+        "height": 546
+      }
+    ]
   }
 }
