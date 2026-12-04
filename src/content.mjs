@@ -10,11 +10,12 @@ const filePattern = /^[a-z0-9-]+\.webp$/;
 const layouts = {
   'concept-mission': 'div', 'community-events': 'div', 'column': 'div', 'home-founder': 'div',
   'founder-quote': 'div', 'founder-columns': 'div', 'founder-copy': 'div', 'founder-media': 'div',
-  'founder-photos': 'ul', 'concept-list': 'ul', 'home-poster': 'figure',
+  'founder-photos': 'ul', 'concept-list': 'ul', 'home-poster': 'figure', 'home-collages': 'div',
   'testimonial-intro': 'div', 'testimonial-invitation': 'div', 'testimonial-collection': 'ul',
   'club-photos': 'div', 'support-photos': 'figure', 'support-checklist': 'ul', 'programme-photos': 'ul',
   'programme-title': 'p',
-  'home-tribe': 'div', 'about-story': 'div', 'about-gear': 'div', 'about-purpose': 'div',
+  'about-story': 'div', 'about-gear': 'div', 'about-purpose': 'div',
+  'club-directory': 'div', 'club-map-preview': 'figure',
   'provider-logo': 'figure', 'privacy-current': 'div',
 };
 const headingLayouts = {

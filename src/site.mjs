@@ -409,22 +409,43 @@ const boxedPages = {
   '/polaris-way/': 'programme polaris-way-page',
 };
 
-function clubMap(context) {
+function clubMap() {
   return `<section class="club-map" aria-labelledby="club-map-title">
     <h2 id="club-map-title">Interactive ruck club map</h2>
-    <figure>${image('asset:ruck-club-map-preview', context, { alt: 'Static preview of My Ruck Club showing club markers across Europe' })}
-      <figcaption>My Ruck Club · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></figcaption></figure>
-    <p>Load the map to connect to My Ruck Club. You can also open the map directly using the link above.</p>
+    <p>Load the interactive map from My Ruck Club here, or open it directly using the link above.</p>
     <button type="button" class="button" data-club-map="${clubMapOrigin}/#/" aria-expanded="false" aria-controls="club-map-panel" hidden>Load the map</button>
     <div id="club-map-panel"></div>
   </section>`;
+}
+
+function programmeBlocks(blocks, context) {
+  const markup = [];
+  let answering = false;
+  for (const block of blocks) {
+    const { tag, attrs, children } = splitNode(block);
+    if (answering && (tag === 'h2' || tag === 'h3')) {
+      markup.push('</div></details>');
+      answering = false;
+    }
+    if (attrs.layout === 'programme-question') {
+      const summary = rich(['summary', attrs, ...children], context);
+      markup.push(`<details class="programme-faq">${summary}<div class="programme-answer">`);
+      answering = true;
+    } else {
+      markup.push(rich(block, context));
+    }
+  }
+  if (answering) markup.push('</div></details>');
+  return markup;
 }
 
 function prose(page, context) {
   const isCact = page.path === '/cact/';
   const isPolarisWay = page.path === '/polaris-way/';
   const isHistoricProgramme = isPolarisWay || isCact;
-  const blocks = page.blocks.map(block => rich(block, context));
+  const blocks = isHistoricProgramme
+    ? programmeBlocks(page.blocks, context)
+    : page.blocks.map(block => rich(block, context));
   const { site, today } = context;
   const isPast = page.kind === 'event' && isPastEvent(page, today);
   const eventInfo = page.kind === 'event'
@@ -445,12 +466,15 @@ function prose(page, context) {
       ${page.image ? `<figure class="event-feature">${image(page.image, context, { alt: page.imageAlt })}</figure>` : ''}${body}</article>`;
   }
   if (boxedPages[page.path]) {
+    const isClubPage = page.path === '/ruck-clubs/';
+    const hasPhotoHero = page.path === '/volunteering/' || isClubPage;
     const title = isPolarisWay ? `<h1 class="programme-title">${esc(page.title)}</h1>`
-      : isCact ? '' : `<h1 class="${page.path === '/privacy-policy/' || page.path === '/volunteering/' ? '' : 'sr-only'}">${esc(page.title)}</h1>`;
+      : isCact ? '' : `<h1${hasPhotoHero || page.path === '/privacy-policy/' ? '' : ' class="sr-only"'}>${esc(page.title)}</h1>`;
     const content = page.path === '/video-gallery/' ? `<div class="video-gallery">${body}</div>` : body;
-    const heading = page.path === '/volunteering/' ? `<header class="volunteer-hero">
-      ${page.image ? image(page.image, context, { alt: page.imageAlt, eager: true }) : ''}<div>${title}</div></header>` : title;
-    return `<article class="wrap boxed prose ${boxedPages[page.path]}">${heading}${content}${page.path === '/ruck-clubs/' ? clubMap(context) : ''}</article>`;
+    const deck = isClubPage ? '<p>Find a local group to ruck with in Norway and beyond.</p>' : '';
+    const heading = hasPhotoHero ? `<header class="page-photo-hero">
+      ${page.image ? image(page.image, context, { alt: page.imageAlt, eager: true }) : ''}<div>${title}${deck}</div></header>` : title;
+    return `<article class="wrap boxed prose ${boxedPages[page.path]}">${heading}${content}${isClubPage ? clubMap() : ''}</article>`;
   }
   return intro(page) + `<div class="wrap"><div class="prose">${contact}${weekInfo}${body}</div></div>`;
 }

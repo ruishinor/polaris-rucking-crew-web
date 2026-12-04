@@ -131,7 +131,7 @@ def verify(url, executable, axe, captures):
             more.get_by_role("link", name="Ruck Clubs").click()
             expect(page.get_by_role("link", name="Open the community ruck club map")).to_have_attribute(
                 "href", "https://www.myruck.club/#/")
-            expect(page.locator(".club-map figure img")).to_be_visible()
+            expect(page.get_by_role("img", name="Map of Europe with markers showing the locations of ruck clubs")).to_be_visible()
             more.get_by_role("link", name="Volunteering").click()
             expect(page.get_by_role("heading", level=1)).to_have_text("Volunteering")
 
@@ -211,7 +211,22 @@ def verify(url, executable, axe, captures):
         expect(fallback.get_by_role("button", name="Next testimonial")).to_be_hidden()
         fallback.goto(url.rstrip("/") + "/testimonials/#testimonial-dag")
         expect(fallback.locator("#testimonial-dag")).to_be_visible()
+        for path in ("/polaris-way/", "/cact/"):
+            fallback.goto(url.rstrip("/") + path)
+            questions = fallback.locator(".programme-faq")
+            expect(fallback.locator(".programme-faq[open]")).to_have_count(0)
+            for index in (0, 1):
+                question = questions.nth(index)
+                expect(question.locator(".programme-answer")).to_be_hidden()
+                question.locator("summary").press("Enter")
+                expect(question.locator(".programme-answer")).to_be_visible()
+            expect(fallback.locator(".programme-faq[open]")).to_have_count(2)
+            questions.first.locator("summary").press("Space")
+            expect(questions.first.locator(".programme-answer")).to_be_hidden()
+            expect(questions.nth(1).locator(".programme-answer")).to_be_visible()
         fallback.goto(url.rstrip("/") + "/ruck-clubs/")
+        expect(fallback.get_by_role("heading", name="Ruck Clubs", exact=True)).to_be_visible()
+        expect(fallback.get_by_text("Preview only", exact=True)).to_be_visible()
         expect(fallback.get_by_role("link", name="Open the community ruck club map")).to_be_visible()
         expect(fallback.get_by_role("button", name="Load the map")).to_be_hidden()
 

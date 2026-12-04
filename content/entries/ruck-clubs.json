@@ -4,6 +4,8 @@
   "title": "Ruck Clubs",
   "published": "2026-01-18",
   "description": "Ruck clubs are smaller local groups that meet to walk with loaded backpacks. The format is simple: distance, weight, time. No machines, usually no…",
+  "image": "/wp-content/uploads/2026/02/image-1.png",
+  "imageAlt": "Ruckers with backpacks walking together in Oslo",
   "blocks": [
     ["p", "Ruck clubs are smaller local groups that meet to walk with loaded backpacks. The format is simple: distance, weight, time. No machines, usually no memberships, and no scoring beyond showing up, putting in effort, and carrying your share."],
     ["p", "Across Europe there is a growing network of independent ruck groups. They are not franchises, though many are loosely affiliated with companies to simplify access to gear discounts, branding and even pre-made patches. There is no central authority. Each group runs locally, sets its own standards, and adapts to terrain, culture, and people. What connects them is the method: regular group movement under load."],
@@ -16,8 +18,8 @@
     ["p", "Some of us need a purpose or an intention when travelling, this is also great for that. Local ruck clubs, organizers and representatives are more often than not eager to introduce you* to their city and be your point-of-contact on the ground."],
     ["p", ["em", "*A fellow weirdo that seeks out discomfort, challenge and new experiences."]],
     ["h2", "Finding Ruck Clubs Near You"],
-    ["p", "There is an open, community-maintained map of ruck clubs across Europe and beyond. It shows active groups, locations, basic contact information, activities and events. As of January 2026, the distribution of clubs registered on ", ["em", "My Ruck Club"], " is as follows:", ["br"], ["strong", "Europe: 61 across 15 countries"]],
-    ["ul", " ", ["li", "Germany: 26"], " ", ["li", "Sweden: 10"], " ", ["li", "England: 6"], " ", ["li", "Scotland: 5"], " ", ["li", "France: 3"], " ", ["li", "Belgium: 2"], " ", ["li", "Countries with 1 club each: Austria, Brunei, China, Costa Rica, Cyprus, Czechia, Finland, Italy, Japan, Luxembourg, Netherlands, Norway, Switzerland, United Arab Emirates, Vietnam."], " ", ["li", ["strong", "USA: 135"], " (largest concentration)"], " ", ["li", ["strong", "Rest of world: 13"], " spread across Asia, Middle East, and Central America."], " "],
+    ["p", "There is an open, community-maintained map of ruck clubs across Europe and beyond. It shows active groups, locations, basic contact information, activities and events. As of January 2026, the distribution of clubs registered on ", ["em", "My Ruck Club"], " is as follows:"],
+    ["div", {"layout": "club-directory"}, ["div", ["p", ["strong", "Europe: 61 across 15 countries"]], ["ul", " ", ["li", "Germany: 26"], " ", ["li", "Sweden: 10"], " ", ["li", "England: 6"], " ", ["li", "Scotland: 5"], " ", ["li", "France: 3"], " ", ["li", "Belgium: 2"], " ", ["li", "Countries with 1 club each: Austria, Brunei, China, Costa Rica, Cyprus, Czechia, Finland, Italy, Japan, Luxembourg, Netherlands, Norway, Switzerland, United Arab Emirates, Vietnam."], " ", ["li", ["strong", "USA: 135"], " (largest concentration)"], " ", ["li", ["strong", "Rest of world: 13"], " spread across Asia, Middle East, and Central America."], " "]], ["figure", {"layout": "club-map-preview"}, ["img", {"src": "asset:ruck-club-map-preview", "alt": "Map of Europe with markers showing the locations of ruck clubs"}], ["figcaption", ["strong", "Preview only"], " · My Ruck Club · Map data © ", ["a", {"href": "https://www.openstreetmap.org/copyright"}, "OpenStreetMap contributors"]]]],
     ["p", ["a", {"href": "https://www.myruck.club/#/"}, "Open the community ruck club map"]]
   ]
 }
