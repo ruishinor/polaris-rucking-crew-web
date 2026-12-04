@@ -464,7 +464,7 @@ def reconcile_copy(blocks, path):
         if path == "/" and block[0] == "figure":
             block = ["figure", {"layout": "home-poster"}, *block[1:]]
         if path == "/cact/" and line == "The Community Asset Capability Test (CACT)":
-            block = ["p", {"layout": "programme-title"}, line]
+            continue  # The page header renders this title.
         if path == "/ruck-clubs/":
             if line.startswith("Below, we have embedded"):
                 continue

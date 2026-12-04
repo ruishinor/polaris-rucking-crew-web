@@ -12,6 +12,8 @@ The Saturday Ruck reuses the owner-supplied Pixel Forest cover on the event card
 
 The page audit passed `npm run build`, all 11 `npm test` checks, and `tests/browser.py` in Chromium at 1440, 820, 390 and 320 CSS pixels. Local checks covered the shared event cover, About collage count and opacity, independent keyboard disclosures with scripts disabled, and map loading with a mocked provider response. The 40 Privacy Policy headings and paragraphs were preserved verbatim.
 
+Standard interior pages now use one template for header and content alignment. The 55-page build and all 11 Node tests passed. Chromium checked shared geometry at four widths, with axe checks at desktop and phone widths. A separate measurement sweep confirmed the ten pictured routes align at eight widths from 320 to 1440 CSS pixels.
+
 The two smaller source artifacts and live public reads establish the available migration coverage. The two larger archives exceed the transfer limit. Full source reconciliation and isolated backup restoration remain open. The owner still needs to confirm the meeting details, photo and testimonial permissions, donation and subscription continuity, old custom-domain email, and provider-specific release requirements. See the [inventory](migration-inventory.md), [roadmap](10-roadmap/checkpoint.md) and [cutover runbook](cutover.md).
 
 This work produced a local, noindex build. No public hosting, domain, DNS, email, or production changes were made.

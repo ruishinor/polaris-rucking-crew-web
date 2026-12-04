@@ -58,7 +58,6 @@ function rich(node, context, founderTitle) {
     return `<ul${attributes}${listRole}>${children.filter(Array.isArray).map(item => quoteCard(item, context)).join('')}</ul>`;
   }
   const contents = children.map(child => rich(child, context, founderTitle)).join('');
-  if (attrs.layout === 'programme-title') return `<h1${attributes}>${contents}</h1>`;
   const markup = `<${tag}${attributes}${listRole}>${title}${contents}</${tag}>`;
   // Tables may scroll inside the reading column at large text sizes.
   if (tag === 'table') return `<div class="table-scroll" role="region" aria-label="Table" tabindex="0">${markup}</div>`;
@@ -68,12 +67,15 @@ function rich(node, context, founderTitle) {
   return markup;
 }
 
-function pageHero(page, context, deck = '') {
-  const photo = page.image ? image(page.image, context, {
+function standardPage(page, context, body, { className = '', deck = page.description, cover = page.image } = {}) {
+  const photo = cover ? image(cover, context, {
     alt: page.imageAlt, eager: true, sizes: '(max-width: 1280px) 94vw, 1180px',
   }) : '';
-  return `<header class="page-hero${photo ? ' page-photo-hero' : ''}">${photo}<div>
-    <h1>${esc(page.title)}</h1>${deck ? `<p>${esc(deck)}</p>` : ''}</div></header>`;
+  return `<article class="wrap boxed prose standard-page${className ? ` ${className}` : ''}">
+    <header class="page-hero${photo ? ' page-photo-hero' : ''}">${photo}<div>
+      <h1>${esc(page.title)}</h1>${deck ? `<p>${esc(deck)}</p>` : ''}</div></header>
+    <div class="page-body">${body}</div>
+  </article>`;
 }
 
 const prettyDate = date => new Intl.DateTimeFormat('en-GB', {
@@ -245,9 +247,7 @@ function testimonialPage(page, context) {
   const subtitle = splitNode(title).children.map(part => rich(part, context)).join('');
   const inviteHeading = splitNode(invitationTitle).children.filter(part => part[0] !== 'br')
     .map(part => rich(part, context)).join('');
-  return `<article class="wrap boxed prose testimonial-page">
-    ${pageHero(page, context, page.description)}
-    <section class="testimonial-intro">
+  return standardPage(page, context, `<section class="testimonial-intro">
       <h2>${subtitle}</h2>
       ${rich(tagline, context)}${rich(purpose, context)}
       <details class="testimonial-context"><summary>Why we ruck together</summary>
@@ -258,8 +258,7 @@ function testimonialPage(page, context) {
     ${rich(quotes, context)}
     <section class="testimonial-invitation"><h2>${inviteHeading}</h2>
       ${rich(invitationCopy, context)}
-      ${link('Join the Saturday Ruck →', '/saturday-ruck/', 'button')}</section>
-  </article>`;
+      ${link('Join the Saturday Ruck →', '/saturday-ruck/', 'button')}</section>`, { className: 'testimonial-page' });
 }
 
 function testimonials(site) {
@@ -336,18 +335,16 @@ function eventInterest(page, context) {
   return `<a class="button" href="${esc(href)}">${label}<span class="sr-only"> · ${esc(page.title)}</span></a>`;
 }
 
-function events(context) {
+function events(page, context) {
   const { upcoming, past } = eventLists(context.pages, context.today);
   const activities = context.site.eventNav.map(([, path]) => context.routes.get(path));
-  const eventCards = entries => cards(entries, context, 'h3', page => eventInterest(page, context));
-  return `<div class="wrap listing event-listing">
-    <h1>Events</h1>
-    <section class="event-overview"><h2 class="sr-only">Weekly ruck and special programmes</h2>${eventCards(activities)}</section>
+  const eventCards = entries => cards(entries, context, 'h3', entry => eventInterest(entry, context));
+  return standardPage(page, context, `<section class="event-overview"><h2 class="sr-only">Weekly ruck and special programmes</h2>${eventCards(activities)}</section>
     <section id="upcoming"><h2>Upcoming special events</h2>${upcoming.length
       ? eventCards(upcoming) : '<p class="event-status">There are no upcoming special events on the calendar.</p>'}
     <p>${link('Check Polaris event notices on Facebook', context.site.weekly.updates)}</p></section>
-    <section id="past"><h2>Past events</h2>${past.length ? eventCards(past, context) : '<p>There are no past events on the calendar yet.</p>'}</section>
-  </div>`;
+    <section id="past"><h2>Past events</h2>${past.length ? eventCards(past) : '<p>There are no past events on the calendar yet.</p>'}</section>`,
+    { className: 'listing event-listing' });
 }
 
 function archive(page, context) {
@@ -358,19 +355,18 @@ function archive(page, context) {
 function archiveListing(page, articles, context) {
   const isBlog = page.path === '/blog/';
   const directoryLink = isBlog ? link('Article RSS feed', '/feed.xml', 'archive-action') : link('All articles', '/blog/', 'archive-action');
-  return `<div class="wrap listing archive-listing${isBlog ? ' blog-listing' : ''}">
-    ${isBlog ? pageHero(page, context, page.description) : `<h1 class="sr-only">${esc(page.title)}</h1>`}
-    ${isBlog ? '<aside class="guest-author"><p><strong>Want to write for the Polaris Rucking Crew as a guest author?</strong> Get in touch at <a href="mailto:info@polarisruckingcrew.com">info@polarisruckingcrew.com</a>.</p></aside>' : ''}
+  return standardPage(page, context, `${isBlog ? '<aside class="guest-author"><p><strong>Want to write for the Polaris Rucking Crew as a guest author?</strong> Get in touch at <a href="mailto:info@polarisruckingcrew.com">info@polarisruckingcrew.com</a>.</p></aside>' : ''}
     ${articles.length ? cards(articles, context, 'h2') : '<p>There are no published articles here.</p>'}
-    <nav class="archive-tools" aria-label="Blog resources">${link('Browse topics', '/topics/', 'button')} ${directoryLink}</nav>
-  </div>`;
+    <nav class="archive-tools" aria-label="Blog resources">${link('Browse topics', '/topics/', 'button')} ${directoryLink}</nav>`,
+    { className: 'listing archive-listing' });
 }
 
-function topics(context) {
-  return `<div class="wrap listing">${[['category', 'Categories'], ['tag', 'Tags']].map(([taxonomy, label]) =>
+function topics(page, context) {
+  const body = [['category', 'Categories'], ['tag', 'Tags']].map(([taxonomy, label]) =>
     `<section><h2>${label}</h2><ul class="chips" role="list">${context.archives
       .filter(page => page.taxonomy === taxonomy && findArticles(context.articles, page).length)
-      .map(page => `<li>${link(page.title, page.path)}</li>`).join('')}</ul></section>`).join('')}</div>`;
+      .map(page => `<li>${link(page.title, page.path)}</li>`).join('')}</ul></section>`).join('');
+  return standardPage(page, context, body, { className: 'listing' });
 }
 
 function articleLinks(page, context) {
@@ -381,13 +377,6 @@ function articleLinks(page, context) {
   return `<section class="article-topics"><h2>Article topics</h2>
   <ul class="chips" role="list">${topicLinks('category', page.categories)}${topicLinks('tag', page.tags)}</ul>
   <p><a href="/blog/">All articles</a></p></section>`;
-}
-
-function intro(page) {
-  return `<div class="wrap page-intro"><div class="reading-width">
-    <h1>${esc(page.title)}</h1>
-    ${page.path === '/about/' ? '' : `<p class="lede">${esc(page.description)}</p>`}
-  </div></div>`;
 }
 
 function article(page, context) {
@@ -412,7 +401,7 @@ function article(page, context) {
   </div>`;
 }
 
-const boxedPages = {
+const pageClasses = {
   '/volunteering/': 'volunteering-page',
   '/funding-and-support/': 'funding-page',
   '/ruck-clubs/': 'club-page',
@@ -420,6 +409,7 @@ const boxedPages = {
   '/privacy-policy/': 'privacy-page',
   '/cact/': 'programme cact-page',
   '/polaris-way/': 'programme polaris-way-page',
+  '/saturday-ruck/': 'saturday-page',
 };
 
 function disclosureBlocks(blocks, context, useSectionHeadings) {
@@ -457,34 +447,27 @@ function prose(page, context) {
     ? `<p class="event-status"><strong>${isPast ? 'Past event' : 'Event date'}</strong> · ${eventDate(page)} · ${esc(page.venue)}</p>` : '';
   const archiveNote = isHistoricProgramme ? `<div class="callout"><p>This is the 2026 programme. ${link('See current activities', '/events/')}.</p>
     ${eventInterest(page, context)}</div>` : '';
-  if (isHistoricProgramme) blocks.splice(2, 0, archiveNote);
-  const body = blocks.join('\n');
+  const body = archiveNote + blocks.join('\n');
   const contact = page.path === '/contact/' ? `<p>${link(site.email, 'mailto:' + site.email, 'button')}</p><p>You can also reach us on ${link('Instagram', site.instagram)} or ${link('Facebook', site.facebook)}.</p>` : '';
   const weekInfo = page.path === '/saturday-ruck/' ? `<p>${eventInterest(page, context)}</p>${weekly(context)}<p>For activity changes, ${link('ask the crew', '/contact/')} or check ${link('Polaris on Facebook', site.weekly.updates)}.</p>` : '';
   if (page.kind === 'event') {
     const archivedListing = isPast && page.path === '/event/the-polaris-way-earn-your-patch/'
       ? `<p>${link('View the original June 2026 event listing on Checkin',
         'https://event.checkin.no/226431/-the-polaris-way-earn-your-patch')}</p>` : '';
-    return `<article class="wrap boxed prose single-event">${eventInfo}
+    return standardPage(page, context, `${eventInfo}
       <p class="event-back">${link('← All events', '/events/')}</p>
-      <h1>${esc(page.title)}</h1><p>${esc(page.description)}</p><p>${eventInterest(page, context)}</p>${archivedListing}
-      ${page.image ? `<figure class="event-feature">${image(page.image, context, { alt: page.imageAlt })}</figure>` : ''}${body}</article>`;
+      <p>${eventInterest(page, context)}</p>${archivedListing}
+      ${page.image ? `<figure class="event-feature">${image(page.image, context, { alt: page.imageAlt })}</figure>` : ''}${body}`,
+      { className: 'single-event', cover: null });
   }
-  if (boxedPages[page.path]) {
-    const isClubPage = page.path === '/ruck-clubs/';
-    const isFunding = page.path === '/funding-and-support/';
-    const hasHero = isClubPage || isFunding || isPrivacy || page.path === '/volunteering/';
-    const deck = isClubPage ? 'Find a local group to ruck with in Norway and beyond.'
-      : isFunding || isPrivacy ? page.description : '';
-    const heading = hasHero ? pageHero(page, context, deck)
-      : isCact ? '' : `<h1 class="${isPolarisWay ? 'programme-title' : 'sr-only'}">${esc(page.title)}</h1>`;
-    const content = page.path === '/video-gallery/' ? `<div class="video-gallery">${body}</div>` : body;
-    return `<article class="wrap boxed prose ${boxedPages[page.path]}">${heading}${content}${isClubPage ? '<div id="club-map-panel"></div>' : ''}</article>`;
-  }
-  const heading = page.path === '/saturday-ruck/'
-    ? `<div class="wrap saturday-hero">${pageHero(page, context, page.description)}</div>`
-    : intro(page);
-  return heading + `<div class="wrap"><div class="prose">${contact}${weekInfo}${body}</div></div>`;
+  const isClubPage = page.path === '/ruck-clubs/';
+  const deck = isClubPage ? 'Find a local group to ruck with in Norway and beyond.'
+    : page.path === '/volunteering/' ? 'Help run weekly rucks and support special events.'
+      : isCact ? 'May 2026 event programme in Oslo.' : page.description;
+  const content = page.path === '/video-gallery/' ? `<div class="video-gallery">${body}</div>` : body;
+  const mapPanel = isClubPage ? '<div id="club-map-panel"></div>' : '';
+  return standardPage(page, context, contact + weekInfo + content + mapPanel,
+    { className: pageClasses[page.path], deck, cover: isCact ? null : page.image });
 }
 
 export function render(page, context) {
@@ -496,9 +479,9 @@ export function render(page, context) {
   if (page.path === '/testimonials/') return layout(page, testimonialPage(page, context), context);
   if (page.kind === 'article') return layout(page, article(page, context), context);
   const sections = {
-    '/events/': () => events(context),
+    '/events/': () => events(page, context),
     '/blog/': () => archiveListing(page, context.articles, context),
-    '/topics/': () => intro(page) + topics(context),
+    '/topics/': () => topics(page, context),
   };
   const content = sections[page.path]?.() ?? (page.kind === 'archive' ? archive(page, context) : prose(page, context));
   return layout(page, content, context);

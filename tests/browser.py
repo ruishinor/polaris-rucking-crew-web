@@ -190,12 +190,32 @@ def verify(url, executable, axe, captures):
                 mission = page.get_by_role("heading", name="The Polaris Mission").bounding_box()
                 assert concept["y"] == mission["y"] and concept["x"] < mission["x"]
 
-            for path in ("/", "/saturday-ruck/", "/events/", "/blog/", "/testimonials/",
-                         "/video-gallery/", "/contact/", "/about/", "/cact/", "/polaris-way/",
-                         "/volunteering/", "/funding-and-support/", "/ruck-clubs/", "/privacy-policy/"):
+            shared_geometry = None
+            for path in ("/", "/about/", "/saturday-ruck/", "/events/", "/blog/", "/testimonials/",
+                         "/video-gallery/", "/contact/", "/cact/", "/polaris-way/", "/volunteering/",
+                         "/funding-and-support/", "/ruck-clubs/", "/privacy-policy/", "/resources/",
+                         "/topics/", "/category/rucking/", "/event/the-polaris-way-earn-your-patch/"):
                 page.goto(url.rstrip("/") + path)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, path)
                 assert page.locator("img:not([alt])").count() == 0, path
+                if path not in ("/", "/about/"):
+                    page.evaluate("document.fonts.ready")
+                    geometry = page.locator(".standard-page").evaluate("""frame => {
+                        const nav = document.querySelector('.site-header').getBoundingClientRect();
+                        const hero = frame.querySelector('.page-hero').getBoundingClientRect();
+                        const title = frame.querySelector('h1').getBoundingClientRect();
+                        const body = frame.querySelector('.page-body').getBoundingClientRect();
+                        const footer = document.querySelector('.site-footer').getBoundingClientRect();
+                        const card = frame.getBoundingClientRect();
+                        return [card.top - nav.bottom, hero.top - card.top,
+                            hero.left, hero.width, hero.height, title.left, title.top - hero.top,
+                            body.left, body.width, body.top - hero.bottom, footer.top - card.bottom];
+                    }""")
+                    if shared_geometry is None:
+                        shared_geometry = geometry
+                    assert all(abs(position - expected) < 1 for position, expected in zip(geometry, shared_geometry)), (
+                        width, path, geometry, shared_geometry
+                    )
                 if axe and width in (1440, 390):
                     page.evaluate(axe)
                     results = page.evaluate("""() => axe.run({runOnly: {type: 'tag',
