@@ -7,10 +7,29 @@ from urllib.parse import unquote, urlparse
 from playwright.sync_api import expect, sync_playwright
 
 
+def verify_header_without_web_fonts(browser, url):
+    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page.goto(url)
+    page.evaluate("document.fonts.ready")
+    header = page.locator(".site-header")
+    height = header.bounding_box()["height"]
+
+    page.route("**/assets/fonts/*.woff2", lambda route: route.abort())
+    page.locator(".desktop-nav").get_by_role("link", name="About", exact=True).click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("The Founder")
+    assert not page.evaluate("document.fonts.check('500 17px Oswald')")
+    assert header.bounding_box()["height"] == height
+    links = page.locator(".desktop-nav > nav > a, .desktop-nav .event-nav-item > a")
+    assert len({link.bounding_box()["y"] for link in links.all()}) == 1
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
 def verify(url, executable, axe, captures):
     origin = urlparse(url).netloc
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=executable)
+        verify_header_without_web_fonts(browser, url)
         for width, height in ((1440, 1000), (820, 820), (390, 844), (320, 740)):
             context = browser.new_context(viewport={"width": width, "height": height},
                                           is_mobile=width < 600, has_touch=width < 600,
@@ -34,6 +53,15 @@ def verify(url, executable, axe, captures):
             expect(brand).to_have_attribute("href", "/")
             expect(brand.locator(".brand-tagline")).to_have_text("ADVERSITY | TEAMWORK | BELONGING")
             assert brand.locator("img").evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
+            assert brand.evaluate("""brand => {
+                const midpoint = selector => {
+                    const range = document.createRange();
+                    range.selectNodeContents(brand.querySelector(selector));
+                    const text = range.getBoundingClientRect();
+                    return text.left + text.width / 2;
+                };
+                return Math.abs(midpoint('.brand-name') - midpoint('.brand-tagline')) < 1;
+            }""")
             expect(page.get_by_role("heading", level=1)).to_have_text("Adversity Builds Capacity")
             if width in (1440, 820, 390):
                 assert page.locator(".home-hero h1").evaluate("""heading => {

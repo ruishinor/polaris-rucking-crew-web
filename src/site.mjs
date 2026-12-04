@@ -204,6 +204,8 @@ ${page.path === '/404/' ? '' : `<link rel="canonical" href="${esc(canonical)}">`
 ${page.kind === 'article' ? `<meta property="article:published_time" content="${page.published}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="Polaris articles" href="/feed.xml">
 <link rel="icon" type="image/webp" href="${imageUrl(site.logo, context)}">
+<link rel="preload" href="/assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 ${page.path === '/' ? '<script src="/assets/testimonials.js" defer></script>' : ''}
