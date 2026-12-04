@@ -43,11 +43,11 @@ function imageUrl(key, context) {
   return '/media/' + (variants.find(item => item.width >= 900) ?? variants.at(-1)).file;
 }
 
-function rich(node, context, founderTitle) {
+function rich(node, context, founderTitle, imageOptions) {
   if (typeof node === 'string') return esc(node);
   const { tag, attrs, children } = splitNode(node);
-  if (tag === 'img') return image(attrs.src, context, { alt: attrs.alt });
-  const listRole = tag === 'ul' && ['programme-photos', 'support-checklist', 'testimonial-collection'].includes(attrs.layout)
+  if (tag === 'img') return image(attrs.src, context, { ...imageOptions, alt: attrs.alt });
+  const listRole = tag === 'ul' && ['founder-photos', 'programme-photos', 'support-checklist', 'testimonial-collection'].includes(attrs.layout)
     ? ' role="list"' : '';
   const attributes = Object.entries(attrs).map(([name, value]) =>
     ` ${name === 'layout' ? 'class' : name}="${esc(value)}"`).join('')
@@ -57,8 +57,14 @@ function rich(node, context, founderTitle) {
   if (attrs.layout === 'testimonial-collection') {
     return `<ul${attributes}${listRole}>${children.filter(Array.isArray).map(item => quoteCard(item, context)).join('')}</ul>`;
   }
-  const contents = children.map(child => rich(child, context, founderTitle)).join('');
-  const markup = `<${tag}${attributes}${listRole}>${title}${contents}</${tag}>`;
+  const startsWithFounderPhotos = title && Array.isArray(children[0]) && splitNode(children[0]).attrs.layout === 'founder-photos';
+  const photoOptions = attrs.layout === 'founder-photos'
+    ? { ...imageOptions, sizes: '(max-width: 767px) 45vw, (max-width: 1290px) 24vw, 300px' }
+    : imageOptions;
+  const contents = children.map((child, index) => startsWithFounderPhotos && index === 0
+    ? rich(child, context, founderTitle, { eager: true }) + title
+    : rich(child, context, founderTitle, photoOptions)).join('');
+  const markup = `<${tag}${attributes}${listRole}>${startsWithFounderPhotos ? '' : title}${contents}</${tag}>`;
   // Tables may scroll inside the reading column at large text sizes.
   if (tag === 'table') return `<div class="table-scroll" role="region" aria-label="Table" tabindex="0">${markup}</div>`;
   if (attrs.layout === 'club-map-preview') return `<div class="club-map-control">${markup}
@@ -131,7 +137,7 @@ function displayTitle(page) {
 function header(context, path) {
   const { site } = context;
   const logo = image(site.headerLogo ?? site.logo, context, {
-    eager: true, sizes: '(max-width: 1279px) 40px, 72px',
+    eager: true, sizes: '(width < 72em) 40px, 58px',
   });
   const eventLinks = navigation(site.eventNav, path, 'Event pages');
   const eventMenu = `<details class="event-menu"><summary aria-label="More event pages"><span class="chevron" aria-hidden="true"></span></summary>

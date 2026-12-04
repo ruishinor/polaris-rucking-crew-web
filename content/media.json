@@ -762,5 +762,61 @@
         "height": 144
       }
     ]
+  },
+  "asset:about-founder-sandbag": {
+    "variants": [
+      {
+        "file": "about-founder-sandbag-320.webp",
+        "width": 320,
+        "height": 368
+      },
+      {
+        "file": "about-founder-sandbag-640.webp",
+        "width": 640,
+        "height": 736
+      }
+    ]
+  },
+  "asset:about-founder-portrait": {
+    "variants": [
+      {
+        "file": "about-founder-portrait-320.webp",
+        "width": 320,
+        "height": 500
+      },
+      {
+        "file": "about-founder-portrait-442.webp",
+        "width": 442,
+        "height": 691
+      }
+    ]
+  },
+  "asset:about-weight-city-carry": {
+    "variants": [
+      {
+        "file": "about-weight-city-carry-320.webp",
+        "width": 320,
+        "height": 241
+      },
+      {
+        "file": "about-weight-city-carry-640.webp",
+        "width": 640,
+        "height": 482
+      }
+    ]
+  },
+  "asset:about-weight-trail-carry": {
+    "variants": [
+      {
+        "file": "about-weight-trail-carry-320.webp",
+        "width": 320,
+        "height": 569
+      },
+      {
+        "file": "about-weight-trail-carry-640.webp",
+        "width": 640,
+        "height": 1138
+      }
+    ]
   }
 }

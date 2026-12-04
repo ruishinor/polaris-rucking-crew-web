@@ -8,7 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 def verify_header_without_web_fonts(browser, url):
-    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page = browser.new_page(viewport={"width": 1152, "height": 900})
     page.goto(url)
     page.evaluate("document.fonts.ready")
     header = page.locator(".site-header")
@@ -235,16 +235,22 @@ def verify(url, executable, axe, captures):
 
             page.goto(url.rstrip("/") + "/about/", wait_until="networkidle")
             expect(page.get_by_role("heading", level=1)).to_have_text("The Founder")
-            gallery = page.locator(".founder-photos img")
-            expect(gallery).to_have_count(4)
-            if width == 1440:
-                first = gallery.first.bounding_box()
-                second = gallery.nth(1).bounding_box()
-                nav = page.locator(".site-header").bounding_box()
-                assert first["y"] == second["y"] and first["y"] - nav["y"] - nav["height"] < 90
-                assert first["x"] < second["x"]
+            for section, heading_name in ((".founder-copy", "The Founder"),
+                                          (".founder-media", "But how much weight, really?")):
+                gallery = page.locator(f"{section} .founder-photos img")
+                expect(gallery).to_have_count(2)
+                first, second = [photo.bounding_box() for photo in gallery.all()]
+                heading = page.get_by_role("heading", name=heading_name).bounding_box()
+                assert first["y"] == second["y"] and first["x"] < second["x"]
+                assert first["y"] + first["height"] <= heading["y"]
+                if section == ".founder-copy":
+                    nav = page.locator(".site-header").bounding_box()
+                    assert first["y"] - nav["y"] - nav["height"] < 90
+                    assert first["y"] + first["height"] < height
                 for photo in gallery.all():
+                    photo.scroll_into_view_if_needed()
                     assert photo.evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
+            if width == 1440:
                 page.goto(url, wait_until="networkidle")
                 concept = page.get_by_role("heading", name="The Concept").bounding_box()
                 mission = page.get_by_role("heading", name="The Polaris Mission").bounding_box()

@@ -102,8 +102,8 @@ test('home restores attributed testimonials, joining steps and paired sections',
     assert.ok(collection.includes(`id="${id}"`));
   }
   const about = render(context.routes.get('/about/'), context);
-  assert.match(about, /class="founder-copy"><h1>The Founder<\/h1>/);
-  assert.match(about, /class="founder-photos"/);
+  assert.match(about, /class="founder-copy"><ul class="founder-photos"[^>]*>[\s\S]*?<\/ul><h1>The Founder<\/h1>/);
+  assert.match(about, /class="founder-media"><ul class="founder-photos"[^>]*>[\s\S]*?<\/ul><h2>But how much weight, really\?<\/h2>/);
 });
 
 test('event dates use Oslo days and include a multi-day event through its last day', () => {
