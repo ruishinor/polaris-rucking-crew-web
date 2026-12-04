@@ -682,5 +682,38 @@
         "height": 601
       }
     ]
+  },
+  "asset:saturday-ruck-pixel-forest": {
+    "variants": [
+      {
+        "file": "saturday-ruck-pixel-forest-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "file": "saturday-ruck-pixel-forest-900.webp",
+        "width": 900,
+        "height": 675
+      },
+      {
+        "file": "saturday-ruck-pixel-forest-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  "asset:volunteering-crew-group": {
+    "variants": [
+      {
+        "file": "volunteering-crew-group-480.webp",
+        "width": 480,
+        "height": 394
+      },
+      {
+        "file": "volunteering-crew-group-916.webp",
+        "width": 916,
+        "height": 751
+      }
+    ]
   }
 }

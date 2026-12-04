@@ -3,8 +3,8 @@
   "kind": "page",
   "title": "The Saturday Ruck",
   "description": "A free weekly walk with a backpack in Oslo. All levels and ages are welcome, and we have gear to lend.",
-  "image": "/wp-content/uploads/2026/01/Team-Dice-Move-6-kavesk-JPG.jpg",
-  "imageAlt": "Polaris crew members working together outdoors",
+  "image": "asset:saturday-ruck-pixel-forest",
+  "imageAlt": "Ruckers carrying loaded packs along a path through the Pixel Forest installation",
   "blocks": [
     ["h2", "What is rucking?"],
     ["p", "Rucking is walking with a loaded backpack. If you’re new, start with a light pack or just water. The group moves together and adapts the effort to the people who turn up."],

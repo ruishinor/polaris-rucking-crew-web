@@ -14,9 +14,9 @@ const layouts = {
   'testimonial-intro': 'div', 'testimonial-invitation': 'div', 'testimonial-collection': 'ul',
   'club-photos': 'div', 'support-photos': 'figure', 'support-checklist': 'ul', 'programme-photos': 'ul',
   'programme-title': 'p',
-  'about-story': 'div', 'about-gear': 'div', 'about-purpose': 'div',
+  'about-story': 'div', 'about-gear': 'div', 'about-purpose': 'div', 'about-year-one': 'figure',
   'club-directory': 'div', 'club-map-preview': 'figure',
-  'provider-logo': 'figure', 'privacy-current': 'div',
+  'provider-logo': 'figure',
 };
 const headingLayouts = {
   'centered-heading': new Set(['h2', 'h3']),

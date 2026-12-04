@@ -111,6 +111,12 @@ def verify(url, executable, axe, captures):
                 expect(email).to_be_visible()
                 assert title in unquote(email.get_attribute("href"))
                 assert ("future edition" in unquote(email.get_attribute("href"))) == (href != "/saturday-ruck/")
+            saturday = overview.locator(".card").filter(has=page.locator('h3 a[href="/saturday-ruck/"]'))
+            cover = saturday.locator("img").get_attribute("src")
+            assert "/media/saturday-ruck-pixel-forest-" in cover
+            saturday.get_by_role("link", name="The Saturday Ruck", exact=True).click()
+            expect(page.locator(".page-photo-hero img")).to_have_attribute("src", cover)
+            page.go_back()
             expect(page.locator("#past h3 a")).to_have_count(2)
             expect(page.locator("#past h3 a").last).to_contain_text("2025")
             page.locator('#past h3 a[href="/event/the-polaris-way-earn-your-patch/"]').click()
@@ -129,11 +135,13 @@ def verify(url, executable, axe, captures):
 
             more = page.get_by_role("navigation", name="More from Polaris")
             more.get_by_role("link", name="Ruck Clubs").click()
-            expect(page.get_by_role("link", name="Open the community ruck club map")).to_have_attribute(
+            expect(page.get_by_role("link", name="O Load the interactive map from My Ruck Club")).to_have_attribute(
                 "href", "https://www.myruck.club/#/")
             expect(page.get_by_role("img", name="Map of Europe with markers showing the locations of ruck clubs")).to_be_visible()
             more.get_by_role("link", name="Volunteering").click()
             expect(page.get_by_role("heading", level=1)).to_have_text("Volunteering")
+            expect(page.locator(".page-photo-hero img")).to_have_attribute(
+                "src", re.compile(r"^/media/volunteering-crew-group-"))
 
             page.goto(url, wait_until="networkidle")
             carousel = page.locator("[data-carousel]")
@@ -211,23 +219,23 @@ def verify(url, executable, axe, captures):
         expect(fallback.get_by_role("button", name="Next testimonial")).to_be_hidden()
         fallback.goto(url.rstrip("/") + "/testimonials/#testimonial-dag")
         expect(fallback.locator("#testimonial-dag")).to_be_visible()
-        for path in ("/polaris-way/", "/cact/"):
+        for path in ("/polaris-way/", "/cact/", "/privacy-policy/"):
             fallback.goto(url.rstrip("/") + path)
-            questions = fallback.locator(".programme-faq")
-            expect(fallback.locator(".programme-faq[open]")).to_have_count(0)
+            questions = fallback.locator(".section-disclosure")
+            expect(fallback.locator(".section-disclosure[open]")).to_have_count(0)
             for index in (0, 1):
                 question = questions.nth(index)
-                expect(question.locator(".programme-answer")).to_be_hidden()
+                expect(question.locator(".disclosure-body")).to_be_hidden()
                 question.locator("summary").press("Enter")
-                expect(question.locator(".programme-answer")).to_be_visible()
-            expect(fallback.locator(".programme-faq[open]")).to_have_count(2)
+                expect(question.locator(".disclosure-body")).to_be_visible()
+            expect(fallback.locator(".section-disclosure[open]")).to_have_count(2)
             questions.first.locator("summary").press("Space")
-            expect(questions.first.locator(".programme-answer")).to_be_hidden()
-            expect(questions.nth(1).locator(".programme-answer")).to_be_visible()
+            expect(questions.first.locator(".disclosure-body")).to_be_hidden()
+            expect(questions.nth(1).locator(".disclosure-body")).to_be_visible()
         fallback.goto(url.rstrip("/") + "/ruck-clubs/")
         expect(fallback.get_by_role("heading", name="Ruck Clubs", exact=True)).to_be_visible()
         expect(fallback.get_by_text("Preview only", exact=True)).to_be_visible()
-        expect(fallback.get_by_role("link", name="Open the community ruck club map")).to_be_visible()
+        expect(fallback.get_by_role("link", name="O Load the interactive map from My Ruck Club")).to_be_visible()
         expect(fallback.get_by_role("button", name="Load the map")).to_be_hidden()
 
         directory = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True)
@@ -241,7 +249,9 @@ def verify(url, executable, axe, captures):
         directory.goto(url.rstrip("/") + "/ruck-clubs/", wait_until="networkidle")
         expect(directory.locator("iframe")).to_have_count(0)
         assert map_requests == []
-        directory.get_by_role("button", name="Load the map").click()
+        map_button = directory.get_by_role("button", name="Load the map")
+        expect(directory.locator(".club-map-preview + button")).to_be_visible()
+        map_button.click()
         frame = directory.get_by_title("My Ruck Club interactive map")
         expect(frame).to_have_attribute("sandbox", "allow-scripts allow-same-origin")
         expect(frame.content_frame.get_by_text("Map test response")).to_be_visible()

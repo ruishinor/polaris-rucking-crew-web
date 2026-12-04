@@ -62,7 +62,18 @@ function rich(node, context, founderTitle) {
   const markup = `<${tag}${attributes}${listRole}>${title}${contents}</${tag}>`;
   // Tables may scroll inside the reading column at large text sizes.
   if (tag === 'table') return `<div class="table-scroll" role="region" aria-label="Table" tabindex="0">${markup}</div>`;
+  if (attrs.layout === 'club-map-preview') return `<div class="club-map-control">${markup}
+    <button type="button" class="button" data-club-map="${clubMapOrigin}/#/" aria-expanded="false" aria-controls="club-map-panel" hidden>Load the map</button>
+  </div>`;
   return markup;
+}
+
+function pageHero(page, context, deck = '') {
+  const photo = page.image ? image(page.image, context, {
+    alt: page.imageAlt, eager: true, sizes: '(max-width: 1280px) 94vw, 1180px',
+  }) : '';
+  return `<header class="page-hero${photo ? ' page-photo-hero' : ''}">${photo}<div>
+    <h1>${esc(page.title)}</h1>${deck ? `<p>${esc(deck)}</p>` : ''}</div></header>`;
 }
 
 const prettyDate = date => new Intl.DateTimeFormat('en-GB', {
@@ -235,13 +246,14 @@ function testimonialPage(page, context) {
   const inviteHeading = splitNode(invitationTitle).children.filter(part => part[0] !== 'br')
     .map(part => rich(part, context)).join('');
   return `<article class="wrap boxed prose testimonial-page">
-    <header class="testimonial-intro">
-      <h1>${subtitle}<span class="sr-only"> – ${esc(page.title)}</span></h1>
+    ${pageHero(page, context, page.description)}
+    <section class="testimonial-intro">
+      <h2>${subtitle}</h2>
       ${rich(tagline, context)}${rich(purpose, context)}
       <details class="testimonial-context"><summary>Why we ruck together</summary>
         ${background.map(block => rich(block, context)).join('')}
       </details>
-    </header>
+    </section>
     ${transition ? `<div class="testimonial-transition">${rich(transition, context)}</div>` : ''}
     ${rich(quotes, context)}
     <section class="testimonial-invitation"><h2>${inviteHeading}</h2>
@@ -346,7 +358,8 @@ function archive(page, context) {
 function archiveListing(page, articles, context) {
   const isBlog = page.path === '/blog/';
   const directoryLink = isBlog ? link('Article RSS feed', '/feed.xml', 'archive-action') : link('All articles', '/blog/', 'archive-action');
-  return `<div class="wrap listing archive-listing"><h1 class="sr-only">${esc(page.title)}</h1>
+  return `<div class="wrap listing archive-listing${isBlog ? ' blog-listing' : ''}">
+    ${isBlog ? pageHero(page, context, page.description) : `<h1 class="sr-only">${esc(page.title)}</h1>`}
     ${isBlog ? '<aside class="guest-author"><p><strong>Want to write for the Polaris Rucking Crew as a guest author?</strong> Get in touch at <a href="mailto:info@polarisruckingcrew.com">info@polarisruckingcrew.com</a>.</p></aside>' : ''}
     ${articles.length ? cards(articles, context, 'h2') : '<p>There are no published articles here.</p>'}
     <nav class="archive-tools" aria-label="Blog resources">${link('Browse topics', '/topics/', 'button')} ${directoryLink}</nav>
@@ -409,33 +422,24 @@ const boxedPages = {
   '/polaris-way/': 'programme polaris-way-page',
 };
 
-function clubMap() {
-  return `<section class="club-map" aria-labelledby="club-map-title">
-    <h2 id="club-map-title">Interactive ruck club map</h2>
-    <p>Load the interactive map from My Ruck Club here, or open it directly using the link above.</p>
-    <button type="button" class="button" data-club-map="${clubMapOrigin}/#/" aria-expanded="false" aria-controls="club-map-panel" hidden>Load the map</button>
-    <div id="club-map-panel"></div>
-  </section>`;
-}
-
-function programmeBlocks(blocks, context) {
+function disclosureBlocks(blocks, context, useSectionHeadings) {
   const markup = [];
-  let answering = false;
+  let insideDisclosure = false;
   for (const block of blocks) {
     const { tag, attrs, children } = splitNode(block);
-    if (answering && (tag === 'h2' || tag === 'h3')) {
+    if (insideDisclosure && (tag === 'h2' || (!useSectionHeadings && tag === 'h3'))) {
       markup.push('</div></details>');
-      answering = false;
+      insideDisclosure = false;
     }
-    if (attrs.layout === 'programme-question') {
+    if (useSectionHeadings ? tag === 'h2' : attrs.layout === 'programme-question') {
       const summary = rich(['summary', attrs, ...children], context);
-      markup.push(`<details class="programme-faq">${summary}<div class="programme-answer">`);
-      answering = true;
+      markup.push(`<details class="section-disclosure">${summary}<div class="disclosure-body">`);
+      insideDisclosure = true;
     } else {
       markup.push(rich(block, context));
     }
   }
-  if (answering) markup.push('</div></details>');
+  if (insideDisclosure) markup.push('</div></details>');
   return markup;
 }
 
@@ -443,8 +447,9 @@ function prose(page, context) {
   const isCact = page.path === '/cact/';
   const isPolarisWay = page.path === '/polaris-way/';
   const isHistoricProgramme = isPolarisWay || isCact;
-  const blocks = isHistoricProgramme
-    ? programmeBlocks(page.blocks, context)
+  const isPrivacy = page.path === '/privacy-policy/';
+  const blocks = isHistoricProgramme || isPrivacy
+    ? disclosureBlocks(page.blocks, context, isPrivacy)
     : page.blocks.map(block => rich(block, context));
   const { site, today } = context;
   const isPast = page.kind === 'event' && isPastEvent(page, today);
@@ -467,16 +472,19 @@ function prose(page, context) {
   }
   if (boxedPages[page.path]) {
     const isClubPage = page.path === '/ruck-clubs/';
-    const hasPhotoHero = page.path === '/volunteering/' || isClubPage;
-    const title = isPolarisWay ? `<h1 class="programme-title">${esc(page.title)}</h1>`
-      : isCact ? '' : `<h1${hasPhotoHero || page.path === '/privacy-policy/' ? '' : ' class="sr-only"'}>${esc(page.title)}</h1>`;
+    const isFunding = page.path === '/funding-and-support/';
+    const hasHero = isClubPage || isFunding || isPrivacy || page.path === '/volunteering/';
+    const deck = isClubPage ? 'Find a local group to ruck with in Norway and beyond.'
+      : isFunding || isPrivacy ? page.description : '';
+    const heading = hasHero ? pageHero(page, context, deck)
+      : isCact ? '' : `<h1 class="${isPolarisWay ? 'programme-title' : 'sr-only'}">${esc(page.title)}</h1>`;
     const content = page.path === '/video-gallery/' ? `<div class="video-gallery">${body}</div>` : body;
-    const deck = isClubPage ? '<p>Find a local group to ruck with in Norway and beyond.</p>' : '';
-    const heading = hasPhotoHero ? `<header class="page-photo-hero">
-      ${page.image ? image(page.image, context, { alt: page.imageAlt, eager: true }) : ''}<div>${title}${deck}</div></header>` : title;
-    return `<article class="wrap boxed prose ${boxedPages[page.path]}">${heading}${content}${isClubPage ? clubMap() : ''}</article>`;
+    return `<article class="wrap boxed prose ${boxedPages[page.path]}">${heading}${content}${isClubPage ? '<div id="club-map-panel"></div>' : ''}</article>`;
   }
-  return intro(page) + `<div class="wrap"><div class="prose">${contact}${weekInfo}${body}</div></div>`;
+  const heading = page.path === '/saturday-ruck/'
+    ? `<div class="wrap saturday-hero">${pageHero(page, context, page.description)}</div>`
+    : intro(page);
+  return heading + `<div class="wrap"><div class="prose">${contact}${weekInfo}${body}</div></div>`;
 }
 
 export function render(page, context) {

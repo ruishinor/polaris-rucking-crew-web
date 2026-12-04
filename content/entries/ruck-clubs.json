@@ -20,6 +20,6 @@
     ["h2", "Finding Ruck Clubs Near You"],
     ["p", "There is an open, community-maintained map of ruck clubs across Europe and beyond. It shows active groups, locations, basic contact information, activities and events. As of January 2026, the distribution of clubs registered on ", ["em", "My Ruck Club"], " is as follows:"],
     ["div", {"layout": "club-directory"}, ["div", ["p", ["strong", "Europe: 61 across 15 countries"]], ["ul", " ", ["li", "Germany: 26"], " ", ["li", "Sweden: 10"], " ", ["li", "England: 6"], " ", ["li", "Scotland: 5"], " ", ["li", "France: 3"], " ", ["li", "Belgium: 2"], " ", ["li", "Countries with 1 club each: Austria, Brunei, China, Costa Rica, Cyprus, Czechia, Finland, Italy, Japan, Luxembourg, Netherlands, Norway, Switzerland, United Arab Emirates, Vietnam."], " ", ["li", ["strong", "USA: 135"], " (largest concentration)"], " ", ["li", ["strong", "Rest of world: 13"], " spread across Asia, Middle East, and Central America."], " "]], ["figure", {"layout": "club-map-preview"}, ["img", {"src": "asset:ruck-club-map-preview", "alt": "Map of Europe with markers showing the locations of ruck clubs"}], ["figcaption", ["strong", "Preview only"], " · My Ruck Club · Map data © ", ["a", {"href": "https://www.openstreetmap.org/copyright"}, "OpenStreetMap contributors"]]]],
-    ["p", ["a", {"href": "https://www.myruck.club/#/"}, "Open the community ruck club map"]]
+    ["p", ["strong", ["a", {"href": "https://www.myruck.club/#/"}, "O Load the interactive map from My Ruck Club"]]]
   ]
 }
