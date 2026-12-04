@@ -791,29 +791,29 @@
       }
     ]
   },
-  "asset:about-weight-city-carry": {
+  "asset:about-tribe-city-carry": {
     "variants": [
       {
-        "file": "about-weight-city-carry-320.webp",
+        "file": "about-tribe-city-carry-320.webp",
         "width": 320,
-        "height": 241
+        "height": 247
       },
       {
-        "file": "about-weight-city-carry-640.webp",
+        "file": "about-tribe-city-carry-640.webp",
         "width": 640,
-        "height": 482
+        "height": 494
       }
     ]
   },
-  "asset:about-weight-trail-carry": {
+  "asset:about-tribe-trail-carry": {
     "variants": [
       {
-        "file": "about-weight-trail-carry-320.webp",
+        "file": "about-tribe-trail-carry-320.webp",
         "width": 320,
         "height": 569
       },
       {
-        "file": "about-weight-trail-carry-640.webp",
+        "file": "about-tribe-trail-carry-640.webp",
         "width": 640,
         "height": 1138
       }

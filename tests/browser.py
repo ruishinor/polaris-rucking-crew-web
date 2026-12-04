@@ -235,15 +235,16 @@ def verify(url, executable, axe, captures):
 
             page.goto(url.rstrip("/") + "/about/", wait_until="networkidle")
             expect(page.get_by_role("heading", level=1)).to_have_text("The Founder")
-            for section, heading_name in ((".founder-copy", "The Founder"),
-                                          (".founder-media", "But how much weight, really?")):
-                gallery = page.locator(f"{section} .founder-photos img")
+            expect(page.locator(".founder-media .founder-photos")).to_have_count(0)
+            for selector, heading_name in ((".founder-copy > .founder-photos", "The Founder"),
+                                           (".about-story > .founder-photos", "Building The Tribe")):
+                gallery = page.locator(f"{selector} img")
                 expect(gallery).to_have_count(2)
                 first, second = [photo.bounding_box() for photo in gallery.all()]
                 heading = page.get_by_role("heading", name=heading_name).bounding_box()
                 assert first["y"] == second["y"] and first["x"] < second["x"]
                 assert first["y"] + first["height"] <= heading["y"]
-                if section == ".founder-copy":
+                if heading_name == "The Founder":
                     nav = page.locator(".site-header").bounding_box()
                     assert first["y"] - nav["y"] - nav["height"] < 90
                     assert first["y"] + first["height"] < height
