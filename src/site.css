@@ -471,31 +471,29 @@ th { background: var(--surface); }
 .back-to-top .chevron { transform: rotate(225deg); border-color: var(--accent-light); }
 .about-page { background: var(--charcoal); color: #fff; }
 .about-body { --about-inset: clamp(1.65rem, 3.5vw, 3.125rem); padding-block: 2.5rem 3.25rem; }
-.founder-columns, .about-purpose {
+.founder-columns {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2rem);
 }
-.founder-copy > :not(.founder-photos, hr), .about-purpose .column { padding-inline: var(--about-inset); }
+.founder-copy > :not(.founder-photos, hr), .founder-media > .about-gear { padding-inline: var(--about-inset); }
 .founder-copy h1 { font-size: clamp(3.35rem, 4.6vw, 4rem); font-weight: 400; margin-bottom: .8em; }
 .founder-columns p { margin-bottom: 1.65em; }
 .founder-columns :is(.about-story, .about-gear) p { margin-bottom: 1em; }
 .founder-columns :is(.about-story, .about-gear) p:last-child { margin-bottom: 0; }
 .about-body hr { width: min(40%, 10rem); border: 0; border-top: 1px solid #ffffff60; margin: 1.75rem auto; }
 .founder-columns h2 { font-size: clamp(2.2rem, 3.2vw, 3.5rem); margin-top: 1.2em; }
-.founder-columns :is(.about-story, .about-gear) h2 { margin-top: 0; }
 .founder-media h2 { font-size: clamp(1.8rem, 2.35vw, 2.5rem); font-weight: 400; }
+.founder-columns :is(.about-story, .about-gear, .about-purpose) h2, .founder-media > h2:first-child { margin-top: 0; }
+.founder-columns .about-gear h2 { font-size: clamp(2.2rem, 3.2vw, 3.5rem); font-weight: 600; }
+.founder-columns .about-purpose h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); }
 .founder-photos { list-style: none; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 .founder-photos :is(li, figure), .founder-media figure { margin: 0; }
 .founder-photos img { width: 100%; height: auto; border-radius: .14rem; }
 .founder-copy > .founder-photos { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); }
 .about-story .founder-photos { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
 .about-story .founder-photos li + li img { aspect-ratio: 7 / 10; object-fit: cover; }
-.founder-media > h2:first-child { margin-top: 0; }
 .founder-media blockquote { margin-inline: 0; border-left: 3px solid #ffffff40; padding-inline-start: 1rem; }
-.about-purpose { align-items: start; margin-top: clamp(1.6rem, 3vw, 2.5rem); }
-.about-purpose .column { padding-top: clamp(.75rem, 2.5vw, 2rem); }
-.about-purpose h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); }
-.about-purpose figure { margin: 0; opacity: .3; }
-:is(.about-year-one, .about-purpose figure) img { width: 100%; border-radius: clamp(1rem, 2vw, 1.75rem); }
+.founder-media .about-community-collage { margin-block-start: clamp(2rem, 4vw, 4rem); opacity: .3; }
+:is(.about-year-one, .about-community-collage) img { width: 100%; border-radius: clamp(1rem, 2vw, 1.75rem); }
 .about-page .about-body a { color: var(--accent-light); }
 .event-listing h2 { font-size: clamp(1.55rem, 2.5vw, 2rem); font-weight: 500; }
 .event-listing h3 { font-size: clamp(1.5rem, 2.35vw, 1.9rem); line-height: 1.2; text-wrap: balance; }
@@ -579,11 +577,11 @@ th { background: var(--surface); }
 @media (max-width: 767px) {
   .quote-card-dag h2 { font-size: 1.25rem; }
   .about-body { --about-inset: clamp(.65rem, 4vw, 2rem); }
-  .founder-columns, .about-purpose { grid-template-columns: 1fr; }
+  .founder-columns { grid-template-columns: 1fr; }
   .founder-copy > .founder-photos { margin-inline: var(--about-inset); }
-  .about-purpose .column { padding-top: 0; }
   .founder-media { padding-inline: var(--about-inset); }
-  .founder-media .about-year-one, .about-purpose figure { width: min(100%, 24rem); margin-inline: auto; }
+  .founder-media > .about-gear { padding-inline: 0; }
+  .founder-media :is(.about-year-one, .about-community-collage) { width: min(100%, 24rem); margin-inline: auto; }
   .wrap { width: min(calc(100% - 2.5rem), 77.625rem); }
   .homepage .site-header { position: relative; inset: auto; }
   .home-hero { min-height: 0; }

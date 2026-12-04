@@ -251,6 +251,18 @@ def verify(url, executable, axe, captures):
                 for photo in gallery.all():
                     photo.scroll_into_view_if_needed()
                     assert photo.evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
+
+            story = page.locator(".founder-copy > .about-story").bounding_box()
+            purpose = page.locator(".founder-copy > .about-purpose").bounding_box()
+            assert story["x"] == purpose["x"] and purpose["y"] >= story["y"] + story["height"]
+            year_one = page.locator(".founder-media > .about-year-one").bounding_box()
+            collage = page.locator(".founder-media > .about-community-collage")
+            gear = page.locator(".founder-media > .about-gear").bounding_box()
+            collage_box = collage.bounding_box()
+            assert collage_box["y"] >= year_one["y"] + year_one["height"]
+            assert gear["y"] >= collage_box["y"] + collage_box["height"]
+            collage.scroll_into_view_if_needed()
+            assert collage.locator("img").evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
             if width == 1440:
                 page.goto(url, wait_until="networkidle")
                 concept = page.get_by_role("heading", name="The Concept").bounding_box()

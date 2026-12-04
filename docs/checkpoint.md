@@ -28,6 +28,8 @@ The desktop navbar and homepage hero follow the owner's 80% zoom reference at no
 
 The navbar spans the viewport so the crew logo and title start at the page gutter. The tagline stays centered under the title. About now shows the two photos from `building-the-tribe.zip` directly above Building The Tribe and opens the weight section with its heading. Both founder photos and the left tribe photo retain their full frames. The right tribe photo crops vertically to align the pair. Chromium verified the gutter, tagline alignment and photo framing at seven viewport widths from 320 to 1920 CSS pixels. The local build renders 55 pages and all 11 Node tests passed.
 
+About places What This Is Really For below Building The Tribe on the left. On the right, the Year One poster is followed by the community collage and Gear and Access. These columns stack on phones. Chromium verified the section positions and checked for horizontal overflow from 320 to 2806 CSS pixels, including the effective desktop viewport width represented by the owner's 67% screenshot. Desktop browser zoom remains under browser control.
+
 The two smaller source artifacts and live public reads establish the available migration coverage. The two larger archives exceed the transfer limit. Full source reconciliation and isolated backup restoration remain open. The owner still needs to confirm the meeting details, photo and testimonial permissions, donation and subscription continuity, old custom-domain email, and provider-specific release requirements. See the [inventory](migration-inventory.md), [roadmap](10-roadmap/checkpoint.md) and [cutover runbook](cutover.md).
 
 This work produced a local, noindex build. No public hosting, domain, DNS, email, or production changes were made.
