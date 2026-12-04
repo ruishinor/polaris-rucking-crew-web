@@ -10,6 +10,10 @@
   "facebook": "https://www.facebook.com/profile.php?id=61572308444689",
   "instagram": "https://www.instagram.com/polarisruckingcrew/",
   "logo": "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-192x192.png",
+  "headerLogo": "asset:polaris-header-logo",
+  "authorPortraits": {
+    "Alexander": "asset:alexander-holf-byline"
+  },
   "nav": [
     [
       "Home",

@@ -30,6 +30,10 @@ def verify(url, executable, axe, captures):
             page.on("requestfailed", lambda request: failures.append(request.url))
             response = page.goto(url, wait_until="networkidle")
             assert response.status == 200
+            brand = page.get_by_role("link", name="Polaris Rucking Crew home")
+            expect(brand).to_have_attribute("href", "/")
+            expect(brand.locator(".brand-tagline")).to_have_text("ADVERSITY | TEAMWORK | BELONGING")
+            assert brand.locator("img").evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
             expect(page.get_by_role("heading", level=1)).to_have_text("Adversity Builds Capacity")
             if width in (1440, 820, 390):
                 assert page.locator(".home-hero h1").evaluate("""heading => {
@@ -152,7 +156,12 @@ def verify(url, executable, axe, captures):
             expect(page.get_by_role("heading", level=1)).to_have_text("Rucking")
             page.get_by_role("main").get_by_role("link", name=re.compile("How Much Weight")).click()
             expect(page.get_by_role("heading", level=1)).to_contain_text("How Much Weight")
-            expect(page.locator(".article-heading .byline span")).to_have_text("Alexander")
+            byline = page.locator(".article-heading .byline")
+            expect(byline.locator(".byline-name")).to_have_text("Alexander")
+            expect(byline.locator("img")).to_have_css("border-radius", "50%")
+            expect(byline.locator(".byline-details")).to_contain_text(re.compile(r"\b[1-9]\d* min read\b"))
+            expect(byline.locator("time")).to_have_attribute("datetime", "2026-03-19")
+            expect(byline.locator("time")).to_have_text("Mar 19, 2026")
             expect(page.locator("table").first).to_be_visible()
 
             more = page.get_by_role("navigation", name="More from Polaris")

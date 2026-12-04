@@ -94,8 +94,34 @@ function eventDate(page) {
   return dated(page.startDate);
 }
 
-function byline(page) {
-  return `<p class="byline"><time datetime="${page.published}">${page.published}</time> <span>${esc(page.displayAuthor ?? page.author)}</span></p>`;
+const articleDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+const wordsPerMinute = 225;
+const wordSegmenter = new Intl.Segmenter('en', { granularity: 'word' });
+
+function readingText(node) {
+  if (typeof node === 'string') return node;
+  return splitNode(node).children.map(readingText).join(' ');
+}
+
+function articleReadingMinutes(blocks) {
+  let count = 0;
+  for (const segment of wordSegmenter.segment(blocks.map(readingText).join(' '))) {
+    if (segment.isWordLike) count += 1;
+  }
+  return Math.max(1, Math.ceil(count / wordsPerMinute));
+}
+
+function byline(page, context) {
+  const author = page.displayAuthor ?? page.author;
+  const portraits = context.site.authorPortraits ?? {};
+  const portrait = Object.hasOwn(portraits, author) ? image(portraits[author], context, { sizes: '42px' }) : '';
+  return `<p class="byline">${portrait}<span class="byline-copy">
+    <span class="byline-name">${esc(author)}</span>
+    <span class="byline-details"><span>${articleReadingMinutes(page.blocks)} min read</span>
+      <span aria-hidden="true">·</span> <time datetime="${page.published}">${articleDate.format(new Date(page.published))}</time></span>
+  </span></p>`;
 }
 
 function displayTitle(page) {
@@ -104,11 +130,16 @@ function displayTitle(page) {
 
 function header(context, path) {
   const { site } = context;
+  const logo = image(site.headerLogo ?? site.logo, context, {
+    eager: true, sizes: '(max-width: 1279px) 40px, 72px',
+  });
   const eventLinks = navigation(site.eventNav, path, 'Event pages');
   const eventMenu = `<details class="event-menu"><summary aria-label="More event pages"><span class="chevron" aria-hidden="true"></span></summary>
       <div class="event-menu-links">${eventLinks}</div></details>`;
   return `<header class="site-header"><div class="header-layout">
-    <a class="brand" href="/">${esc(site.name)}</a>
+    <a class="brand" href="/" aria-label="${esc(site.name)} home">${logo}
+      <span class="brand-copy"><span class="brand-name">${esc(site.name)}</span>
+        <span class="brand-tagline">ADVERSITY | TEAMWORK | BELONGING</span></span></a>
     <div class="desktop-nav">${navigation(site.nav, path, 'Main navigation', eventMenu)}</div>
     <details class="mobile-nav">
       <summary aria-label="Main menu"><span class="menu-lines" aria-hidden="true"></span></summary>
@@ -206,7 +237,7 @@ function cards(pages, context, heading = 'h3', afterPreview = () => '') {
   <div class="card-copy">
   ${page.kind === 'event' ? `<p class="card-date">${eventDate(page)} · ${esc(page.venue)}</p>` : ''}
   <${heading}><a href="${esc(page.path)}">${displayTitle(page)}</a></${heading}>
-  ${page.kind === 'article' ? byline(page) : ''}
+  ${page.kind === 'article' ? byline(page, context) : ''}
   <p>${esc(page.summary ?? page.description)}</p>
   ${page.kind === 'article' ? categoryLinks(page, context) : ''}
   ${afterPreview(page)}
@@ -390,7 +421,7 @@ function article(page, context) {
   const related = context.articles.filter(other => other !== page
     && other.categories.some(term => page.categories.includes(term))).slice(0, 3);
   return `<div class="article-page">
-    <header class="article-heading"><div class="wrap">${categoryLinks(page, context)}<h1>${displayTitle(page)}</h1>${byline(page)}</div></header>
+    <header class="article-heading"><div class="wrap">${categoryLinks(page, context)}<h1>${displayTitle(page)}</h1>${byline(page, context)}</div></header>
     ${photo}
     <article class="wrap boxed prose article-body">${body}${articleLinks(page, context)}</article>
     <div class="wrap article-nav"><nav aria-label="Adjacent articles">

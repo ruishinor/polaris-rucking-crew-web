@@ -171,6 +171,17 @@ export function validate({ entries, site, legacy, media, files }) {
     || !safeExternal('mailto:' + site.email) || !nonempty(site.logo)) throw Error('Invalid site identity');
   validateMedia(media, files, site.canonical);
   if (!Object.hasOwn(media, site.logo)) throw Error('Missing site logo');
+  if (site.headerLogo !== undefined && (!nonempty(site.headerLogo) || !Object.hasOwn(media, site.headerLogo))) {
+    throw Error('Missing header logo');
+  }
+  if (site.authorPortraits !== undefined) {
+    const portraits = site.authorPortraits;
+    if (!portraits || typeof portraits !== 'object' || Array.isArray(portraits)
+      || !Object.entries(portraits).every(([name, asset]) => nonempty(name)
+        && nonempty(asset) && Object.hasOwn(media, asset))) {
+      throw Error('Invalid author portraits');
+    }
+  }
   for (const [alias, target] of Object.entries(legacy.mediaAliases ?? {})) {
     if (!mediaPattern.test(alias) || Object.hasOwn(media, alias) || !Object.hasOwn(media, target)) {
       throw Error(`Invalid legacy image alias: ${alias}`);

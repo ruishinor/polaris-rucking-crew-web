@@ -20,6 +20,8 @@ Home uses the 798 × 546 photo from the owner's `home-header.zip`, served in two
 
 The final review built all 55 pages and passed all 11 Node tests. The Chromium sweep checked every page at 320, 390, 820 and 1440 CSS pixels for horizontal overflow and image loading. It found no issues. Automated axe checks on all pages at 390 and 1440 reported no violations in the selected WCAG A and AA rules.
 
+The navbar uses the supplied crew logo beside the crew name and tagline. The entire lockup links to Home. Article headings and cards use the supplied circular Alexander Holf portrait, the display author, an estimated reading time based on 225 words per minute, and the publication date. The build and all 11 Node tests passed. Chromium confirmed the previous nav height at eight widths from 320 to 1920 CSS pixels and verified all eight article bylines at desktop and phone widths.
+
 The two smaller source artifacts and live public reads establish the available migration coverage. The two larger archives exceed the transfer limit. Full source reconciliation and isolated backup restoration remain open. The owner still needs to confirm the meeting details, photo and testimonial permissions, donation and subscription continuity, old custom-domain email, and provider-specific release requirements. See the [inventory](migration-inventory.md), [roadmap](10-roadmap/checkpoint.md) and [cutover runbook](cutover.md).
 
 This work produced a local, noindex build. No public hosting, domain, DNS, email, or production changes were made.

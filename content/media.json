@@ -729,5 +729,38 @@
         "height": 546
       }
     ]
+  },
+  "asset:polaris-header-logo": {
+    "variants": [
+      {
+        "file": "polaris-header-logo-72.webp",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "file": "polaris-header-logo-144.webp",
+        "width": 144,
+        "height": 144
+      }
+    ]
+  },
+  "asset:alexander-holf-byline": {
+    "variants": [
+      {
+        "file": "alexander-holf-byline-48.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "alexander-holf-byline-96.webp",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "alexander-holf-byline-144.webp",
+        "width": 144,
+        "height": 144
+      }
+    ]
   }
 }
