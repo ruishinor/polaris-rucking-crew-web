@@ -109,9 +109,12 @@ test('home restores attributed testimonials, joining steps and paired sections',
 test('event dates use Oslo days and include a multi-day event through its last day', () => {
   assert.equal(osloDay(new Date('2026-06-27T22:30:00Z')), '2026-06-28');
   const legacy = context.routes.get('/event/the-polaris-way-earn-your-patch/');
+  const earlier = context.routes.get('/event/the-polaris-way-earn-your-patch-2025/');
   const multi = { ...legacy, path: '/event/multi/', startDate: '2026-08-10', endDate: '2026-08-12' };
   assert.deepEqual(eventLists([legacy, multi], '2026-08-12'), { upcoming: [multi], past: [legacy] });
   assert.deepEqual(eventLists([legacy, multi], '2026-08-13'), { upcoming: [], past: [multi, legacy] });
+  assert.deepEqual(eventLists([earlier, legacy], '2026-12-04'), { upcoming: [], past: [legacy, earlier] });
+  assert.equal(earlier.startDate, undefined);
   assert.throws(() => eventLists([], '2026-02-31'), /Expected the current date/);
 });
 

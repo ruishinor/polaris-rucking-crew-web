@@ -4,6 +4,7 @@
   "title": "Urban Rucking: The City Already Is Your Trail",
   "published": "2026-04-05",
   "description": "How City Rucking Repairs Both Your Body and the Neighborhood",
+  "displayAuthor": "Alexander",
   "author": "RuckLeader",
   "summary": "Most of us move through our cities as passive passengers. Rucking changes the equation. It transforms the city from a place where you live into a space where you thrive, turning “dead time” on the sidewalk into a path toward discipline and connection.",
   "categories": [
@@ -30,6 +31,10 @@
   ],
   "image": "/wp-content/uploads/2026/04/image.png",
   "imageAlt": "A rear-view photograph of three people carrying backpacks while ascending a wide set of outdoor concrete stairs flanked by green trees. The scene conveys rucking in the city. The backpacks have a morale patch with the iconic design representing the Polaris Rucking Crew attached to the front.\"The image has a textbox within it: \"URBAN RUCKING - How City Rucking Repairs Both Your Body and the Neighborhood\".",
+  "titleLines": [
+    "Urban Rucking:",
+    "The City Already Is Your Trail"
+  ],
   "blocks": [
     ["p", ["strong", "How City Rucking Repairs Both Your Body and the Neighborhood"]],
     ["p", "If you live in a city, you might think rucking isn’t for you. No trails. No mountains. No open spaces. Just concrete, traffic, and crowds."],

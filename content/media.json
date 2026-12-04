@@ -73,6 +73,38 @@
       }
     ]
   },
+  "/wp-content/uploads/2026/01/GRASQR.jpg": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/GRASQR.jpg",
+    "sha256": "68f549c205cb9f2925144d8ffe479560fa75e1026954da3dc4d3b7da46219057",
+    "variants": [
+      {
+        "file": "grasqr-b1bbed16-480.webp",
+        "width": 480,
+        "height": 194
+      },
+      {
+        "file": "grasqr-b1bbed16-900.webp",
+        "width": 900,
+        "height": 364
+      },
+      {
+        "file": "grasqr-b1bbed16-1207.webp",
+        "width": 1207,
+        "height": 488
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/Liberapay.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Liberapay.png",
+    "sha256": "74392695b896712ac1b6d38075f58924ad38c5194554dfa4f1894488214015c9",
+    "variants": [
+      {
+        "file": "liberapay-f8c97d03-442.webp",
+        "width": 442,
+        "height": 84
+      }
+    ]
+  },
   "/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-891x1024.png": {
     "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Philosophy-of-Discomfort-3-891x1024.png",
     "sha256": "fa9ddf9170e478c89f558050ce724204cedc687e2f871faa8a562bb607391a7f",
@@ -218,6 +250,17 @@
       }
     ]
   },
+  "/wp-content/uploads/2026/01/Skjermbilde-2026-01-16-185106.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Skjermbilde-2026-01-16-185106.png",
+    "sha256": "2358d0fa51ab6b4933dcaaee680d80af18a0bc2a0db24e8b95353b04e9b0fce6",
+    "variants": [
+      {
+        "file": "skjermbilde-2026-01-16-185106-262e53c2-444.webp",
+        "width": 444,
+        "height": 121
+      }
+    ]
+  },
   "/wp-content/uploads/2026/01/Skjermbilde-2026-01-23-172119-e1769185456506.png": {
     "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/Skjermbilde-2026-01-23-172119-e1769185456506.png",
     "sha256": "8d35f4102f9251723eea9fd646712f5bdd8850ec5e19236a1e444582e1335d21",
@@ -280,6 +323,17 @@
         "file": "image-300x227-6d1b6361-300.webp",
         "width": 300,
         "height": 227
+      }
+    ]
+  },
+  "/wp-content/uploads/2026/01/paypal-logo-1.png": {
+    "source": "https://polarisruckingcrew.com/wp-content/uploads/2026/01/paypal-logo-1.png",
+    "sha256": "7810769bb9bf0a6385d5cb72fc165027ab611a945ee4b428108bc00d3308d3f2",
+    "variants": [
+      {
+        "file": "paypal-logo-1-caae965f-442.webp",
+        "width": 442,
+        "height": 84
       }
     ]
   },
@@ -617,6 +671,15 @@
         "file": "polaris-way-lineup-2-4d0ada65-1600.webp",
         "width": 1600,
         "height": 1600
+      }
+    ]
+  },
+  "asset:ruck-club-map-preview": {
+    "variants": [
+      {
+        "file": "ruck-club-map-preview.webp",
+        "width": 800,
+        "height": 601
       }
     ]
   }

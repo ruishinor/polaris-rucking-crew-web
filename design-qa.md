@@ -30,3 +30,11 @@ The menu regression reproduced with the CACT title spilling from the open panel.
 | Events | A WordPress calendar with keyword search and list, month and day views. No third-party frame appeared in the index. | The overview links to separate Saturday Ruck, CACT and Polaris Way pages. Each preview has a mail link with an event-specific subject. Past listings say that the email is about a future edition. Facebook notices and the archived Checkin listing are linked. WordPress keyword search and month and day views are absent. |
 
 Chromium confirmed that the map requests no external resources before activation and still offers a direct link without scripts. The live map rendered and its zoom control changed the displayed scale. Browser checks also verified the event detail links and decoded email subjects without sending messages.
+
+## Owner review revisions
+
+- The Home page places the rounded community collage beside Building The Tribe. The rounded Year One poster follows the mission. About pairs the collage with Building The Tribe and displays it at 30% opacity beside What This Is Really For.
+- Dag and Aina share the top testimonial row. Dag’s title wraps to two lines at 820, 1024 and 1440 CSS px. Small screens retain the heading and let it wrap naturally. The shorter bottom cards take their height from their content.
+- The Blog uses padded cards and the requested title breaks for four articles. The date and unlinked Alexander credit appear together, and the guest-author and resource links have their own sections.
+- All 46 Funding and 38 Privacy text blocks from the supplied HTML appear in the build. The Funding graphic links were restored with local images. Each served Grasrotandelen QR variant decodes to a Norsk Tipping URL for the Polaris organization number.
+- Ruck Clubs has a locally captured map preview with attribution. The Events overview uses thumbnails, and the past section uses smaller versions of the shared Polaris Way poster. The 2025 page records the year and reuses the event programme without assigning a specific day.

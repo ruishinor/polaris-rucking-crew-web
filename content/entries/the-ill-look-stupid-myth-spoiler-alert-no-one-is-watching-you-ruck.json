@@ -4,6 +4,7 @@
   "title": "The “I’ll Look Stupid” Myth: Spoiler Alert, No One Is Watching You Ruck",
   "published": "2026-02-27",
   "description": "The invisible advantage of the most judgment-free fitness practice you’ll ever find.",
+  "displayAuthor": "Alexander",
   "author": "RuckLeader",
   "summary": "The invisible advantage of the most judgment-free fitness practice you’ll ever find. You know what no one has ever said? “Look at that person walking with a backpack. How embarrassing.” It just doesn’t happen (unless you make a really big thing out of it). And yet this fear stops countless people from trying one of…",
   "categories": [
@@ -18,6 +19,11 @@
     "training"
   ],
   "image": "/wp-content/uploads/2026/02/image.png",
+  "titleLines": [
+    "The “I’ll Look Stupid” Myth:",
+    "Spoiler Alert, No One",
+    "Is Watching You Ruck"
+  ],
   "blocks": [
     ["hr"],
     ["p", ["strong", "The invisible advantage of the most judgment-free "], ["br"], ["strong", "fitness practice you’ll ever find."]],

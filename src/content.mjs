@@ -14,6 +14,8 @@ const layouts = {
   'testimonial-intro': 'div', 'testimonial-invitation': 'div', 'testimonial-collection': 'ul',
   'club-photos': 'div', 'support-photos': 'figure', 'support-checklist': 'ul', 'programme-photos': 'ul',
   'programme-title': 'p',
+  'home-tribe': 'div', 'about-story': 'div', 'about-gear': 'div', 'about-purpose': 'div',
+  'provider-logo': 'figure', 'privacy-current': 'div',
 };
 const headingLayouts = {
   'centered-heading': new Set(['h2', 'h3']),
@@ -37,11 +39,16 @@ export function osloDay(clock = new Date()) {
 export function eventLists(pages, today) {
   if (!date(today)) throw Error('Expected the current date in Oslo as YYYY-MM-DD');
   const events = pages.filter(page => page.kind === 'event');
-  const upcoming = events.filter(page => (page.endDate ?? page.startDate) >= today)
+  const upcoming = events.filter(page => !isPastEvent(page, today))
     .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.title.localeCompare(b.title));
-  const past = events.filter(page => (page.endDate ?? page.startDate) < today)
-    .sort((a, b) => b.startDate.localeCompare(a.startDate) || a.title.localeCompare(b.title));
+  const past = events.filter(page => isPastEvent(page, today))
+    .sort((a, b) => (b.startDate ?? b.archiveYear).localeCompare(a.startDate ?? a.archiveYear)
+      || a.title.localeCompare(b.title));
   return { upcoming, past };
+}
+
+export function isPastEvent(page, today) {
+  return page.archiveYear !== undefined || (page.endDate ?? page.startDate) < today;
 }
 
 export function splitNode(node) {
@@ -95,6 +102,9 @@ function validateBlocks(page, media, anchors, links) {
         continue;
       } else if (tag === 'a' && name === 'href' && nonempty(value)) {
         links.push([page.path, value]);
+      } else if (tag === 'a' && name === 'target' && value === '_blank'
+        && safeExternal(attrs.href) && attrs.href.startsWith('https://')) {
+        continue;
       } else if (tag === 'img' && name === 'src' && Object.hasOwn(media, value)) {
         continue;
       } else if (tag === 'img' && name === 'alt' && typeof value === 'string') {
@@ -176,14 +186,22 @@ export function validate({ entries, site, legacy, media, files }) {
     }
     if (page.kind === 'article' && (!date(page.published) || !nonempty(page.author)
       || (page.summary !== undefined && !nonempty(page.summary))
+      || (page.displayAuthor !== undefined && !nonempty(page.displayAuthor))
+      || (page.titleLines !== undefined && (!Array.isArray(page.titleLines)
+        || !page.titleLines.every(nonempty) || page.titleLines.join(' ') !== page.title))
       || !slugPattern.test(page.author.toLowerCase())
       || ![page.categories, page.tags].every(terms => Array.isArray(terms)
         && new Set(terms).size === terms.length && terms.every(term => typeof term === 'string' && slugPattern.test(term))))) {
       throw Error(`Invalid article metadata: ${page.path}`);
     }
-    if (page.kind === 'event' && (!date(page.startDate) || !nonempty(page.venue)
-      || (page.endDate !== undefined && (!date(page.endDate) || page.endDate < page.startDate)))) {
-      throw Error(`Invalid event dates or venue: ${page.path}`);
+    if (page.kind === 'event') {
+      const dated = date(page.startDate)
+        && (page.endDate === undefined || (date(page.endDate) && page.endDate >= page.startDate));
+      const yearOnly = typeof page.archiveYear === 'string' && /^20\d{2}$/.test(page.archiveYear)
+        && page.startDate === undefined && page.endDate === undefined;
+      if (!nonempty(page.venue) || !(page.archiveYear === undefined ? dated : yearOnly)) {
+        throw Error(`Invalid event dates or venue: ${page.path}`);
+      }
     }
   }
   const pages = [...entries, ...archivePages(entries, site, legacy)];

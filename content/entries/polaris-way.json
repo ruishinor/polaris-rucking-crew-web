@@ -4,6 +4,8 @@
   "title": "The Polaris Way",
   "published": "2026-06-01",
   "description": "The crew’s annual team ruck in Oslo. Explore the 2026 programme and how participants earned their patch.",
+  "image": "/wp-content/uploads/2026/06/20250712_122917-1152x1536.jpg",
+  "imageAlt": "Participants with their rucks by the stream",
   "blocks": [
     ["ul", {"layout": "programme-photos"}, ["li", ["figure", ["img", {"src": "/wp-content/uploads/2026/06/20250712_122917-1152x1536.jpg", "alt": "Crew members with their gear on the bank of a stream"}]]], ["li", ["figure", ["img", {"src": "/wp-content/uploads/2026/06/5.png", "alt": "The Polaris Rucking Crew patch over an out-of-focus crew photograph"}]]], ["li", ["figure", ["img", {"src": "/wp-content/uploads/2026/06/20250712_124505-1152x1536.jpg", "alt": "A participant with a backpack in a green wooded area"}]]]],
     ["p", ["em", "We use discomfort and adversity", ["br"], "as our main tools – not to break anyone down,", ["br"], "but to open people up and to spark conversations.", ["br"], "Grow as a person. Show up as part of a team.", ["br"], "Build your community.", ["br"], "This is the Polaris Way."]],

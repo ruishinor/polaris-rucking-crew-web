@@ -4,6 +4,8 @@
   "title": "The Community Asset Capability Test (CACT)",
   "published": "2026-06-04",
   "description": "The published May 2026 programme for the Community Asset Capability Test in Oslo.",
+  "image": "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1024x437.png",
+  "imageAlt": "Both sides of the Community Asset flight tag",
   "blocks": [
     ["ul", {"layout": "programme-photos"}, ["li", ["figure", ["img", {"src": "/wp-content/uploads/2026/04/poster-aid-1-1.png", "alt": ""}]]], ["li", ["figure", ["img", {"src": "/wp-content/uploads/2026/04/Skjermbilde-2026-04-29-160752-1.png", "alt": ""}]]], ["li", ["figure", ["img", {"src": "/wp-content/uploads/2026/04/poster-team-6-B-3-1-1.png", "alt": ""}]]], ["li", ["figure", ["img", {"src": "/wp-content/uploads/2026/04/Flight-Tag-Two-Sides-Clean-1024x437.png", "alt": "Both sides of the flight tag, reading Community Asset and Polaris Rucking Crew"}]]]],
     ["p", {"layout": "programme-title"}, "The Community Asset Capability Test (CACT)"],

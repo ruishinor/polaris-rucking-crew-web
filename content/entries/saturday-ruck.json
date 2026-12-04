@@ -3,6 +3,8 @@
   "kind": "page",
   "title": "The Saturday Ruck",
   "description": "A free weekly walk with a backpack in Oslo. All levels and ages are welcome, and we have gear to lend.",
+  "image": "/wp-content/uploads/2026/01/Team-Dice-Move-6-kavesk-JPG.jpg",
+  "imageAlt": "Polaris crew members working together outdoors",
   "blocks": [
     ["h2", "What is rucking?"],
     ["p", "Rucking is walking with a loaded backpack. If you’re new, start with a light pack or just water. The group moves together and adapts the effort to the people who turn up."],
@@ -10,6 +12,6 @@
     ["p", "A Saturday ruck typically covers 8–10 km and may include an outdoor workout or team activity. The distance and pace can change according to the group’s needs. We go out in rain, snow or shine. Wear clothes for the weather."],
     ["p", "All ages and levels of experience are welcome. Sign-up is optional. It’s a substance-free activity and we stay together. If you’d like to borrow gear or discuss how we can adapt the session for you, get in touch before Saturday."],
     ["h2", "Before your first ruck"],
-    ["ul", ["li", ["a", {"href": "/how-much-weight-should-you-actually-carry-when-rucking/"}, "How much weight should you actually carry?" ]], ["li", ["a", {"href": "/about/"}, "Read about the crew and our approach"]], ["li", ["a", {"href": "/events/"}, "See special events and past rucks"]]]
+    ["ul", ["li", ["a", {"href": "/how-much-weight-should-you-actually-carry-when-rucking/"}, "How much weight should you actually carry?"]], ["li", ["a", {"href": "/about/"}, "Read about the crew and our approach"]], ["li", ["a", {"href": "/events/"}, "See special events and past rucks"]]]
   ]
 }
