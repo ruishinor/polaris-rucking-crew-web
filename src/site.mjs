@@ -69,10 +69,10 @@ function rich(node, context, founderTitle) {
 
 function standardPage(page, context, body, { className = '', deck = page.description, cover = page.image } = {}) {
   const photo = cover ? image(cover, context, {
-    alt: page.imageAlt, eager: true, sizes: '(max-width: 1280px) 94vw, 1180px',
+    alt: page.imageAlt, eager: true, sizes: '(max-width: 640px) calc(100vw - 3.5rem), (max-width: 1290px) 90vw, 1180px',
   }) : '';
   return `<article class="wrap boxed prose standard-page${className ? ` ${className}` : ''}">
-    <header class="page-hero${photo ? ' page-photo-hero' : ''}">${photo}<div>
+    <header class="page-hero${photo ? ' page-photo-hero' : ''}">${photo}<div class="page-hero-copy">
       <h1>${esc(page.title)}</h1>${deck ? `<p>${esc(deck)}</p>` : ''}</div></header>
     <div class="page-body">${body}</div>
   </article>`;
@@ -107,7 +107,7 @@ function header(context, path) {
   const eventLinks = navigation(site.eventNav, path, 'Event pages');
   const eventMenu = `<details class="event-menu"><summary aria-label="More event pages"><span class="chevron" aria-hidden="true"></span></summary>
       <div class="event-menu-links">${eventLinks}</div></details>`;
-  return `<header class="site-header"><div class="wrap header-layout">
+  return `<header class="site-header"><div class="header-layout">
     <a class="brand" href="/">${esc(site.name)}</a>
     <div class="desktop-nav">${navigation(site.nav, path, 'Main navigation', eventMenu)}</div>
     <details class="mobile-nav">
@@ -309,7 +309,7 @@ function home(page, context) {
   const { site } = context;
   return `<section class="home-hero">
     <div class="hero-photo">${image(page.image, context, { alt: page.imageAlt, eager: true,
-      sizes: '(max-width: 767px) 820px, 1792px' })}</div>
+      sizes: '(max-width: 767px) max(100vw, 28rem), 1792px' })}</div>
     <div class="hero-copy">
       <h1>${esc(page.title)}</h1>
       <div class="hero-message"><p><strong>${esc(page.heroSubtitle)}</strong></p><p>${esc(page.description)}<br>${esc(page.heroClosing)}</p></div>

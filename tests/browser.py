@@ -55,12 +55,24 @@ def verify(url, executable, axe, captures):
             page.keyboard.press("Enter")
             expect(page.get_by_role("main")).to_be_focused()
 
+            uses_mobile_menu = page.locator(".mobile-nav > summary").is_visible()
+
             def main_menu():
-                if width <= 1050:
+                if uses_mobile_menu:
                     disclosure = page.locator(".mobile-nav > summary")
-                    disclosure.click()
+                    if page.locator(".mobile-nav").get_attribute("open") is None:
+                        disclosure.click()
                     expect(page.locator(".mobile-nav")).to_have_attribute("open", "")
                 return page.get_by_role("navigation", name="Main navigation")
+
+            home_link = main_menu().get_by_role("link", name="Home", exact=True)
+            expect(home_link).to_have_attribute("href", "/")
+            expect(home_link).to_have_attribute("aria-current", "page")
+            expect(home_link).to_have_css("color", "rgb(255, 255, 255)")
+            if uses_mobile_menu:
+                home_link.press("Escape")
+                expect(home_link).to_be_hidden()
+                expect(page.locator(".mobile-nav > summary")).to_be_focused()
 
             page.get_by_role("link", name="Join the Saturday Ruck").click()
             expect(page.get_by_role("heading", level=1)).to_have_text("The Saturday Ruck")
@@ -73,10 +85,10 @@ def verify(url, executable, axe, captures):
 
             main_menu().get_by_role("link", name="Events", exact=True).click()
             expect(main_menu().get_by_role("link", name="Events", exact=True)).to_have_attribute("aria-current", "page")
-            if width <= 1050:
+            if uses_mobile_menu:
                 page.locator(".mobile-nav > summary").click()
             expect(page.locator("#upcoming")).to_contain_text("There are no upcoming special events")
-            if width > 1050:
+            if not uses_mobile_menu:
                 event_link = page.get_by_role("navigation", name="Main navigation").get_by_role("link", name="Events", exact=True)
                 toggle = page.get_by_label("More event pages")
                 event_link.hover()
@@ -181,7 +193,8 @@ def verify(url, executable, axe, captures):
             if width == 1440:
                 first = gallery.first.bounding_box()
                 second = gallery.nth(1).bounding_box()
-                assert first["y"] == second["y"] and first["y"] < 150
+                nav = page.locator(".site-header").bounding_box()
+                assert first["y"] == second["y"] and first["y"] - nav["y"] - nav["height"] < 90
                 assert first["x"] < second["x"]
                 for photo in gallery.all():
                     assert photo.evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
@@ -208,7 +221,7 @@ def verify(url, executable, axe, captures):
                         const footer = document.querySelector('.site-footer').getBoundingClientRect();
                         const card = frame.getBoundingClientRect();
                         return [card.top - nav.bottom, hero.top - card.top,
-                            hero.left, hero.width, hero.height, title.left, title.top - hero.top,
+                            hero.left, hero.width, title.left,
                             body.left, body.width, body.top - hero.bottom, footer.top - card.bottom];
                     }""")
                     if shared_geometry is None:
@@ -216,6 +229,14 @@ def verify(url, executable, axe, captures):
                     assert all(abs(position - expected) < 1 for position, expected in zip(geometry, shared_geometry)), (
                         width, path, geometry, shared_geometry
                     )
+                    if width <= 900:
+                        photo = page.locator(".page-photo-hero > img")
+                        if photo.count():
+                            title = page.get_by_role("heading", level=1).bounding_box()
+                            crop = photo.bounding_box()
+                            assert crop["y"] + crop["height"] < title["y"], (width, path)
+                        if path == "/events/":
+                            assert page.locator(".page-hero").bounding_box()["height"] < 170, width
                 if axe and width in (1440, 390):
                     page.evaluate(axe)
                     results = page.evaluate("""() => axe.run({runOnly: {type: 'tag',

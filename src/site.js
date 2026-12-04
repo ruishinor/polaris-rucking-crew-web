@@ -20,6 +20,16 @@ if (eventItem) {
   });
 }
 
+const mobileMenu = document.querySelector('.mobile-nav');
+if (mobileMenu) {
+  mobileMenu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !mobileMenu.open) return;
+    mobileMenu.open = false;
+    mobileMenu.querySelector('summary').focus();
+    event.stopPropagation();
+  });
+}
+
 const mapToggle = document.querySelector('[data-club-map]');
 if (mapToggle) {
   const panel = document.getElementById(mapToggle.getAttribute('aria-controls'));

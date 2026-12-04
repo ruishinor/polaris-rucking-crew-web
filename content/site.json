@@ -12,6 +12,10 @@
   "logo": "/wp-content/uploads/2026/01/cropped-Logo-with-borders-COMPLETE-2025-12-04-StarLinearLight-192x192.png",
   "nav": [
     [
+      "Home",
+      "/"
+    ],
+    [
       "About",
       "/about/"
     ],

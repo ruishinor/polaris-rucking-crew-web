@@ -14,6 +14,8 @@ The page audit passed `npm run build`, all 11 `npm test` checks, and `tests/brow
 
 Standard interior pages now use one template for header and content alignment. The 55-page build and all 11 Node tests passed. Chromium checked shared geometry at four widths, with axe checks at desktop and phone widths. A separate measurement sweep confirmed the ten pictured routes align at eight widths from 320 to 1440 CSS pixels.
 
+The navigation follows the owner's dark reference with white condensed type, a Home link and a rust-colored current-page marker. The mobile menu closes with Escape and returns focus to the toggle. Text-only headers now fit their content, and mobile photo headers place readable copy beneath a shallow image crop. At 390 CSS pixels, the Events header measures 144 pixels tall, down from 248.
+
 The two smaller source artifacts and live public reads establish the available migration coverage. The two larger archives exceed the transfer limit. Full source reconciliation and isolated backup restoration remain open. The owner still needs to confirm the meeting details, photo and testimonial permissions, donation and subscription continuity, old custom-domain email, and provider-specific release requirements. See the [inventory](migration-inventory.md), [roadmap](10-roadmap/checkpoint.md) and [cutover runbook](cutover.md).
 
 This work produced a local, noindex build. No public hosting, domain, DNS, email, or production changes were made.
