@@ -13,8 +13,8 @@ const layouts = {
   'founder-photos': 'ul', 'concept-list': 'ul', 'home-poster': 'figure', 'home-collages': 'div',
   'testimonial-intro': 'div', 'testimonial-invitation': 'div', 'testimonial-collection': 'ul',
   'club-photos': 'div', 'support-photos': 'figure', 'support-checklist': 'ul', 'programme-photos': 'ul',
+  'programme-illustration': 'figure', 'donation-providers': 'div',
   'about-story': 'div', 'about-gear': 'div', 'about-purpose': 'div', 'about-year-one': 'figure',
-  'about-community-collage': 'figure',
   'club-directory': 'div', 'club-map-preview': 'figure',
   'provider-logo': 'figure',
 };

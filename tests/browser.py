@@ -230,7 +230,11 @@ def verify(url, executable, axe, captures):
             expect(page.locator("#testimonial-dag")).to_be_visible()
             page.keyboard.press("Enter")
             expect(page.locator("#testimonial-dag")).to_be_hidden()
-            page.get_by_role("link", name="Join the Saturday Ruck").click()
+            invitation_link = page.get_by_role("link", name="Join the Saturday Ruck")
+            gallery = page.locator(".testimonial-videos")
+            expect(gallery.get_by_role("link")).to_have_count(4)
+            assert invitation_link.bounding_box()["y"] < gallery.bounding_box()["y"]
+            invitation_link.click()
             expect(page).to_have_url(re.compile(r"/saturday-ruck/$"))
 
             page.goto(url.rstrip("/") + "/about/", wait_until="networkidle")
@@ -264,13 +268,9 @@ def verify(url, executable, axe, captures):
             purpose = page.locator(".founder-copy > .about-purpose").bounding_box()
             assert story["x"] == purpose["x"] and purpose["y"] >= story["y"] + story["height"]
             year_one = page.locator(".founder-media > .about-year-one").bounding_box()
-            collage = page.locator(".founder-media > .about-community-collage")
             gear = page.locator(".founder-media > .about-gear").bounding_box()
-            collage_box = collage.bounding_box()
-            assert collage_box["y"] >= year_one["y"] + year_one["height"]
-            assert gear["y"] >= collage_box["y"] + collage_box["height"]
-            collage.scroll_into_view_if_needed()
-            assert collage.locator("img").evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
+            assert gear["y"] >= year_one["y"] + year_one["height"]
+            expect(page.locator(".about-body img[src*='polaris-aktivitet-2025']")).to_have_count(0)
             if width == 1440:
                 page.goto(url, wait_until="networkidle")
                 concept = page.get_by_role("heading", name="The Concept").bounding_box()
@@ -285,6 +285,24 @@ def verify(url, executable, axe, captures):
                 page.goto(url.rstrip("/") + path)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, path)
                 assert page.locator("img:not([alt])").count() == 0, path
+                if path == "/cact/":
+                    pair = page.locator(".programme-photos img")
+                    expect(pair).to_have_count(2)
+                    left, right = [photo.bounding_box() for photo in pair.all()]
+                    assert left["x"] < right["x"] and left["y"] == right["y"]
+                    assert abs(left["width"] - right["width"]) < 1 and abs(left["height"] - right["height"]) < 1
+                    assert pair.first.evaluate("el => getComputedStyle(el).objectFit") == "contain"
+                    expect(page.locator("p:has-text('Earn your tag.') + figure img")).to_have_attribute("src", re.compile("flight-tag"))
+                    expect(page.locator("p:has-text('Individual adjustments applicable.') + figure img")).to_have_attribute("src", re.compile("poster-team"))
+                if path == "/polaris-way/":
+                    followups = page.locator(".page-body .programme-illustration + h2")
+                    expect(followups).to_have_text(["This is not a race", "Packing list", "Finish and afterparty"])
+                if path == "/funding-and-support/":
+                    paypal = page.get_by_role("link", name="Support Polaris Rucking Crew on PayPal")
+                    liberapay = page.get_by_role("link", name="Donate to Polaris Rucking Crew on Liberapay")
+                    expect(paypal).to_have_attribute("href", "https://www.paypal.me/polarisruckingcrew")
+                    expect(liberapay).to_have_attribute("href", "https://liberapay.com/PolarisRuckingCrew/donate")
+                    assert paypal.bounding_box()["y"] == liberapay.bounding_box()["y"]
                 if path not in ("/", "/about/"):
                     page.evaluate("document.fonts.ready")
                     geometry = page.locator(".standard-page").evaluate("""frame => {

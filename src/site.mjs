@@ -43,6 +43,13 @@ function imageUrl(key, context) {
   return '/media/' + (variants.find(item => item.width >= 900) ?? variants.at(-1)).file;
 }
 
+const layoutImageSizes = {
+  'founder-photos': '(max-width: 767px) 45vw, (max-width: 1290px) 24vw, 300px',
+  'programme-photos': '(max-width: 960px) 45vw, 430px',
+  'programme-illustration': '(max-width: 520px) 90vw, 448px',
+  'donation-providers': '(max-width: 570px) 42vw, 250px',
+};
+
 function rich(node, context, founderTitle, imageOptions) {
   if (typeof node === 'string') return esc(node);
   const { tag, attrs, children } = splitNode(node);
@@ -59,9 +66,8 @@ function rich(node, context, founderTitle, imageOptions) {
   }
   const startsWithFounderPhotos = attrs.layout === 'founder-columns'
     && Array.isArray(children[0]) && splitNode(children[0]).attrs.layout === 'founder-photos';
-  const photoOptions = attrs.layout === 'founder-photos'
-    ? { ...imageOptions, sizes: '(max-width: 767px) 45vw, (max-width: 1290px) 24vw, 300px' }
-    : imageOptions;
+  const photoSizes = layoutImageSizes[attrs.layout];
+  const photoOptions = photoSizes ? { ...imageOptions, sizes: photoSizes } : imageOptions;
   const contents = children.map((child, index) => startsWithFounderPhotos && index === 0
     ? rich(child, context, founderTitle, { eager: true })
     : rich(child, context, founderTitle, photoOptions)).join('');
@@ -277,6 +283,13 @@ function quoteCard(item, context) {
     <p class="quote-author">${esc(excerpt.author)}</p>${rich(heading, context)}${text}</li>`;
 }
 
+function videoGallery(page, context) {
+  const videos = page.blocks.map(block => rich(block, context, undefined, {
+    sizes: '(max-width: 520px) 42vw, 213px',
+  })).join('');
+  return `<div class="video-gallery">${videos}</div>`;
+}
+
 function testimonialPage(page, context) {
   const intro = splitNode(page.blocks.find(block => splitNode(block).attrs.layout === 'testimonial-intro')).children;
   const invitation = splitNode(page.blocks.find(block => splitNode(block).attrs.layout === 'testimonial-invitation')).children;
@@ -298,7 +311,10 @@ function testimonialPage(page, context) {
     ${rich(quotes, context)}
     <section class="testimonial-invitation"><h2>${inviteHeading}</h2>
       ${rich(invitationCopy, context)}
-      ${link('Join the Saturday Ruck →', '/saturday-ruck/', 'button')}</section>`, { className: 'testimonial-page' });
+      ${link('Join the Saturday Ruck →', '/saturday-ruck/', 'button')}</section>
+    <section class="testimonial-videos" id="video-gallery">
+      <h2>Video Gallery</h2>${videoGallery(context.routes.get('/video-gallery/'), context)}
+    </section>`, { className: 'testimonial-page' });
 }
 
 function testimonials(site) {
@@ -445,7 +461,6 @@ const pageClasses = {
   '/volunteering/': 'volunteering-page',
   '/funding-and-support/': 'funding-page',
   '/ruck-clubs/': 'club-page',
-  '/video-gallery/': 'video-page',
   '/privacy-policy/': 'privacy-page',
   '/cact/': 'programme cact-page',
   '/polaris-way/': 'programme polaris-way-page',
@@ -504,9 +519,8 @@ function prose(page, context) {
   const deck = isClubPage ? 'Find a local group to ruck with in Norway and beyond.'
     : page.path === '/volunteering/' ? 'Help run weekly rucks and support special events.'
       : isCact ? 'May 2026 event programme in Oslo.' : page.description;
-  const content = page.path === '/video-gallery/' ? `<div class="video-gallery">${body}</div>` : body;
   const mapPanel = isClubPage ? '<div id="club-map-panel"></div>' : '';
-  return standardPage(page, context, contact + weekInfo + content + mapPanel,
+  return standardPage(page, context, contact + weekInfo + body + mapPanel,
     { className: pageClasses[page.path], deck, cover: isCact ? null : page.image });
 }
 
@@ -517,6 +531,7 @@ export function render(page, context) {
     return layout(page, `<div class="wrap about-body">${content}</div>`, context);
   }
   if (page.path === '/testimonials/') return layout(page, testimonialPage(page, context), context);
+  if (page.path === '/video-gallery/') return layout(page, standardPage(page, context, videoGallery(page, context)), context);
   if (page.kind === 'article') return layout(page, article(page, context), context);
   const sections = {
     '/events/': () => events(page, context),

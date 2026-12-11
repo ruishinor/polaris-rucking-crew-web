@@ -288,6 +288,12 @@ li + li { margin-top: .35em; }
 .provider-logo a, .provider-logo img { display: block; margin-inline: auto; }
 .provider-logo a { width: fit-content; max-width: 100%; }
 .provider-logo img { max-width: min(100%, 19rem); }
+.donation-providers {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 3vw, 1.5rem); max-width: 32rem; margin-block: 1rem;
+}
+.donation-providers .provider-logo { margin: 0; }
+.donation-providers a { display: flex; align-items: center; width: 100%; min-height: 44px; }
 .page-hero {
   margin-bottom: var(--page-inset); overflow: hidden;
   border-radius: .25rem; background: var(--charcoal); color: #fff;
@@ -341,16 +347,19 @@ li + li { margin-top: .35em; }
 .testimonial-invitation { text-align: center; padding-block: clamp(2.75rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 3.25rem); }
 .testimonial-invitation h2 { margin: 0 0 .5em; font-size: clamp(1.9rem, 3.25vw, 2.3125rem); }
 .testimonial-invitation .button { margin-top: 1.25rem; text-transform: uppercase; background: #2b6cb0; }
-.polaris-way-page .programme-photos + p { text-align: center; }
+.testimonial-videos { border-top: 1px solid var(--line); padding-top: clamp(1.25rem, 4vw, 2.5rem); }
+.testimonial-videos h2 { margin-top: 0; text-align: center; }
+.polaris-way-page .page-body > .callout + p { margin-inline: auto; text-align: center; }
 .polaris-way-page .centered-heading { font-size: clamp(2.25rem, 5vw, 4.0625rem); }
 .programme-photos {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .625rem;
-  padding: 0; list-style: none; grid-auto-flow: row;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem;
+  max-width: 54.375rem; padding: 0; list-style: none;
 }
-.cact-page .programme-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .programme-photos :is(li, figure) { margin: 0; }
-.programme-photos img { width: 100%; max-height: none; border-radius: .2rem; }
-.polaris-way-page .programme-photos img { aspect-ratio: 3 / 2; object-fit: cover; }
+.programme-photos img { width: 100%; aspect-ratio: 1; max-height: none; background: var(--surface); border-radius: .2rem; }
+.programme-illustration { max-width: 28rem; }
+.programme-illustration img { width: 100%; border-radius: .2rem; }
+.programme-illustration + :is(h2, p) { margin-top: 0; }
 .section-disclosure + .section-disclosure { margin-top: .6rem; }
 .section-disclosure > summary {
   position: relative; display: block; min-height: 44px; padding: .6em 2em .6em .6em;
@@ -492,8 +501,7 @@ th { background: var(--surface); }
 .about-story .founder-photos { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
 .about-story .founder-photos li + li img { aspect-ratio: 7 / 10; object-fit: cover; }
 .founder-media blockquote { margin-inline: 0; border-left: 3px solid #ffffff40; padding-inline-start: 1rem; }
-.founder-media .about-community-collage { margin-block-start: clamp(2rem, 4vw, 4rem); opacity: .3; }
-:is(.about-year-one, .about-community-collage) img { width: 100%; border-radius: clamp(1rem, 2vw, 1.75rem); }
+.about-year-one img { width: 100%; border-radius: clamp(1rem, 2vw, 1.75rem); }
 .about-page .about-body a { color: var(--accent-light); }
 @media (min-width: 768px) {
   .founder-columns {
@@ -565,7 +573,6 @@ th { background: var(--surface); }
 }
 @media (max-width: 1050px) {
   .article-heading { min-height: 15.625rem; }
-  .polaris-way-page .programme-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1025px) {
   .home-testimonial, .home-history, .home-join, .about-body { font-size: 1.1875rem; }
@@ -590,7 +597,7 @@ th { background: var(--surface); }
   .founder-columns > .founder-photos { margin-inline: var(--about-inset); }
   .founder-media { margin-block-start: 1.5rem; padding-inline: var(--about-inset); }
   .founder-media > .about-gear { padding-inline: 0; }
-  .founder-media :is(.about-year-one, .about-community-collage) { width: min(100%, 24rem); margin-inline: auto; }
+  .founder-media .about-year-one { width: min(100%, 24rem); margin-inline: auto; }
   .wrap { width: min(calc(100% - 2.5rem), 77.625rem); }
   .homepage .site-header { position: relative; inset: auto; }
   .home-hero { min-height: 0; }
@@ -615,7 +622,7 @@ th { background: var(--surface); }
   .support-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .support-photos > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .club-photos { gap: 1rem; }
-  .testimonial-collection, .cact-page .programme-photos { grid-template-columns: 1fr; }
+  .testimonial-collection { grid-template-columns: 1fr; }
   .article-hero + .article-body { margin-top: -3rem; }
   .article-heading { min-height: 0; padding-block: 1.5rem; }
   .article-heading h1 { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.15; }
@@ -637,7 +644,6 @@ th { background: var(--surface); }
   .club-directory .club-map-preview { margin-top: 0; }
   .video-gallery { gap: 1.25rem 2rem; }
   .video-gallery figure img { border-radius: 1rem; }
-  .polaris-way-page .programme-photos { grid-template-columns: 1fr; }
   .home-testimonial h3 { line-height: 1.3; }
   .testimonial-slides { margin-inline: 0; }
   .carousel-ready .testimonial-stage { padding-bottom: 3.6rem; }
