@@ -349,17 +349,17 @@ li + li { margin-top: .35em; }
 .testimonial-invitation .button { margin-top: 1.25rem; text-transform: uppercase; background: #2b6cb0; }
 .testimonial-videos { border-top: 1px solid var(--line); padding-top: clamp(1.25rem, 4vw, 2.5rem); }
 .testimonial-videos h2 { margin-top: 0; text-align: center; }
-.polaris-way-page .page-body > .callout + p { margin-inline: auto; text-align: center; }
+.polaris-way-page .page-body > .callout + p { text-align: center; }
 .polaris-way-page .centered-heading { font-size: clamp(2.25rem, 5vw, 4.0625rem); }
 .programme-photos {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem;
-  max-width: 54.375rem; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.25rem, 2vw, .625rem); padding: 0; list-style: none;
 }
 .programme-photos :is(li, figure) { margin: 0; }
-.programme-photos img { width: 100%; aspect-ratio: 1; max-height: none; background: var(--surface); border-radius: .2rem; }
+.programme-photos img { width: 100%; aspect-ratio: 1; max-height: none; background: var(--charcoal); border-radius: .2rem; }
 .programme-illustration { max-width: 28rem; }
 .programme-illustration img { width: 100%; border-radius: .2rem; }
-.programme-illustration + :is(h2, p) { margin-top: 0; }
+.programme-illustration + p { margin-top: 0; }
 .section-disclosure + .section-disclosure { margin-top: .6rem; }
 .section-disclosure > summary {
   position: relative; display: block; min-height: 44px; padding: .6em 2em .6em .6em;

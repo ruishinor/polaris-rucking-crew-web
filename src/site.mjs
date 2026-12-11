@@ -45,7 +45,7 @@ function imageUrl(key, context) {
 
 const layoutImageSizes = {
   'founder-photos': '(max-width: 767px) 45vw, (max-width: 1290px) 24vw, 300px',
-  'programme-photos': '(max-width: 960px) 45vw, 430px',
+  'programme-photos': '(max-width: 1290px) 46vw, 585px',
   'programme-illustration': '(max-width: 520px) 90vw, 448px',
   'donation-providers': '(max-width: 570px) 42vw, 250px',
 };

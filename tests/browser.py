@@ -288,14 +288,18 @@ def verify(url, executable, axe, captures):
                 if path == "/cact/":
                     pair = page.locator(".programme-photos img")
                     expect(pair).to_have_count(2)
+                    expect(page.locator(".programme-photos + ul")).to_contain_text("Starting Point")
                     left, right = [photo.bounding_box() for photo in pair.all()]
                     assert left["x"] < right["x"] and left["y"] == right["y"]
                     assert abs(left["width"] - right["width"]) < 1 and abs(left["height"] - right["height"]) < 1
                     assert pair.first.evaluate("el => getComputedStyle(el).objectFit") == "contain"
                     expect(page.locator("p:has-text('Earn your tag.') + figure img")).to_have_attribute("src", re.compile("flight-tag"))
-                    expect(page.locator("p:has-text('Individual adjustments applicable.') + figure img")).to_have_attribute("src", re.compile("poster-team"))
+                    team = page.locator("p:has-text('Individual adjustments applicable.') + figure")
+                    expect(team.locator("img")).to_have_attribute("src", re.compile("poster-team"))
+                    expect(page.locator(".programme-illustration + h2")).to_have_text("Questions & Answers")
+                    expect(page.locator(".section-disclosure")).to_have_count(12)
                 if path == "/polaris-way/":
-                    followups = page.locator(".page-body .programme-illustration + h2")
+                    followups = page.locator(".page-body .programme-illustration + p > strong")
                     expect(followups).to_have_text(["This is not a race", "Packing list", "Finish and afterparty"])
                 if path == "/funding-and-support/":
                     paypal = page.get_by_role("link", name="Support Polaris Rucking Crew on PayPal")

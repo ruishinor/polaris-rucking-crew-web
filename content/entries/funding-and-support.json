@@ -31,6 +31,7 @@
     ["h3", "Donate online"],
     ["div", {"layout": "donation-providers"}, ["figure", {"layout": "provider-logo"}, ["a", {"href": "https://www.paypal.me/polarisruckingcrew"}, ["img", {"src": "/wp-content/uploads/2026/01/paypal-logo-1.png", "alt": "Support Polaris Rucking Crew on PayPal"}]]], ["figure", {"layout": "provider-logo"}, ["a", {"href": "https://liberapay.com/PolarisRuckingCrew/donate"}, ["img", {"src": "/wp-content/uploads/2026/01/Liberapay.png", "alt": "Donate to Polaris Rucking Crew on Liberapay"}]]]],
     ["p", "Use PayPal to send a contribution or Liberapay to set up recurring support."],
+    ["p", "Liberapay is a ", ["a", {"href": "https://liberapay.com/about/"}, "donation platform"], " and open project maintained by a non-profit organisation based in France."],
     ["hr"],
     ["h2", {"layout": "centered-heading"}, "Storage Space for Equipment in Central Oslo"],
     ["p", "We are looking for access to simple storage space in or near the city center, preferably close to Oslo Central Station. "],
