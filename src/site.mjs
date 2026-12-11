@@ -57,14 +57,15 @@ function rich(node, context, founderTitle, imageOptions) {
   if (attrs.layout === 'testimonial-collection') {
     return `<ul${attributes}${listRole}>${children.filter(Array.isArray).map(item => quoteCard(item, context)).join('')}</ul>`;
   }
-  const startsWithFounderPhotos = title && Array.isArray(children[0]) && splitNode(children[0]).attrs.layout === 'founder-photos';
+  const startsWithFounderPhotos = attrs.layout === 'founder-columns'
+    && Array.isArray(children[0]) && splitNode(children[0]).attrs.layout === 'founder-photos';
   const photoOptions = attrs.layout === 'founder-photos'
     ? { ...imageOptions, sizes: '(max-width: 767px) 45vw, (max-width: 1290px) 24vw, 300px' }
     : imageOptions;
   const contents = children.map((child, index) => startsWithFounderPhotos && index === 0
-    ? rich(child, context, founderTitle, { eager: true }) + title
+    ? rich(child, context, founderTitle, { eager: true })
     : rich(child, context, founderTitle, photoOptions)).join('');
-  const markup = `<${tag}${attributes}${listRole}>${startsWithFounderPhotos ? '' : title}${contents}</${tag}>`;
+  const markup = `<${tag}${attributes}${listRole}>${title}${contents}</${tag}>`;
   // Tables may scroll inside the reading column at large text sizes.
   if (tag === 'table') return `<div class="table-scroll" role="region" aria-label="Table" tabindex="0">${markup}</div>`;
   if (attrs.layout === 'club-map-preview') return `<div class="club-map-control">${markup}

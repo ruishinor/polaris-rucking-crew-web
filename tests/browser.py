@@ -236,18 +236,26 @@ def verify(url, executable, axe, captures):
             page.goto(url.rstrip("/") + "/about/", wait_until="networkidle")
             expect(page.get_by_role("heading", level=1)).to_have_text("The Founder")
             expect(page.locator(".founder-media .founder-photos")).to_have_count(0)
-            for selector, heading_name in ((".founder-copy > .founder-photos", "The Founder"),
+            for selector, heading_name in ((".founder-columns > .founder-photos", "The Founder"),
                                            (".about-story > .founder-photos", "Building The Tribe")):
                 gallery = page.locator(f"{selector} img")
                 expect(gallery).to_have_count(2)
                 first, second = [photo.bounding_box() for photo in gallery.all()]
                 heading = page.get_by_role("heading", name=heading_name).bounding_box()
                 assert first["y"] == second["y"] and first["x"] < second["x"]
-                assert first["y"] + first["height"] <= heading["y"]
                 if heading_name == "The Founder":
                     nav = page.locator(".site-header").bounding_box()
                     assert first["y"] - nav["y"] - nav["height"] < 90
                     assert first["y"] + first["height"] < height
+                    if width >= 768:
+                        weight = page.locator(".founder-media > h2").bounding_box()
+                        assert heading["x"] < first["x"] == weight["x"]
+                        assert abs(heading["y"] - first["y"]) < 1
+                        assert weight["y"] >= first["y"] + max(first["height"], second["height"])
+                    else:
+                        assert first["y"] + first["height"] <= heading["y"]
+                else:
+                    assert first["y"] + first["height"] <= heading["y"]
                 for photo in gallery.all():
                     photo.scroll_into_view_if_needed()
                     assert photo.evaluate("image => image.decode().then(() => image.naturalWidth > 0)")
