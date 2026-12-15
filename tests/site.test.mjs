@@ -39,8 +39,55 @@ test('all pages render one h1, a main landmark, canonical metadata and no active
     assert.doesNotMatch(html, /<(?:iframe|form|object|embed)\b/i);
     const scripts = ['<script src="/assets/site.js" defer>'];
     if (page.path === '/') scripts.push('<script src="/assets/testimonials.js" defer>');
-    assert.deepEqual(html.match(/<script\b[^>]*>/gi) ?? [], scripts, page.path);
+    assert.deepEqual(html.match(/<script\b[^>]*>/gi)?.filter(tag => tag !== '<script type="application/ld+json">') ?? [], scripts, page.path);
   }
+});
+
+test('search and share metadata stays distinct and faithful to each public route', () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  const expectCanonical = context.site.canonical;
+  for (const page of context.pages) {
+    const html = render(page, { ...context, indexable: true });
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+    assert.ok(title && !titles.has(title), page.path);
+    assert.ok(description && !descriptions.has(description), page.path);
+    titles.add(title);
+    descriptions.add(description);
+    assert.ok(html.includes(`property="og:title" content="${title}"`), page.path);
+    assert.ok(html.includes(`property="og:description" content="${description}"`), page.path);
+    assert.ok(html.includes(`property="og:url" content="${expectCanonical + page.path}"`), page.path);
+    const featured = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
+    assert.ok(featured?.startsWith(expectCanonical + '/media/'), page.path);
+    assert.ok(context.files.has(featured.split('/').at(-1)), page.path);
+    assert.ok(html.includes('name="robots" content="index,follow"'), page.path);
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)];
+    assert.equal(ld.length, page.kind === 'article' || page.path === '/' ? 1 : 0, page.path);
+    if (!ld.length) continue;
+    const data = JSON.parse(ld[0][1]);
+    assert.equal(data['@context'], 'https://schema.org');
+    const [org, article] = data['@graph'];
+    assert.equal(org['@type'], 'Organization');
+    assert.equal(org.url, expectCanonical + '/');
+    assert.equal(org.name, context.site.name);
+    if (page.kind !== 'article') { assert.equal(article, undefined); continue; }
+    assert.equal(article['@type'], 'BlogPosting');
+    assert.equal(article.headline, page.title);
+    assert.equal(article.datePublished, page.published);
+    assert.equal(article.author.name, page.displayAuthor ?? page.author);
+    assert.equal(article.publisher['@id'], org['@id']);
+    assert.deepEqual(article.image, [featured]);
+    assert.equal(article.mainEntityOfPage, expectCanonical + page.path);
+    assert.equal(article.description, page.searchDescription ?? page.description);
+  }
+  assert.match(render(context.routes.get('/'), context), /<title>Polaris Rucking Crew \| Free weekly rucking in Oslo<\/title>/);
+  const payload = '</script><script>alert(1)</script>';
+  const page = { ...context.articles[0], searchDescription: payload };
+  const html = render(page, context);
+  assert.doesNotMatch(html, /<script>alert/);
+  const fragment = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
+  assert.equal(JSON.parse(fragment)['@graph'][1].description, payload);
 });
 
 test('unsafe, reserved and duplicate paths are rejected', () => {
@@ -181,6 +228,8 @@ test('Vercel configuration covers the built legacy manifest and restricts indexi
 test('built internal links, fragments and responsive media resolve', async () => {
   const files = new Set(await allFiles(output));
   const xml = await read('sitemap.xml');
+  assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort(),
+    [...context.routes.keys()].map(path => context.site.canonical + path).sort());
   const pages = new Map();
   for (const route of context.routes.keys()) {
     const html = await read(route.slice(1) + 'index.html');
@@ -254,7 +303,9 @@ test('preview handles legacy redirects, media, headers and real 404 responses', 
   assert.match((await readRoute('/ruck-clubs/')).headers.get('content-security-policy'),
     /frame-src https:\/\/www\.myruck\.club; frame-ancestors 'none'/);
   assert.equal(missing.headers.get('x-robots-tag'), 'noindex, nofollow');
-  assert.match(await missing.text(), /Page not found/);
+  const notFound = await missing.text();
+  assert.match(notFound, /Page not found/);
+  assert.doesNotMatch(notFound, /rel="canonical"/);
   assert.equal((await readRoute('/.git/config')).status, 404);
   assert.equal((await fetch(local, { method: 'POST' })).status, 405);
 });
