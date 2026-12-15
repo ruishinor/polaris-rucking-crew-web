@@ -45,7 +45,8 @@ export async function preview(directory = fileURLToPath(new URL('../dist/', impo
     let target = Object.hasOwn(rules.query, path + query) ? rules.query[path + query] : null;
     if (!target && Object.hasOwn(rules.paths, path)) target = rules.paths[path];
     if (!target && !path.endsWith('/') && paths.has(path + '/index.html')) target = path + '/';
-    if (target) {
+    // Existing homepage IDs already resolve to Home. Avoid same-path redirects.
+    if (target && target !== path) {
       response.writeHead(308, { ...headers, Location: target }).end();
       return;
     }

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { build } from '../scripts/build.mjs';
+import { allowVercelIndexing, build } from '../scripts/build.mjs';
+import { vercelConfig } from '../scripts/vercel-config.mjs';
 import { preview } from '../scripts/serve.mjs';
 import { eventLists, findArticles, osloDay, readContent, validate } from '../src/content.mjs';
 import { esc, render } from '../src/site.mjs';
@@ -135,13 +136,46 @@ async function fileHashes() {
 test('repeat builds are byte-for-byte stable and drop stale output', async () => {
   await build({ today: context.today, indexable: true });
   assert.match(await read('index.html'), /name="robots" content="index,follow"/);
-  assert.match(await read('robots.txt'), /Sitemap:/);
+  assert.match(await read('robots.txt'), /Sitemap: https:\/\/polarisruckingcrew\.com\/sitemap\.xml/);
+  assert.match(await read('404.html'), /name="robots" content="noindex,nofollow"/);
   await build({ today: context.today });
   const first = await fileHashes();
   await writeFile(new URL('stale-test-output.html', output), 'old page');
   await build({ today: context.today });
   assert.deepEqual(await fileHashes(), first);
   assert.match(await read('robots.txt'), /Disallow: \//);
+});
+
+test('Vercel configuration covers the built legacy manifest and restricts indexing', async () => {
+  const manifest = JSON.parse(await read('redirects.json'));
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.deepEqual(config, vercelConfig(manifest), 'regenerate vercel.json from the source manifest');
+  const rules = new Map(config.redirects.map(rule => {
+    assert.equal(rule.permanent, true);
+    const cond = rule.has?.[0];
+    return [cond ? `${rule.source}?${cond.key}=${cond.value.eq}` : rule.source, rule.destination];
+  }));
+  assert.equal(rules.size, config.redirects.length);
+  for (const [from, to] of Object.entries({ ...manifest.paths, ...manifest.query })) {
+    if (from.startsWith('/?') && to === '/') assert.ok(!rules.has(from), from);
+    else assert.equal(rules.get(from), to, from);
+  }
+  assert.equal(rules.get('/?p=2231'), '/earned-in-effort-not-measured-in-numbers/');
+  assert.equal(rules.get('/?page_id=605'), '/about/');
+  assert.equal(rules.get('/events/list/'), '/events/');
+  assert.equal(rules.get('/wp-content/uploads/2026/07/polaris-way-lineup-2.png'),
+    '/media/polaris-way-lineup-2-4d0ada65-1600.webp');
+  assert.deepEqual(config.headers, [{
+    source: '/(.*)',
+    missing: [{ type: 'host', value: { eq: 'polarisruckingcrew.com' } }],
+    headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+  }]);
+  for (const env of [{}, { VERCEL_ENV: 'production' },
+    { VERCEL_ENV: 'preview', POLARIS_ALLOW_INDEXING: '1' },
+    { VERCEL_ENV: 'production', POLARIS_ALLOW_INDEXING: 'true' }]) {
+    assert.equal(allowVercelIndexing(env), false);
+  }
+  assert.equal(allowVercelIndexing({ VERCEL_ENV: 'production', POLARIS_ALLOW_INDEXING: '1' }), true);
 });
 
 test('built internal links, fragments and responsive media resolve', async () => {
@@ -181,6 +215,8 @@ test('preview handles legacy redirects, media, headers and real 404 responses', 
     ['/about', '/about/'],
     ['/about/testimonials/', '/testimonials/'],
     ['/?page_id=662', '/blog/'],
+    ['/?p=2231', '/earned-in-effort-not-measured-in-numbers/'],
+    ['/?page_id=605', '/about/'],
     ['/event/cact/', '/cact/'],
     ['/events/saturday-ruck/', '/saturday-ruck/'],
     ['/events/polaris-way/', '/polaris-way/'],
@@ -199,6 +235,12 @@ test('preview handles legacy redirects, media, headers and real 404 responses', 
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('content-type'), type);
     await response.arrayBuffer();
+  }
+  for (const path of ['/?p=8', '/?page_id=8']) {
+    const home = await readRoute(path);
+    assert.equal(home.status, 200);
+    assert.equal(home.headers.get('location'), null);
+    await home.arrayBuffer();
   }
   const original = await readRoute(data.site.logo);
   assert.equal(original.status, 308);

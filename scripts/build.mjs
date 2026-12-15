@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { osloDay, readContent, validate } from '../src/content.mjs';
 import { esc, redirect, render } from '../src/site.mjs';
+import { redirects } from '../src/redirects.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
@@ -30,21 +31,9 @@ ${items}
 </channel></rss>\n`;
 }
 
-function redirects(context) {
-  const query = Object.fromEntries(Object.entries(context.legacy.published).flatMap(([path, source]) => {
-    const primary = source.kind === 'article' ? 'p' : 'page_id';
-    return [[`/?${primary}=${source.id}`, path], ...(source.kind === 'article' ? [] : [[`/?p=${source.id}`, path]])];
-  }));
-  const media = Object.fromEntries(Object.entries(context.media)
-    .filter(([old]) => old.startsWith('/wp-content/uploads/'))
-    .map(([old, value]) => [old, '/media/' + value.variants.at(-1).file]));
-  for (const [alias, source] of Object.entries(context.legacy.mediaAliases ?? {})) media[alias] = media[source];
-  return {
-    canonical: context.site.canonical,
-    aliases: context.site.aliases,
-    paths: { ...context.site.redirects, '/feed/': '/feed.xml', ...media },
-    query,
-  };
+export function allowVercelIndexing(env) {
+  return env.VERCEL_ENV === 'production'
+    && env.POLARIS_ALLOW_INDEXING === '1';
 }
 
 async function writeTree(tree, context) {
@@ -149,7 +138,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (args.length > 1 || (args.length && args[0] !== '--indexable')) {
     throw Error('Usage: node scripts/build.mjs [--indexable]');
   }
-  const indexable = args.includes('--indexable');
+  // Hosted builds ignore the manual flag so Preview cannot be made indexable.
+  const indexable = process.env.VERCEL === '1' || process.env.VERCEL_ENV
+    ? allowVercelIndexing(process.env) : args.includes('--indexable');
   const count = await build({ indexable });
   console.log(`Built ${count} Polaris pages into dist/ (${indexable ? 'indexable' : 'noindex'}).`);
 }
