@@ -191,11 +191,42 @@ function footer(context, path) {
   </div></div></footer>`;
 }
 
+function searchMetadata(page, context) {
+  const { site } = context;
+  const label = page.searchTitle ?? (page.path === '/about/' ? 'About' : page.title);
+  const archiveLabels = { author: 'Author', category: 'Category', tag: 'Topic tag' };
+  const archiveLabel = archiveLabels[page.taxonomy];
+  const title = page.path === '/' ? site.name + ' | ' + label
+    : (archiveLabel ? archiveLabel + ': ' : '') + label + ' | ' + site.name;
+  const description = page.searchDescription ?? page.description;
+  const url = site.canonical + page.path;
+  const image = site.canonical + imageUrl(page.image ?? site.logo, context);
+  return { title, description, url, image };
+}
+
+function linkedData(page, context, search) {
+  const { site } = context;
+  const publisher = site.canonical + '/#organization';
+  const organization = { '@type': 'Organization', '@id': publisher, name: site.name,
+    url: site.canonical + '/', logo: site.canonical + imageUrl(site.logo, context),
+    sameAs: [site.facebook, site.instagram] };
+  const graph = page.path === '/' ? [organization]
+    : page.kind === 'article' ? [organization, { '@type': 'BlogPosting',
+      '@id': search.url + '#article', mainEntityOfPage: search.url, url: search.url,
+      headline: page.title, description: search.description, image: [search.image],
+      datePublished: page.published, inLanguage: 'en',
+      author: { '@type': 'Person', name: page.displayAuthor ?? page.author },
+      publisher: { '@id': publisher } }] : [];
+  if (!graph.length) return '';
+  const data = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
+    .replaceAll('<', '\\u003c');
+  return `<script type="application/ld+json">${data}</script>`;
+}
+
 function layout(page, body, context) {
   const { site, indexable } = context;
-  const title = page.path === '/' ? site.name + ' – The Saturday Ruck. Just Show Up.' : (page.path === '/about/' ? 'About' : page.title) + ' | ' + site.name;
-  const canonical = site.canonical + page.path;
-  const featured = site.canonical + imageUrl(page.image ?? site.logo, context);
+  const search = searchMetadata(page, context);
+  const { title, description, url: canonical, image: featured } = search;
   const noindex = !indexable || page.path === '/404/';
   return `<!doctype html>
 <html lang="en">
@@ -206,14 +237,16 @@ function layout(page, body, context) {
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="${noindex ? 'noindex,nofollow' : 'index,follow'}">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(page.description)}">
+<meta name="description" content="${esc(description)}">
 ${page.path === '/404/' ? '' : `<link rel="canonical" href="${esc(canonical)}">`}
 <meta property="og:type" content="${page.kind === 'article' ? 'article' : 'website'}">
 <meta property="og:site_name" content="${esc(site.name)}">
-<meta property="og:title" content="${esc(page.title)}">
-<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(featured)}">
+<meta name="twitter:card" content="summary_large_image">
+${linkedData(page, context, search)}
 ${page.kind === 'article' ? `<meta property="article:published_time" content="${page.published}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="Polaris articles" href="/feed.xml">
 <link rel="icon" type="image/webp" href="${imageUrl(site.logo, context)}">

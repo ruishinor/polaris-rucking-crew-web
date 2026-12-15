@@ -3,6 +3,8 @@
   "kind": "page",
   "title": "The Saturday Ruck",
   "description": "A free weekly walk with a backpack in Oslo. All levels and ages are welcome, and we have gear to lend.",
+  "searchTitle": "The Saturday Ruck: where to meet and what to bring",
+  "searchDescription": "Find the Oslo S meeting point, what to pack and how to borrow gear for Polaris’s free Saturday walk. Newcomers are welcome and sign-up is optional.",
   "image": "asset:saturday-ruck-pixel-forest",
   "imageAlt": "Ruckers carrying loaded packs along a path through the Pixel Forest installation",
   "blocks": [

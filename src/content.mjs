@@ -156,7 +156,7 @@ function archivePages(pages, site, legacy) {
   return [...archivePaths].sort().map(path => {
     const [, taxonomy, term] = path.split('/');
     const title = site.archiveLabels[path] ?? term.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
-    return { path, kind: 'archive', title, description: `Polaris Rucking Crew articles filed under ${title}.`, blocks: [], taxonomy, term };
+    return { path, kind: 'archive', title, description: taxonomy === 'author' ? `Read Polaris Rucking Crew articles by ${title}.` : `Browse Polaris Rucking Crew articles in the ${title} ${taxonomy === 'tag' ? 'topic tag' : 'category'}.`, blocks: [], taxonomy, term };
   });
 }
 
@@ -192,6 +192,8 @@ export function validate({ entries, site, legacy, media, files }) {
   for (const page of entries) {
     if (!['page', 'article', 'event'].includes(page.kind) || !nonempty(page.title)
       || !nonempty(page.description) || !Array.isArray(page.blocks)
+      || (page.searchTitle !== undefined && !nonempty(page.searchTitle))
+      || (page.searchDescription !== undefined && !nonempty(page.searchDescription))
       || (page.published !== undefined && !date(page.published))
       || (page.image !== undefined && !Object.hasOwn(media, page.image))) {
       throw Error(`Invalid entry: ${page.path}`);
